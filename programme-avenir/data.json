@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-06",
+  "days": {},
+  "total_answered": 0,
+  "badges": [],
+  "rewards": [
+    {"id":"visuel","type":"streak","goal":3,"title":"Visuel sur mesure","desc":"Je te fais le visuel TOUTIC de ton choix (bannière, miniature, image produit stylisée) et je te l'envoie prête à poster.","claimed":false},
+    {"id":"feature","type":"streak","goal":7,"title":"Feature au choix","desc":"Je code et je déploie une fonctionnalité de ton choix sur ets2-companion ou Jarvis.","claimed":false},
+    {"id":"pack","type":"streak","goal":14,"title":"Pack marque","desc":"Logo animé + intro pour ta chaîne TOUTIC.","claimed":false},
+    {"id":"permis","type":"points","goal":30,"title":"Dossier permis C/CE","desc":"Recherche complète : financements du permis, centres de formation près de chez toi, plan prêt à présenter.","claimed":false},
+    {"id":"redesign","type":"points","goal":60,"title":"Redesign au choix","desc":"Je refais entièrement le design d'une page de ton choix (boutique, labo, site de mods).","claimed":false},
+    {"id":"v2","type":"streak","goal":30,"title":"Version 2","desc":"On construit ensemble la v2 de ets2-companion, tes idées en priorité absolue.","claimed":false}
+  ],
+  "exercise": {
+    "jour": 21,
+    "text": "récap + recherche : 1) v/f : un chauffeur peut conduire jusqu'à 4h30 d'affilée avant d'être obligé de prendre sa pause. 2) qcm : limite de conduite sur une semaine ? a) 45h b) 56h (90h max sur 2 semaines) c) 60h. 3) à quoi sert la carte conducteur du tachygraphe numérique, et qui en a besoin ?",
+    "sent": "2026-12-06"
+  }
+}

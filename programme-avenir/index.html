@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programme Avenir</title>
+<style>
+:root{--bg:#0a0a0f;--card:#111118;--line:#23232e;--txt:#e8e8f0;--dim:#8a8a9a;--acc:#ff7a00;--acc2:#ffb257;--ok:#33d17a;--lock:#55555f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:60px}
+.wrap{max-width:720px;margin:0 auto;padding:24px 18px}
+header{text-align:center;padding:28px 0 10px}
+header h1{font-size:2rem;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+header h1 span{color:var(--acc)}
+header p{color:var(--dim);font-size:.85rem;margin-top:6px}
+.stats{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
+.stat{flex:1;min-width:100px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;position:relative}
+.stat::before,.stat::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--acc);border-style:solid;opacity:.7}
+.stat::before{top:6px;left:6px;border-width:2px 0 0 2px}
+.stat::after{bottom:6px;right:6px;border-width:0 2px 2px 0}
+.stat b{display:block;font-size:1.9rem;font-weight:900;color:var(--acc2)}
+.stat b.fire{color:var(--acc)}
+.stat small{color:var(--dim);font-size:.7rem;text-transform:uppercase;letter-spacing:.8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.panel h2{font-size:.8rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--acc);margin-bottom:12px}
+.exo .jour{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.exo p{line-height:1.55;font-size:.95rem;margin-top:8px}
+.exo .go{display:inline-block;margin-top:14px;background:var(--acc);color:#111;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none;font-size:.9rem}
+.week{display:flex;gap:10px;justify-content:space-between}
+.day{flex:1;text-align:center}
+.day i{display:block;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--lock);max-width:34px;margin:0 auto 6px}
+.day.done i{background:var(--ok);border-color:var(--ok);box-shadow:0 0 10px rgba(51,209,122,.4)}
+.day.missed i{background:var(--acc);border-color:var(--acc);opacity:.35}
+.day small{font-size:.62rem;color:var(--dim);text-transform:uppercase}
+.rewards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.reward{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.reward.locked{opacity:.75}
+.reward.claimed{border-color:var(--ok)}
+.reward h3{font-size:1rem;margin-bottom:4px}
+.reward p{font-size:.8rem;color:var(--dim);line-height:1.45;margin-bottom:10px}
+.bar{height:6px;background:#1c1c26;border-radius:3px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:3px}
+.reward .meta{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--dim)}
+.reward .tag{padding:3px 8px;border-radius:6px;font-weight:700;font-size:.7rem;text-transform:uppercase}
+.reward .tag.lock{background:#1c1c26;color:var(--lock)}
+.reward .tag.open{background:rgba(51,209,122,.15);color:var(--ok)}
+.reward .tag.done{background:rgba(51,209,122,.2);color:var(--ok)}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.8rem;color:var(--lock)}
+.badge.on{color:var(--acc2);border-color:var(--acc)}
+footer{text-align:center;color:var(--dim);font-size:.72rem;margin-top:26px;line-height:1.6}
+footer a{color:var(--acc);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>PROGRAMME <span>AVENIR</span></h1>
+<p>de stagiaire à patron de flotte, un point par jour</p>
+</header>
+<div class="stats">
+<div class="stat"><b class="fire" id="streak">0</b><small>jours d'affilée</small></div>
+<div class="stat"><b id="points">0</b><small>points</small></div>
+<div class="stat"><b id="level">Stagiaire</b><small>grade</small></div>
+</div>
+<div class="panel exo" id="exo-panel">
+<h2>Exo du jour</h2>
+<div id="exo-body"></div>
+</div>
+<div class="panel">
+<h2>Ta semaine</h2>
+<div class="week" id="week"></div>
+</div>
+<div class="panel">
+<h2>Badges</h2>
+<div class="badges" id="badges"></div>
+</div>
+<div class="panel">
+<h2>Récompenses réelles</h2>
+<div class="rewards" id="rewards"></div>
+<p style="color:var(--dim);font-size:.75rem;margin-top:12px">Quand une récompense se débloque, dis-le moi par SMS (« je réclame … ») et je m'en occupe pour de vrai. Quand la boutique vendra pour de vrai, des récompenses produits arriveront ici.</p>
+</div>
+<footer>Programme Avenir · tenu par <a href="https://wajo.ai/u/carlsoquet">Fo</a> · chaque réponse = 1 point, 7 jours d'affilée = +2 bonus</footer>
+</div>
+<script>
+const SUNDAY=6;
+async function main(){
+let d;
+try{d=await (await fetch('data.json?t='+Date.now())).json();}catch(e){document.getElementById('exo-body').innerHTML='<p>Impossible de charger les données pour le moment.</p>';return;}
+const days=d.days||{};
+const done=Object.keys(days).filter(k=>days[k]).sort();
+// streak: jours consécutifs terminant au dernier jour fait
+let streak=0;
+if(done.length){
+let cur=new Date(done[done.length-1]+'T12:00:00');
+while(days[iso(cur)]){streak++;cur.setDate(cur.getDate()-1);}
+}
+const points=done.length+Math.floor(streak/7)*2;
+const lv=points>=60?'Légende de la route':points>=30?'Patron de flotte':points>=15?'Liner confirmé':points>=5?'Conducteur':'Stagiaire';
+document.getElementById('streak').textContent=streak;
+document.getElementById('points').textContent=points;
+document.getElementById('level').textContent=lv;
+// semaine glissante : 7 derniers jours
+const wk=document.getElementById('week');wk.innerHTML='';
+const today=new Date();today.setHours(12,0,0,0);
+for(let i=6;i>=0;i--){
+const dt=new Date(today);dt.setDate(dt.getDate()-i);
+const isoD=iso(dt);
+const el=document.createElement('div');el.className='day';
+if(days[isoD])el.classList.add('done');
+else if(i>0)el.classList.add('missed');
+el.innerHTML='<i></i><small>'+dt.toLocaleDateString('fr-FR',{weekday:'short'})+'</small>';
+wk.appendChild(el);
+}
+// badges
+const defs=[[1,'Premier pas'],[7,'Semaine pleine'],[14,'Quinzaine'],[30,'Un mois'],[60,'Machine de guerre']];
+const bd=document.getElementById('badges');bd.innerHTML='';
+defs.forEach(([n,t])=>{const b=document.createElement('span');b.className='badge'+(done.length>=n?' on':'');b.textContent=(done.length>=n?'✓ ':'')+t;bd.appendChild(b);});
+// récompenses
+const rw=document.getElementById('rewards');rw.innerHTML='';
+(d.rewards||[]).forEach(r=>{
+const cur=r.type==='streak'?streak:points;
+const pct=Math.min(100,Math.round(cur/r.goal*100));
+const unlocked=cur>=r.goal&&!r.claimed;
+const div=document.createElement('div');
+div.className='reward'+(r.claimed?' claimed':unlocked?' open':' locked');
+div.innerHTML=`<h3>${r.title}</h3><p>${r.desc}</p><div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>${r.type==='streak'?'série de '+r.goal:r.goal+' points'}</span><span class="tag ${r.claimed?'done':unlocked?'open':'lock'}">${r.claimed?'réclamée ✓':unlocked?'débloquée !':pct+'%'}</span></div>`;
+rw.appendChild(div);
+});
+// exo
+const ex=d.exercise, eb=document.getElementById('exo-body');
+if(ex&&ex.text){eb.innerHTML=`<div class="jour">Jour ${ex.jour} · envoyé le ${fr(ex.sent)} · en attente de ta réponse</div><p>${ex.text}</p><a class="go" href="sms:+16289978995">Répondre à Fo par SMS</a>`;}
+else{eb.innerHTML=`<p>Pas d'exo en attente. Le prochain arrive à 18h par SMS, ta réponse ici passe par ton SMS.</p>`;}
+}
+function iso(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+function fr(s){if(!s)return'';const [y,m,dd]=s.split('-');return dd+'/'+m+'/'+y;}
+main();
+</script>
+</body>
+</html>
