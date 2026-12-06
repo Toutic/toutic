@@ -2,7 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Programme Avenir</title>
 <style>
 :root{--bg:#0a0a0f;--card:#111118;--line:#23232e;--txt:#e8e8f0;--dim:#8a8a9a;--acc:#ff7a00;--acc2:#ffb257;--ok:#33d17a;--lock:#55555f}
@@ -24,17 +27,25 @@ header p{color:var(--dim);font-size:.85rem;margin-top:6px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
 .panel h2{font-size:.8rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--acc);margin-bottom:12px}
 .exo .jour{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
-.exo p{line-height:1.55;font-size:.95rem;margin-top:8px}
-.exo .go{display:inline-block;margin-top:14px;background:var(--acc);color:#111;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none;font-size:.9rem}
+.exo .q{margin:14px 0 6px;font-size:.9rem;line-height:1.5}
+.exo textarea,.exo input{width:100%;background:#0d0d14;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:.9rem;font-family:inherit;resize:vertical}
+.exo textarea:focus,.exo input:focus{outline:none;border-color:var(--acc)}
+.exo .go{display:inline-block;margin-top:14px;background:var(--acc);color:#111;font-weight:700;padding:12px 20px;border-radius:10px;border:none;font-size:.95rem;cursor:pointer;font-family:inherit}
+.exo .alt{display:block;margin-top:10px;color:var(--dim);font-size:.78rem}
+.exo .sent{color:var(--ok);font-size:.85rem;margin-top:12px}
 .week{display:flex;gap:10px;justify-content:space-between}
 .day{flex:1;text-align:center}
 .day i{display:block;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--lock);max-width:34px;margin:0 auto 6px}
 .day.done i{background:var(--ok);border-color:var(--ok);box-shadow:0 0 10px rgba(51,209,122,.4)}
 .day.missed i{background:var(--acc);border-color:var(--acc);opacity:.35}
 .day small{font-size:.62rem;color:var(--dim);text-transform:uppercase}
+.hist{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hist:last-child{border:none;margin:0;padding:0}
+.hist .hj{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.hist p{font-size:.85rem;line-height:1.45;margin-top:4px}
+.hist .cor{color:var(--ok)}
 .rewards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .reward{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
-.reward.locked{opacity:.75}
 .reward.claimed{border-color:var(--ok)}
 .reward h3{font-size:1rem;margin-bottom:4px}
 .reward p{font-size:.8rem;color:var(--dim);line-height:1.45;margin-bottom:10px}
@@ -48,7 +59,7 @@ header p{color:var(--dim);font-size:.85rem;margin-top:6px}
 .badges{display:flex;gap:10px;flex-wrap:wrap}
 .badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.8rem;color:var(--lock)}
 .badge.on{color:var(--acc2);border-color:var(--acc)}
-footer{text-align:center;color:var(--dim);font-size:.72rem;margin-top:26px;line-height:1.6}
+footer{text-align:center;color:var(--dim);font-size:.72rem;margin-top:26px;line-height:1.7}
 footer a{color:var(--acc);text-decoration:none}
 </style>
 </head>
@@ -71,6 +82,10 @@ footer a{color:var(--acc);text-decoration:none}
 <h2>Ta semaine</h2>
 <div class="week" id="week"></div>
 </div>
+<div class="panel" id="hist-panel" style="display:none">
+<h2>Tes réponses corrigées</h2>
+<div id="hist"></div>
+</div>
 <div class="panel">
 <h2>Badges</h2>
 <div class="badges" id="badges"></div>
@@ -80,16 +95,17 @@ footer a{color:var(--acc);text-decoration:none}
 <div class="rewards" id="rewards"></div>
 <p style="color:var(--dim);font-size:.75rem;margin-top:12px">Quand une récompense se débloque, dis-le moi par SMS (« je réclame … ») et je m'en occupe pour de vrai. Quand la boutique vendra pour de vrai, des récompenses produits arriveront ici.</p>
 </div>
-<footer>Programme Avenir · tenu par <a href="https://wajo.ai/u/carlsoquet">Fo</a> · chaque réponse = 1 point, 7 jours d'affilée = +2 bonus</footer>
+<footer>Chaque réponse = 1 point · 7 jours d'affilée = +2 bonus<br>Installable en app : menu ⋮ → « Ajouter à l'écran d'accueil » · tenu par <a href="https://wajo.ai/u/carlsoquet">Fo</a></footer>
 </div>
 <script>
-const SUNDAY=6;
+function iso(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+function fr(s){if(!s)return'';const p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 async function main(){
 let d;
 try{d=await (await fetch('data.json?t='+Date.now())).json();}catch(e){document.getElementById('exo-body').innerHTML='<p>Impossible de charger les données pour le moment.</p>';return;}
 const days=d.days||{};
 const done=Object.keys(days).filter(k=>days[k]).sort();
-// streak: jours consécutifs terminant au dernier jour fait
 let streak=0;
 if(done.length){
 let cur=new Date(done[done.length-1]+'T12:00:00');
@@ -100,7 +116,6 @@ const lv=points>=60?'Légende de la route':points>=30?'Patron de flotte':points>
 document.getElementById('streak').textContent=streak;
 document.getElementById('points').textContent=points;
 document.getElementById('level').textContent=lv;
-// semaine glissante : 7 derniers jours
 const wk=document.getElementById('week');wk.innerHTML='';
 const today=new Date();today.setHours(12,0,0,0);
 for(let i=6;i>=0;i--){
@@ -112,28 +127,49 @@ else if(i>0)el.classList.add('missed');
 el.innerHTML='<i></i><small>'+dt.toLocaleDateString('fr-FR',{weekday:'short'})+'</small>';
 wk.appendChild(el);
 }
-// badges
 const defs=[[1,'Premier pas'],[7,'Semaine pleine'],[14,'Quinzaine'],[30,'Un mois'],[60,'Machine de guerre']];
 const bd=document.getElementById('badges');bd.innerHTML='';
 defs.forEach(([n,t])=>{const b=document.createElement('span');b.className='badge'+(done.length>=n?' on':'');b.textContent=(done.length>=n?'✓ ':'')+t;bd.appendChild(b);});
-// récompenses
 const rw=document.getElementById('rewards');rw.innerHTML='';
 (d.rewards||[]).forEach(r=>{
 const cur=r.type==='streak'?streak:points;
 const pct=Math.min(100,Math.round(cur/r.goal*100));
 const unlocked=cur>=r.goal&&!r.claimed;
 const div=document.createElement('div');
-div.className='reward'+(r.claimed?' claimed':unlocked?' open':' locked');
-div.innerHTML=`<h3>${r.title}</h3><p>${r.desc}</p><div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>${r.type==='streak'?'série de '+r.goal:r.goal+' points'}</span><span class="tag ${r.claimed?'done':unlocked?'open':'lock'}">${r.claimed?'réclamée ✓':unlocked?'débloquée !':pct+'%'}</span></div>`;
+div.className='reward'+(r.claimed?' claimed':unlocked?' open':'');
+div.innerHTML=`<h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>${r.type==='streak'?'série de '+r.goal:r.goal+' points'}</span><span class="tag ${r.claimed?'done':unlocked?'open':'lock'}">${r.claimed?'réclamée ✓':unlocked?'débloquée !':pct+'%'}</span></div>`;
 rw.appendChild(div);
 });
-// exo
 const ex=d.exercise, eb=document.getElementById('exo-body');
-if(ex&&ex.text){eb.innerHTML=`<div class="jour">Jour ${ex.jour} · envoyé le ${fr(ex.sent)} · en attente de ta réponse</div><p>${ex.text}</p><a class="go" href="sms:+16289978995">Répondre à Fo par SMS</a>`;}
-else{eb.innerHTML=`<p>Pas d'exo en attente. Le prochain arrive à 18h par SMS, ta réponse ici passe par ton SMS.</p>`;}
+if(ex&&ex.text){
+const sentKey='pa-sent-'+ex.jour;
+const already=localStorage.getItem(sentKey)==='1';
+let inner=`<div class="jour">Jour ${ex.jour} · envoyé le ${fr(ex.sent)}</div><p style="margin-top:8px">${esc(ex.text)}</p>`;
+const qs=(ex.questions&&ex.questions.length)?ex.questions:null;
+if(!already){
+if(qs){
+qs.forEach((q,i)=>{inner+=`<div class="q">${i+1}. ${esc(q)}</div><textarea rows="2" id="a${i}" placeholder="ta réponse…"></textarea>`;});
+}else{inner+=`<textarea rows="4" id="a0" placeholder="ta réponse…"></textarea>`;}
+inner+=`<button class="go" onclick="sendA()">Envoyer ma réponse</button><span class="alt">pas de mail qui s'ouvre ? réponds par SMS à Fo comme d'habitude</span>`;
+}else{inner+=`<div class="sent">✓ réponse envoyée · la correction arrive par SMS, et ton point sur cette page</div>`;}
+eb.innerHTML=inner;
+window._exo={jour:ex.jour,n:qs?qs.length:1};
+}else{eb.innerHTML=`<p>Pas d'exo en attente. Le prochain arrive à 18h, et tu le fais ici même.</p>`;}
+const ans=d.answers||[];
+const hp=document.getElementById('hist-panel'),h=document.getElementById('hist');
+if(ans.length){hp.style.display='';h.innerHTML=ans.map(a=>`<div class="hist"><div class="hj">Jour ${a.jour} · ${fr(a.date)}</div><p>${esc(a.reponse)}</p><p class="cor">Fo : ${esc(a.correction)}</p></div>`).join('');}
 }
-function iso(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
-function fr(s){if(!s)return'';const [y,m,dd]=s.split('-');return dd+'/'+m+'/'+y;}
+function sendA(){
+const x=window._exo;if(!x)return;
+const lines=[];
+for(let i=0;i<x.n;i++){const v=(document.getElementById('a'+i)||{}).value||'';lines.push((x.n>1?(i+1)+') ':'')+v.trim());}
+if(lines.every(l=>!l)){alert('écris au moins une réponse 🙂');return;}
+const body=encodeURIComponent('Programme Avenir - jour '+x.jour+'\n\n'+lines.join('\n'));
+localStorage.setItem('pa-sent-'+x.jour,'1');
+location.href='mailto:carlsoquet@fo.wajo.ai?subject='+encodeURIComponent('Programme Avenir - jour '+x.jour)+'&body='+body;
+setTimeout(()=>location.reload(),800);
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 main();
 </script>
 </body>
