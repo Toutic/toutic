@@ -57,6 +57,7 @@ header p{color:var(--dim);font-size:.85rem;margin-top:6px}
 .reward .tag.open{background:rgba(51,209,122,.15);color:var(--ok)}
 .reward .tag.done{background:rgba(51,209,122,.2);color:var(--ok)}
 .badges{display:flex;gap:10px;flex-wrap:wrap}
+.srow{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--dim)}.srow:last-child{border-bottom:none}.srow.on{color:var(--ok)}.claim{background:var(--acc);border:none;color:#111;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.8rem;margin-top:6px}.claim:active{transform:scale(.97)}.coinbal{font-size:1.1rem;font-weight:800;color:var(--acc2);margin-bottom:10px}
 .badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.8rem;color:var(--lock)}
 .badge.on{color:var(--acc2);border-color:var(--acc)}
 footer{text-align:center;color:var(--dim);font-size:.72rem;margin-top:26px;line-height:1.7}
@@ -87,15 +88,16 @@ footer a{color:var(--acc);text-decoration:none}
 <div id="hist"></div>
 </div>
 <div class="panel">
-<h2>Badges</h2>
-<div class="badges" id="badges"></div>
+<h2 id="season-name">Ta saison</h2>
+<div id="season"></div>
 </div>
 <div class="panel">
-<h2>Récompenses réelles</h2>
-<div class="rewards" id="rewards"></div>
-<p style="color:var(--dim);font-size:.75rem;margin-top:12px">Quand une récompense se débloque, dis-moi « je réclame … » et je m'occupe du reste, pour de vrai. Elles sont basées sur tes réponses dans l'app.</p>
+<h2>Magasin de récompenses</h2>
+<div class="rewards" id="shop"></div>
+<p style="color:var(--dim);font-size:.75rem;margin-top:12px">Chaque exo réussi = 10 coins. Avec assez de coins tu peux payer une récompense ci-dessus, tu appuies sur Réclamer et je m'occupe du reste pour de vrai.</p>
 </div>
-<footer>Chaque réponse = 1 point · 7 jours d'affilée = +2 bonus<br>Installable en app : menu ⋮ → « Ajouter à l'écran d'accueil » · tenu par <a href="https://wajo.ai/u/carlsoquet">Fo</a></footer>
+
+<footer>Chaque exo réussi = 10 coins · la saison et le magasin se remplissent en jouant<br>Installable en app : menu ⋮ → « Ajouter à l'écran d'accueil » · tenu par <a href="https://wajo.ai/u/carlsoquet">Fo</a></footer>
 </div>
 <script>
 function iso(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
@@ -127,19 +129,30 @@ else if(i>0)el.classList.add('missed');
 el.innerHTML='<i></i><small>'+dt.toLocaleDateString('fr-FR',{weekday:'short'})+'</small>';
 wk.appendChild(el);
 }
-const defs=[[1,'Premier pas'],[7,'Semaine pleine'],[14,'Quinzaine'],[30,'Un mois'],[60,'Machine de guerre']];
-const bd=document.getElementById('badges');bd.innerHTML='';
-defs.forEach(([n,t])=>{const b=document.createElement('span');b.className='badge'+(done.length>=n?' on':'');b.textContent=(done.length>=n?'✓ ':'')+t;bd.appendChild(b);});
-const rw=document.getElementById('rewards');rw.innerHTML='';
-(d.rewards||[]).forEach(r=>{
-const cur=r.type==='streak'?streak:points;
-const pct=Math.min(100,Math.round(cur/r.goal*100));
-const unlocked=cur>=r.goal&&!r.claimed;
+const coins=done.length*10;
+let spent=0;Object.keys(localStorage).filter(k=>k.startsWith('pa-claim-')).forEach(k=>{const it=(d.shop||[]).find(i=>i.id===k.slice(9));if(it)spent+=it.price;});
+const solde=coins-spent;
+const seas=d.season||{nom:'Ta saison',debut:null,fin:null};
+document.getElementById('season-name').textContent=seas.nom||'Ta saison';
+let sp=0,seLen=30;
+if(seas.debut&&seas.fin){done.forEach(dt=>{if(dt>=seas.debut&&dt<=seas.fin)sp++;});const t1=new Date(seas.debut+'T12:00:00'),t2=new Date(seas.fin+'T12:00:00');seLen=Math.round((t2-t1)/86400000)+1;}
+const spct=Math.min(100,Math.round(sp/seLen*100));
+let sth=`<div class="bar" style="margin-bottom:10px"><i style="width:${spct}%"></i></div><p style="color:var(--dim);font-size:.8rem;margin-bottom:6px"><b style="color:var(--acc2)">${sp}/${seLen} jours</b> réussis cette saison · paliers de coins bonus</p>`;
+[[10,100],[20,200],[30,500]].forEach(([g,c])=>{sth+=`<div class="srow ${sp>=g?'on':''}"><span>${sp>=g?'✓':'○'}</span><span>${g} jours · <b>+${c} coins</b>${sp>=g?' gagnés':''}</span></div>`;});
+document.getElementById('season').innerHTML=sth;
+const sh=document.getElementById('shop');sh.innerHTML='';
+sh.insertAdjacentHTML('beforebegin',`<div class="coinbal">${solde} coins</div>`);
+(d.shop||[]).forEach(it=>{
+const can=solde>=it.price&&!localStorage.getItem('pa-claim-'+it.id);
 const div=document.createElement('div');
-div.className='reward'+(r.claimed?' claimed':unlocked?' open':'');
-div.innerHTML=`<h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>${r.type==='streak'?'série de '+r.goal:r.goal+' points'}</span><span class="tag ${r.claimed?'done':unlocked?'open':'lock'}">${r.claimed?'réclamée ✓':unlocked?'débloquée !':pct+'%'}</span></div>`;
-rw.appendChild(div);
+div.className='reward'+(can?' open':'');
+div.innerHTML=`<h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p><div class="meta"><span>${it.price} coins</span><span class="tag ${localStorage.getItem('pa-claim-'+it.id)?'done':can?'open':'lock'}">${localStorage.getItem('pa-claim-'+it.id)?'demande envoyée ✓':can?'prêt !':solde+'/'+it.price}</span></div>${can?'<button class="claim" data-id="'+it.id+'" data-title="'+esc(it.title)+'">Réclamer</button>':''}`;
+sh.appendChild(div);
 });
+sh.querySelectorAll('button.claim').forEach(b=>b.addEventListener('click',()=>{
+localStorage.setItem('pa-claim-'+b.dataset.id,'1');
+location.reload();
+}));
 const ex=d.exercise, eb=document.getElementById('exo-body');
 if(ex&&ex.text){
 const sentKey='pa-sent-'+ex.jour;

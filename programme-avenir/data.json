@@ -3,7 +3,6 @@
   "days": {},
   "total_answered": 0,
   "badges": [],
-  "rewards": [],
   "exercise": {
     "jour": 22,
     "text": "jour TOUTIC, décision de patron : le bonnet Y2K crâne te coûte 25 € à l'achat, fixes son prix TOUTIC et décide du bonus buzz.",
@@ -14,5 +13,36 @@
       "Un créateur fait un buzz sur ce bonnet : tu l'offres en bonus gratuit sur les commandes, oui ou non ? Pourquoi en une phrase ?"
     ]
   },
-  "answers": []
+  "answers": [],
+  "season": {
+    "nom": "Saison 1 · Décembre",
+    "debut": "2026-12-08",
+    "fin": "2027-01-06"
+  },
+  "shop": [
+    {
+      "id": "video-produit",
+      "title": "Vidéo TOUTIC sur le produit de ton choix",
+      "desc": "Je produis une vidéo complète sur le produit que tu choisis, en priorité absolue.",
+      "price": 100
+    },
+    {
+      "id": "steam",
+      "title": "Jeu ou DLC Steam (10 € max)",
+      "desc": "Celui que tu veux dans la limite de 10 €. Le paiement se règle le jour où tu réclames, avec ton OK.",
+      "price": 300
+    },
+    {
+      "id": "pub",
+      "title": "10 € de budget pub pour TOUTIC",
+      "desc": "Un vrai budget publicitaire TikTok ou Instagram sur un post de la boutique.",
+      "price": 300
+    },
+    {
+      "id": "setup",
+      "title": "Accessoire setup (15 € max)",
+      "desc": "Un accessoire pour ton setup : tapis de souris XXL, support, micro, au choix.",
+      "price": 400
+    }
+  ]
 }
