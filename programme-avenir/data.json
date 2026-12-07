@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "days": {},
   "total_answered": 0,
   "badges": [],
@@ -54,13 +54,13 @@
     }
   ],
   "exercise": {
-    "jour": 21,
-    "text": "récap + recherche : 1) v/f : un chauffeur peut conduire jusqu'à 4h30 d'affilée avant d'être obligé de prendre sa pause. 2) qcm : limite de conduite sur une semaine ? a) 45h b) 56h (90h max sur 2 semaines) c) 60h. 3) à quoi sert la carte conducteur du tachygraphe numérique, et qui en a besoin ?",
-    "sent": "2026-12-06",
+    "jour": 22,
+    "text": "jour TOUTIC, décision de patron : le bonnet Y2K crâne te coûte 25 € à l'achat, fixes son prix TOUTIC et décide du bonus buzz.",
+    "sent": "2026-12-07",
     "questions": [
-      "v/f : un chauffeur peut conduire jusqu'à 4h30 d'affilée avant d'être obligé de prendre sa pause (vrai ou faux ?)",
-      "limite de conduite sur une semaine ? a) 45h  b) 56h (90h max sur 2 semaines)  c) 60h",
-      "à quoi sert la carte conducteur du tachygraphe numérique, et qui en a besoin ?"
+      "Le bonnet Y2K crâne de ta boutique te coûte 25 € à l'achat. À combien le vends-tu sur TOUTIC ?",
+      "Explique ton calcul en une phrase (quelle règle de marge tu appliques).",
+      "Un créateur fait un buzz sur ce bonnet : tu l'offres en bonus gratuit sur les commandes, oui ou non ? Pourquoi en une phrase ?"
     ]
   },
   "answers": []
