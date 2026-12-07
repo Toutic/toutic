@@ -3,40 +3,7 @@
   "days": {},
   "total_answered": 0,
   "badges": [],
-  "rewards": [
-    {
-      "id": "bouclier",
-      "type": "streak",
-      "goal": 3,
-      "title": "Bouclier de série",
-      "desc": "Un jour off : tu sautes un jour sans casser ta série. Ton bouclier, tu l'utilises quand tu veux.",
-      "claimed": false
-    },
-    {
-      "id": "scenario",
-      "type": "streak",
-      "goal": 5,
-      "title": "Choix du scénario",
-      "desc": "Tu choisis le thème de l'exo du lendemain : route ETS2, décision de patron TOUTIC, ce que tu veux.",
-      "claimed": false
-    },
-    {
-      "id": "ets2",
-      "type": "streak",
-      "goal": 7,
-      "title": "30 min d'ETS2 en plus",
-      "desc": "Tu me dis le jour, ce soir-là tu as droit à 30 minutes de jeu en plus.",
-      "claimed": false
-    },
-    {
-      "id": "produit",
-      "type": "streak",
-      "goal": 14,
-      "title": "Produit TOUTIC offert",
-      "desc": "Un produit de la boutique offert. Au moment où tu réclames, je te montre le choix et le prix avant de commander.",
-      "claimed": false
-    }
-  ],
+  "rewards": [],
   "exercise": {
     "jour": 22,
     "text": "jour TOUTIC, décision de patron : le bonnet Y2K crâne te coûte 25 € à l'achat, fixes son prix TOUTIC et décide du bonus buzz.",
