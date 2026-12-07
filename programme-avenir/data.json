@@ -5,51 +5,35 @@
   "badges": [],
   "rewards": [
     {
-      "id": "visuel",
+      "id": "bouclier",
       "type": "streak",
       "goal": 3,
-      "title": "Visuel sur mesure",
-      "desc": "Je te fais le visuel TOUTIC de ton choix (bannière, miniature, image produit stylisée) et je te l'envoie prête à poster.",
+      "title": "Bouclier de série",
+      "desc": "Un jour off : tu sautes un jour sans casser ta série. Ton bouclier, tu l'utilises quand tu veux.",
       "claimed": false
     },
     {
-      "id": "feature",
+      "id": "scenario",
+      "type": "streak",
+      "goal": 5,
+      "title": "Choix du scénario",
+      "desc": "Tu choisis le thème de l'exo du lendemain : route ETS2, décision de patron TOUTIC, ce que tu veux.",
+      "claimed": false
+    },
+    {
+      "id": "ets2",
       "type": "streak",
       "goal": 7,
-      "title": "Feature au choix",
-      "desc": "Je code et je déploie une fonctionnalité de ton choix sur ets2-companion ou Jarvis.",
+      "title": "30 min d'ETS2 en plus",
+      "desc": "Tu me dis le jour, ce soir-là tu as droit à 30 minutes de jeu en plus.",
       "claimed": false
     },
     {
-      "id": "pack",
+      "id": "produit",
       "type": "streak",
       "goal": 14,
-      "title": "Pack marque",
-      "desc": "Logo animé + intro pour ta chaîne TOUTIC.",
-      "claimed": false
-    },
-    {
-      "id": "permis",
-      "type": "points",
-      "goal": 30,
-      "title": "Dossier permis C/CE",
-      "desc": "Recherche complète : financements du permis, centres de formation près de chez toi, plan prêt à présenter.",
-      "claimed": false
-    },
-    {
-      "id": "redesign",
-      "type": "points",
-      "goal": 60,
-      "title": "Redesign au choix",
-      "desc": "Je refais entièrement le design d'une page de ton choix (boutique, labo, site de mods).",
-      "claimed": false
-    },
-    {
-      "id": "v2",
-      "type": "streak",
-      "goal": 30,
-      "title": "Version 2",
-      "desc": "On construit ensemble la v2 de ets2-companion, tes idées en priorité absolue.",
+      "title": "Produit TOUTIC offert",
+      "desc": "Un produit de la boutique offert. Au moment où tu réclames, je te montre le choix et le prix avant de commander.",
       "claimed": false
     }
   ],
