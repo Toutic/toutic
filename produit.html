@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Produit — TOUTIC</title>
-<meta name="description" content="Fiche produit TOUTIC : détails, fournisseur vérifiable, ajout au panier.">
+<meta name="theme-color" content="#0c0d10">
+<meta name="description" content="Fiche produit TOUTIC : détails, livraison rapide et suivie, ajout au panier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -54,11 +55,9 @@ async function loadProduct(){
   +'<span class="badge">'+p.cat+'</span>'
   +'<h2>'+p.name+'</h2>'
   +'<div class="bigprice">'+p.price+'</div>'
-  +'<span class="pill">'+p.status+'</span>'
+  +'<span class="pill">'+statusLabel(p.status)+'</span>'
   +'<p class="desc">'+p.desc+'</p>'
-  +'<div class="fourn">Fournisseur : <b>'+p.fourn+'</b><br>'
-  +(p.priceUsd?'Prix chez le fournisseur : '+p.priceUsd+' (converti en euros au taux fixe 0,92)<br>':'')
-  +'<a href="'+p.lien+'" target="_blank" rel="noopener">Voir chez le fournisseur →</a></div>'
+  +'<div class="fourn">Livraison rapide et suivie<br>Expédition depuis l'Europe</div>'
   +'<button class="btn wide" id="addBtn">Ajouter au panier</button>'
   +'<a class="btn ghost wide" href="panier.html" style="margin-top:10px">Voir le panier</a>'
   +'</div>';

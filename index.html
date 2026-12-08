@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TOUTIC — Tout est là.</title>
+<meta name="theme-color" content="#0c0d10">
 <meta name="description" content="Une boutique où l'on trouve de tout, des outils gratuits pour gérer tes trucs, et une communauté qui fait le reste. Un seul site au lieu de dix applis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,20 +43,15 @@
 <section>
  <h2>Trois branches, <em>une marque</em></h2>
  <div class="grid" style="margin-top:18px">
-  <div class="card"><div class="body"><h3>01 · La Boutique</h3><p class="desc">Des produits viraux de partout : tech, déco, gaming, mode, digital. Nouveautés tous les 2 jours, catégories créées par la communauté, et tout le monde peut y vendre.</p><a class="btn small" href="boutique.html">Voir la boutique</a></div></div>
+  <div class="card"><div class="body"><h3>01 · La Boutique</h3><p class="desc">Des produits viraux de partout : tech, déco, gaming, mode, digital. Nouveautés chaque jour, catégories créées par la communauté, et tout le monde peut y vendre.</p><a class="btn small" href="boutique.html">Voir la boutique</a></div></div>
   <div class="card"><div class="body"><h3>02 · Le Labo</h3><p class="desc">Huit outils gratuits et sans compte, réunis au même endroit : convertisseur, minuteur focus, mot de passe, to-do, moyenne… Gère tes trucs sans dix onglets.</p><a class="btn small" href="labo.html">Ouvrir le Labo</a></div></div>
   <div class="card"><div class="body"><h3>03 · Le Club</h3><p class="desc">La communauté TOUTIC : défis du mois, drops limités, mur des idées. Tu proposes tes idées, la communauté décide.</p><a class="btn small" href="club.html">Rejoindre le Club</a></div></div>
  </div>
 </section>
 <section>
- <h3>Nouveautés de la boutique</h3>
- <div class="grid tight" style="margin-top:14px">
-  <a href="boutique.html"><img src="img/lampe.jpg" alt="Lampe en lévitation" style="border-radius:12px;aspect-ratio:1;object-fit:cover"></a>
-  <a href="boutique.html"><img src="img/projecteur.jpg" alt="Mini projecteur" style="border-radius:12px;aspect-ratio:1;object-fit:cover"></a>
-  <a href="boutique.html"><img src="img/stickers.jpg" alt="Stickers néon" style="border-radius:12px;aspect-ratio:1;object-fit:cover"></a>
-  <a href="boutique.html"><img src="img/tapis.jpg" alt="Tapis gaming" style="border-radius:12px;aspect-ratio:1;object-fit:cover"></a>
- </div>
- <p class="note" style="margin-top:10px">12 produits en ligne, de nouveaux arrivent tous les 2 jours.</p>
+ <h3>Les produits qui cartonnent</h3>
+ <div class="grid tight" id="featured" style="margin-top:14px"></div>
+ <p class="note" style="margin-top:10px" id="prodCount">Produits en cours de chargement…</p>
 </section>
 </main>
 
@@ -65,5 +61,6 @@
  <p>© 2026 TOUTIC. Tout est là.</p>
 </div></footer>
 <script src="script.js"></script>
+<script>loadHome();</script>
 </body>
 </html>
