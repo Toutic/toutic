@@ -13,13 +13,19 @@ function sortProducts(items){
  return pop.concat(rest);
 }
 function productMedia(p){return p.img?'<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">':'<div class="digi">'+initials(p.name)+'</div>';}
-function backInit(){const b=document.createElement('button');b.id='backBtn';b.className='backbtn';b.textContent='← Retour';
- b.addEventListener('click',()=>{let same=false;try{same=new URL(document.referrer).host===location.host}catch(e){}
- if(same)history.back();else location.href='/';});
+function backInit(){
+ if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html'))return;
+ const b=document.createElement('button');b.id='backBtn';b.className='backbtn';b.textContent='← Retour';
+ b.addEventListener('click',()=>{let same=false;try{same=document.referrer&&new URL(document.referrer).host===location.host}catch(e){}
+ if(same)history.back();else location.href='index.html';});
  document.body.appendChild(b);}
 
+const CACHE_KEY='toutic-catalog-v1',CACHE_TTL=600000;
+function readCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(c&&Date.now()-c.t<CACHE_TTL&&Array.isArray(c.d)&&c.d.length)return c.d;}catch(e){}return null;}
+function writeCache(d){try{localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date.now(),d:d}));}catch(e){}}
 async function loadCatalog(){
- try{const r=await fetch('https://raw.githubusercontent.com/toutic/toutic-catalog/main/products.json',{cache:'no-store'});if(r.ok)return await r.json();}catch(e){}
+ const fresh=readCache();if(fresh)return fresh;
+ try{const r=await fetch('https://raw.githubusercontent.com/toutic/toutic-catalog/main/products.json',{cache:'no-store'});if(r.ok){const d=await r.json();writeCache(d);return d;}}catch(e){}
  try{const r=await fetch('/api/products');if(r.ok)return await r.json();}catch(e){}
  const r=await fetch('products.json');return await r.json();
 }
@@ -42,7 +48,7 @@ async function loadProducts(){
  bindChips();
  function render(){
   grid.innerHTML='';
-  const shown=items.filter(p=>(filter==='all'||p.cat===filter)&&(!query||p.name.toLowerCase().includes(query)));
+  const shown=items.filter(p=>(filter==='all'||p.cat===filter)&&(!query||p.name.toLowerCase().includes(query)||(p.desc||'').toLowerCase().includes(query)||(p.cat||'').toLowerCase().includes(query)));
   if(!shown.length){grid.innerHTML='<p class="note">Aucun produit ne correspond à ta recherche.</p>';return;}
   shown.forEach(p=>{
    const el=document.createElement('article');el.className='pcard';

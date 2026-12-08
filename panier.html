@@ -6,20 +6,30 @@
 <title>Ton panier — TOUTIC</title>
 <meta name="theme-color" content="#0c0d10">
 <meta name="description" content="Ton panier TOUTIC : vérifie tes produits et envoie ta commande.">
+<meta property="og:title" content="Ton panier — TOUTIC">
+<meta property="og:description" content="Ton panier TOUTIC : vérifie tes produits et envoie ta commande.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toutic.github.io/toutic/panier.html">
+<meta property="og:image" content="https://toutic.github.io/toutic/img/boutique.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ton panier — TOUTIC">
+<meta name="twitter:description" content="Ton panier TOUTIC : vérifie tes produits et envoie ta commande.">
+<meta name="twitter:image" content="https://toutic.github.io/toutic/img/boutique.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<script>if(/^#(invite_token|confirmation_token|recovery_token)=/.test(location.hash))location.replace("/admin/"+location.hash);</script>
+<script>if(/^#(invite_token|confirmation_token|recovery_token)=/.test(location.hash))location.replace("admin.html"+location.hash);</script>
 </head>
 <body>
 <nav><div class="wrap">
- <a class="logo" href="/">TOUTIC<span>.</span></a>
+ <a class="logo" href="index.html">TOUTIC<span>.</span></a>
  <button id="menuBtn" aria-label="Menu">☰</button>
  <div class="navlinks" id="navlinks">
-  <a href="/">Accueil</a>
+  <a href="index.html">Accueil</a>
   <a href="boutique.html">Boutique</a>
   <a href="labo.html">Le Labo</a>
   <a href="club.html">Le Club</a>
@@ -61,7 +71,7 @@
 <div id="toast"></div>
 
 <footer><div class="wrap">
- <a href="/">Accueil</a><a href="boutique.html">Boutique</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="admin.html">Espace admin</a>
+ <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="admin.html">Espace admin</a>
  <p>© 2026 TOUTIC. Tout est là.</p>
 </div></footer>
 <script src="script.js"></script>
