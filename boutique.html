@@ -52,6 +52,11 @@
   <p class="lead">On envoie un email de confirmation à chaque commande, et le paiement se règle en ligne juste après l'envoi.</p>
   <input id="search" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit" style="margin-top:16px">
   <div class="chips" id="chips"></div>
+  <section id="dropSection" style="display:none;margin-bottom:28px">
+   <h3>Drops</h3>
+   <p class="note" id="dropNote"></p>
+   <div class="grid tight" id="dropGrid"></div>
+  </section>
   <p class="note" id="loadNote">Chargement des produits…</p>
   <div class="grid" id="grid"></div>
  </section>
@@ -68,6 +73,7 @@
  <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="membres.html">Membres</a><a href="admin.html">Espace admin</a>
  <p>© 2026 TOUTIC. Tout est là.</p>
 </div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="script.js"></script>
 <script>loadProducts();</script>
 </body>
