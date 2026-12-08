@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace membre — TOUTIC</title>
+<meta name="description" content="Ton espace membre TOUTIC : connexion par lien magique, coins, drops en avance.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+ .member{max-width:640px;margin:0 auto}
+ .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+ .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+ .stat b{display:block;font-family:Anton;font-size:28px;color:var(--acc)}
+ .stat span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}
+ .msg{margin-top:12px;font-size:14px;color:var(--ok)}
+ .msg.err{color:#ff6b6b}
+ .hidden{display:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="index.html">TOUTIC<span>.</span></a>
+ <button id="menuBtn" aria-label="Menu">☰</button>
+ <div class="navlinks" id="navlinks">
+  <a href="index.html">Accueil</a>
+  <a href="boutique.html">Boutique</a>
+  <a href="labo.html">Le Labo</a>
+  <a href="club.html">Le Club</a>
+  <a href="membres.html" class="on">Membres</a>
+  <a href="panier.html" id="cartLink">Panier (0)</a>
+ </div>
+</div></nav>
+
+<header class="hero" style="padding:60px 0 40px">
+ <div class="wrap">
+  <p class="kicker">Espace membre</p>
+  <h1>Les membres <em>d'abord</em>.</h1>
+  <p class="lead">Un compte TOUTIC, c'est des coins, des drops vus une heure avant tout le monde, et ta place dans la communauté. Tout ça avec juste ton e-mail : pas de mot de passe à retenir.</p>
+ </div>
+</header>
+
+<main class="wrap member">
+
+ <!-- Non connecté : formulaire -->
+ <section id="loginBox" class="tool hidden">
+  <h2>Connexion / Inscription</h2>
+  <p class="desc">Tu mets ton e-mail, on t'envoie un lien magique. Tu cliques dessus : tu es connecté. Pas de mot de passe, jamais.</p>
+  <label for="email">Ton e-mail</label>
+  <input type="email" id="email" placeholder="toi@exemple.com" autocomplete="email">
+  <button class="btn" id="sendBtn" style="margin-top:14px;width:100%">Recevoir mon lien magique</button>
+  <p class="msg" id="loginMsg"></p>
+ </section>
+
+ <!-- Connecté : espace membre -->
+ <section id="memberBox" class="hidden">
+  <div class="stats">
+   <div class="stat"><b id="statCoins">0</b><span>Coins</span></div>
+   <div class="stat"><b id="statMember">Membre</b><span>Statut</span></div>
+   <div class="stat"><b id="statSince">—</b><span>Membre depuis</span></div>
+  </div>
+  <div class="tool">
+   <h2>Ton profil</h2>
+   <label for="username">Pseudo public</label>
+   <input type="text" id="username" maxlength="24">
+   <p class="desc" id="mailLine" style="margin-top:10px"></p>
+   <button class="btn small" id="saveBtn" style="margin-top:12px">Enregistrer</button>
+   <button class="btn small ghost" id="logoutBtn" style="margin-top:12px">Se déconnecter</button>
+   <p class="msg" id="profMsg"></p>
+  </div>
+  <div class="tool" style="margin-top:16px">
+   <h2>Tes avantages membres</h2>
+   <p class="desc">· Drops visibles <b>1 heure avant</b> tout le monde (ça arrive bientôt, la mécanique est en route)<br>· Des coins gagnés en participant (défis, votes, partages)<br>· Ton pseudo dans la communauté TOUTIC</p>
+  </div>
+ </section>
+
+</main>
+
+<div id="toast"></div>
+<footer><div class="wrap">
+ <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="admin.html">Espace admin</a>
+ <p>© 2026 TOUTIC. Tout est là.</p>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co';
+const SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
+const REDIR='https://toutic.github.io/toutic/membres.html';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+const loginBox=$('loginBox'),memberBox=$('memberBox');
+
+function fmtDate(iso){try{return new Date(iso).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return '—'}}
+
+async function showProfile(){
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user){loginBox.classList.remove('hidden');memberBox.classList.add('hidden');return}
+ loginBox.classList.add('hidden');memberBox.classList.remove('hidden');
+ $('mailLine').textContent='Connecté avec '+user.email;
+ let p=null;
+ const {data}=await sb.from('profiles').select('*').eq('id',user.id).single();
+ p=data;
+ $('statCoins').textContent=(p&&p.coins!=null)?p.coins:0;
+ $('statSince').textContent=fmtDate((p&&p.created_at)||user.created_at);
+ $('username').value=(p&&p.username)||user.email.split('@')[0];
+}
+
+$('sendBtn').onclick=async()=>{
+ const email=$('email').value.trim();
+ const msg=$('loginMsg');
+ msg.className='msg';msg.textContent='';
+ if(!email){msg.className='msg err';msg.textContent='Mets ton e-mail.';return}
+ $('sendBtn').disabled=true;$('sendBtn').textContent='Envoi…';
+ const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:REDIR}});
+ $('sendBtn').disabled=false;$('sendBtn').textContent='Recevoir mon lien magique';
+ if(error){msg.className='msg err';msg.textContent='Erreur : '+error.message}
+ else{msg.className='msg';msg.textContent='Le lien part ! Ouvre ta boîte mail et clique dessus pour te connecter.'}
+};
+
+$('saveBtn').onclick=async()=>{
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user)return;
+ const u=$('username').value.trim();
+ const msg=$('profMsg');msg.className='msg';msg.textContent='';
+ if(!u){msg.className='msg err';msg.textContent='Le pseudo ne peut pas être vide.';return}
+ const {error}=await sb.from('profiles').update({username:u}).eq('id',user.id);
+ if(error){msg.className='msg err';msg.textContent='Erreur : '+error.message}
+ else{msg.textContent='Enregistré !';toast('Profil enregistré')}
+};
+
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+function toast(t){const el=$('toast');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,2200)}
+
+sb.auth.onAuthStateChange((e)=>{if(e==='SIGNED_IN'||e==='USER_UPDATED')showProfile()});
+
+(async()=>{
+ // petit délai : le token du lien magique est lu depuis l'URL au chargement
+ await new Promise(r=>setTimeout(r,400));
+ await showProfile();
+})();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
