@@ -9,9 +9,9 @@ function statusLabel(s){if(!s)return '';const m={'Expédié par le fournisseur':
 function priceNum(p){const n=parseFloat(String(p.price||'0').replace(',','.'));return isNaN(n)?0:n;}
 
 // ---- Membres & drops (phase 2 : accès membre 1h avant) ----
-const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co',SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
+const TT_SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co',TT_SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
 let __sb=null,__member=null;
-function sbClient(){if(!__sb&&window.supabase){try{__sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}}return __sb;}
+function sbClient(){if(!__sb&&window.supabase){try{__sb=supabase.createClient(TT_SB_URL,TT_SB_KEY)}catch(e){}}return __sb;}
 async function isMember(){if(__member!==null)return __member;const c=sbClient();if(!c){__member=false;return false}
  try{const {data:{user}}=await c.auth.getUser();__member=!!user}catch(e){__member=false}
  return __member;}
