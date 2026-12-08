@@ -44,6 +44,9 @@
    <p class="lead">Chargement…</p>
   </div>
  </section>
+ <section>
+  <div id="related"></div>
+ </section>
 </main>
 
 <div id="toast"></div>
@@ -79,6 +82,7 @@ async function loadProduct(){
   c.push({id:p.id,at:Date.now()});saveCart(c);
   toast('Ajouté au panier !');
  });
+ loadRelated(p);
 }
 loadProduct();
 </script>

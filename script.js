@@ -31,6 +31,7 @@ async function loadCatalog(){
 }
 async function loadProducts(){
  const items=sortProducts(await loadCatalog());
+ const ln=document.getElementById('loadNote');if(ln)ln.remove();
  const grid=document.getElementById('grid');
  const chipsBox=document.getElementById('chips');
  if(chipsBox){
@@ -61,6 +62,16 @@ async function loadProducts(){
   });
  }
  render();window.__products=items;
+}
+async function loadRelated(cur){
+ const box=document.getElementById('related');if(!box)return;
+ const items=(await loadCatalog()).filter(x=>x.id!==cur.id&&x.cat===cur.cat).slice(0,4);
+ if(!items.length)return;
+ box.innerHTML='<h3 style="margin-bottom:12px">Dans le même esprit</h3><div class="grid tight">'
+  +items.map(p=>'<a class="pcard" href="produit.html?id='+encodeURIComponent(p.id)+'">'
+   +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
+   +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('')
+  +'</div>';
 }
 async function loadHome(){
  const items=await loadCatalog();
