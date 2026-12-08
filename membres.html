@@ -21,6 +21,9 @@
  .msg{margin-top:12px;font-size:14px;color:var(--ok)}
  .msg.err{color:#ff6b6b}
  .hidden{display:none}
+ .catrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+ .catrow:last-child{border-bottom:none}
+ .votedtag{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ok);margin-left:6px}
 </style>
 </head>
 <body>
@@ -75,8 +78,21 @@
   </div>
   <div class="tool" style="margin-top:16px">
    <h2>Tes avantages membres</h2>
-   <p class="desc">· Drops visibles <b>1 heure avant</b> tout le monde (ça arrive bientôt, la mécanique est en route)<br>· Des coins gagnés en participant (défis, votes, partages)<br>· Ton pseudo dans la communauté TOUTIC</p>
+   <p class="desc">· Drops visibles <b>1 heure avant</b> tout le monde (en ligne)
+· Tu proposes et votes les <b>catégories de la boutique</b><br>· Des coins gagnés en participant (défis, votes, partages)<br>· Ton pseudo dans la communauté TOUTIC</p>
   </div>
+ </section>
+
+ <!-- Catégories de la communauté (phase 3) -->
+ <section id="catBox" class="tool" style="margin-top:16px">
+  <h2>Catégories de la communauté</h2>
+  <p class="desc">Les membres proposent, tout le monde vote. À 10 votes, la catégorie entre officiellement dans la boutique.</p>
+  <div id="catList"><p class="desc">Chargement…</p></div>
+  <div style="display:flex;gap:8px;margin-top:14px">
+   <input type="text" id="newCat" maxlength="30" placeholder="Ta catégorie (ex : Rétro gaming)" style="flex:1">
+   <button class="btn small" id="proposeBtn">Proposer</button>
+  </div>
+  <p class="msg" id="catMsg"></p>
  </section>
 
 </main>
@@ -136,6 +152,39 @@ $('saveBtn').onclick=async()=>{
 
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
 
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+async function loadCats(){
+ const box=$('catList');if(!box)return;
+ const {data:cats,error}=await sb.from('categories').select('*').order('votes',{ascending:false}).order('created_at',{ascending:true}).limit(30);
+ if(error){box.innerHTML='<p class="desc">Impossible de charger pour le moment.</p>';return}
+ if(!cats||!cats.length){box.innerHTML='<p class="desc">Aucune proposition encore. Sois le premier à lancer une catégorie !</p>';return}
+ const {data:{user}}=await sb.auth.getUser();
+ let mine=new Set();
+ if(user){const {data:mv}=await sb.from('category_votes').select('category_id').eq('user_id',user.id);if(mv)mine=new Set(mv.map(v=>v.category_id))}
+ box.innerHTML='';
+ cats.forEach(c=>{
+  const row=document.createElement('div');row.className='catrow';
+  const voted=mine.has(c.id);
+  row.innerHTML='<div><b>'+esc(c.name)+'</b>'+(voted?'<span class="votedtag">ton vote</span>':'')+'</div>';
+  const b=document.createElement('button');b.className='btn small ghost';b.textContent='▲ '+c.votes;b.disabled=voted;
+  b.onclick=async()=>{b.disabled=true;const {error:e}=await sb.rpc('vote_category',{p_id:c.id});if(e){toast('Erreur : '+e.message);b.disabled=false}else{toast('Vote pris en compte');loadCats()}};
+  row.appendChild(b);box.appendChild(row);
+ });
+}
+
+$('proposeBtn').onclick=async()=>{
+ const msg=$('catMsg');msg.className='msg';msg.textContent='';
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user){msg.className='msg err';msg.textContent='Connecte-toi en haut pour proposer et voter.';return}
+ const name=$('newCat').value.trim();
+ if(name.length<2){msg.className='msg err';msg.textContent='Au moins 2 caractères.';return}
+ const {error}=await sb.from('categories').insert({name:name,created_by:user.id});
+ if(error){msg.className='msg err';msg.textContent=(error.message||'').indexOf('duplicate')>-1?'Cette catégorie existe déjà.':'Erreur : '+error.message}
+ else{$('newCat').value='';msg.className='msg';msg.textContent='Proposée ! Fais-la voter par la communauté.';loadCats()}
+};
+
 function toast(t){const el=$('toast');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,2200)}
 
 sb.auth.onAuthStateChange((e)=>{if(e==='SIGNED_IN'||e==='USER_UPDATED')showProfile()});
@@ -144,6 +193,7 @@ sb.auth.onAuthStateChange((e)=>{if(e==='SIGNED_IN'||e==='USER_UPDATED')showProfi
  // petit délai : le token du lien magique est lu depuis l'URL au chargement
  await new Promise(r=>setTimeout(r,400));
  await showProfile();
+ loadCats();
 })();
 </script>
 <script src="script.js"></script>

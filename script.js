@@ -70,6 +70,9 @@ async function loadProducts(){
  if(chipsBox){
   const cats=['all'];
   items.forEach(p=>{if(!cats.includes(p.cat))cats.push(p.cat);});
+  // catégories votées par la communauté (10 votes minimum) en bout de fil
+ try{const sb=sbClient();if(sb){const r=await sb.from('categories').select('name,votes').gte('votes',10).order('votes',{ascending:false}).limit(4);
+  if(!r.error&&r.data)r.data.forEach(x=>{if(x.name&&!cats.includes(x.name))cats.push(x.name)});}}catch(e){}
   chipsBox.innerHTML=cats.map((c,i)=>'<button class="chip'+(i===0?' on':'')+'" data-filter="'+(c==='all'?'all':c.replace(/"/g,'&quot;'))+'">'+(c==='all'?'Tout':c)+'</button>').join('');
  }
  let filter='all';let query='';
