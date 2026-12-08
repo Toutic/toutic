@@ -182,6 +182,10 @@ function plusYm(){const d=new Date();return 'plus'+d.getFullYear()+String(d.getM
 $('plusPaidBtn').onclick=async()=>{
  const msg=$('plusMsg');msg.className='msg';msg.textContent='';
  $('plusPaidBtn').disabled=true;
+ // Gate : un abonnement doit exister côté Halo'pays avec cet email
+ let sub=null;
+ try{const r=await fetch('https://halopays.base44.app/api/apps/69f66c1e173ca1f0df1179e0/entities/Subscription?q='+encodeURIComponent(JSON.stringify({email:user.email})));sub=await r.json();}catch(e){}
+ if(!Array.isArray(sub)||!sub.length){$('plusPaidBtn').disabled=false;msg.className='msg err';msg.textContent='Aucun abonnement trouvé pour '+user.email+' côté paiement. Confirme d\u2019abord sur la page TOUTIC+ avec ce même email, puis reviens ici.';return;}
  const {data,error}=await sb.rpc('plus_activate',{p_ref:plusYm()});
  $('plusPaidBtn').disabled=false;
  if(error){msg.className='msg err';msg.textContent='Impossible d\u2019activer pour le moment.'}

@@ -115,6 +115,10 @@ $('actBtn').onclick=async()=>{
  const {data:{user}}=await sb.auth.getUser();
  if(!user){location.href='membres.html';return;}
  $('actBtn').disabled=true;
+ // Gate : on ne peut activer que si un abonnement existe côté Halo'pays avec CET email
+ let sub=null;
+ try{const r=await fetch('https://halopays.base44.app/api/apps/69f66c1e173ca1f0df1179e0/entities/Subscription?q='+encodeURIComponent(JSON.stringify({email:user.email})));sub=await r.json();}catch(e){}
+ if(!Array.isArray(sub)||!sub.length){$('actBtn').disabled=false;msg.className='msg err';msg.textContent='Aucun abonnement trouvé pour '+user.email+' côté paiement. Confirme d\u2019abord sur la page de paiement avec ce même email, puis reviens ici.';return;}
  const {data,error}=await sb.rpc('plus_activate',{p_ref:ym()});
  $('actBtn').disabled=false;
  if(error){msg.className='msg err';msg.textContent='Impossible d\u2019activer pour le moment.';}
