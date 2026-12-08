@@ -15,6 +15,13 @@ function sbClient(){if(!__sb&&window.supabase){try{__sb=supabase.createClient(TT
 async function isMember(){if(__member!==null)return __member;const c=sbClient();if(!c){__member=false;return false}
  try{const {data:{user}}=await c.auth.getUser();__member=!!user}catch(e){__member=false}
  return __member;}
+let __plus=null;
+async function isPlus(){if(__plus!==null)return __plus;const c=sbClient();if(!c){__plus=false;return false}
+ try{const {data:{user}}=await c.auth.getUser();if(!user){__plus=false;return false}
+  const {data:p}=await c.from('profiles').select('plus_until').eq('id',user.id).single();
+  const u=p&&p.plus_until?Date.parse(p.plus_until):0;__plus=u>Date.now();
+ }catch(e){__plus=false}
+ return __plus;}
 const EARLY_MS=3600000;
 function dropState(p){if(!p.drop_at)return null;const at=Date.parse(p.drop_at);if(isNaN(at))return null;
  const n=Date.now();if(n>=at)return{s:'open',at};if(n>=at-EARLY_MS)return{s:'early',at};return{s:'soon',at};}
@@ -140,7 +147,15 @@ async function renderCart(){
   return '<div class="cartitem">'+(p.img?'<img src="'+p.img+'" alt="">':'<div class="digi digism">'+initials(p.name)+'</div>')
    +'<div class="nm"><b>'+p.name+'</b><br><span class="tag">'+p.cat+' · '+statusLabel(p.status)+'</span></div>'
    +'<span class="pr">'+p.price+'</span><button data-remove="'+p.id+'">Retirer</button></div>';}).join('');
- const tot=document.getElementById('cartTotal');if(tot)tot.textContent=total.toFixed(2).replace('.',',')+' €';
+ const digitalOnly=rows.length&&rows.every(p=>/digital/i.test(p.cat||''));
+ const plus=await isPlus();
+ const port=(!digitalOnly&&!plus)?4.99:0;
+ const grand=total+port;
+ const portLine=port>0
+  ?'<div class="total" style="font-size:14px"><span>Port (France) — <a href="plus.html" style="color:var(--acc)">offert avec TOUTIC+</a></span><span>'+port.toFixed(2).replace('.',',')+' €</span></div>'
+  :(digitalOnly?'':'<div class="total" style="font-size:14px;color:var(--ok)"><span>Port (France) — offert, merci TOUTIC+</span><span>0,00 €</span></div>');
+ if(tb)tb.innerHTML=portLine+'<div class="total"><span>Total</span><span id="cartTotal">'+grand.toFixed(2).replace('.',',')+' €</span></div>';
+ const tot=document.getElementById('cartTotal');if(tot)tot.textContent=grand.toFixed(2).replace('.',',')+' €';
 }
 document.addEventListener('click',e=>{
  const r=e.target.closest('[data-remove]');
@@ -157,11 +172,16 @@ async function orderSubmit(e){
  const rows=cartItems().map(x=>items.find(p=>p.id===x.id)).filter(Boolean);
  if(!rows.length){toast('Ton panier est vide');return;}
  let total=0;rows.forEach(p=>{let pr=parseFloat(p.price.replace(',','.'));if(!isNaN(pr))total+=pr;});
+ const digitalOnly=rows.every(p=>/digital/i.test(p.cat||''));
+ const plus=await isPlus();
+ const port=(!digitalOnly&&!plus)?4.99:0;
+ total+=port;
  const fd=new FormData(e.target);
  const body=new URLSearchParams();
  body.set('form-name','commandes');body.set('prenom',prenom);body.set('email',email);
  body.set('produits',rows.map(p=>p.id+' | '+p.name+' | '+p.price).join(' ;; '));
  body.set('nb_produits',String(rows.length));
+ body.set('port',port.toFixed(2).replace('.',',')+' €');
  body.set('total',total.toFixed(2).replace('.',',')+' €');
  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});}catch(err){}
  saveCart([]);renderCart();

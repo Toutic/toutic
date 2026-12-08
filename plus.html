@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOUTIC+ — L'abonnement membres</title>
+<meta name="description" content="TOUTIC+ : port offert sur chaque commande, coins doublés, badge PLUS. 4,99 € par mois.">
+<meta name="theme-color" content="#0c0d10">
+<meta property="og:title" content="TOUTIC+ — L'abonnement membres">
+<meta property="og:description" content="Port offert, coins doublés, badge PLUS. 4,99 € par mois.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toutic.github.io/toutic/plus.html">
+<meta property="og:image" content="https://toutic.github.io/toutic/img/boutique.png">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+ .pluswrap{max-width:720px;margin:0 auto}
+ .plusprice{display:flex;align-items:baseline;gap:8px;justify-content:center;margin:18px 0}
+ .plusprice b{font-family:Anton;font-size:56px;color:var(--acc)}
+ .plusprice span{color:var(--mut);font-size:14px}
+ .plusgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+ .plusitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+ .plusitem b{display:block;font-size:15px;margin-bottom:4px}
+ .plusitem span{font-size:13px;color:var(--mut)}
+ .plusbadge{display:inline-block;background:var(--acc);color:#0c0d10;font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+ .msg{margin-top:12px;font-size:14px;color:var(--ok)}
+ .msg.err{color:#ff6b6b}
+ .hidden{display:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="index.html">TOUTIC<span>.</span></a>
+ <button id="menuBtn" aria-label="Menu">☰</button>
+ <div class="navlinks" id="navlinks">
+  <a href="index.html">Accueil</a>
+  <a href="boutique.html">Boutique</a>
+  <a href="labo.html">Le Labo</a>
+  <a href="club.html">Le Club</a>
+  <a href="plus.html" class="on">TOUTIC+</a>
+  <a href="membres.html">Membres</a>
+  <a href="panier.html" id="cartLink">Panier (0)</a>
+ </div>
+</div></nav>
+
+<header class="hero" style="padding:60px 0 40px">
+ <div class="wrap">
+  <p class="kicker">Abonnement</p>
+  <h1>TOUTIC<span style="color:var(--acc)">+</span>, c'est <em>plus</em>.</h1>
+  <p class="lead">Le port offert sur chaque commande, des coins qui comptent double et ton badge PLUS. Tout ça pour moins qu'un menu.</p>
+ </div>
+</header>
+
+<main class="wrap pluswrap">
+ <div class="plusprice"><b>4,99 €</b><span>/ mois · sans engagement</span></div>
+
+ <div class="plusgrid">
+  <div class="plusitem"><b>📦 Port offert</b><span>Sur chaque commande vers la France. Les autres paient 4,99 € de port, toi zéro.</span></div>
+  <div class="plusitem"><b>🪙 Coins doublés</b><span>Votes, catégories, commandes, défi de la semaine : tout compte double tant que TOUTIC+ est actif.</span></div>
+  <div class="plusitem"><b>⭐ Badge PLUS</b><span>Ton statut TOUTIC+ s'affiche sur ton profil membre.</span></div>
+  <div class="plusitem"><b>⏰ Drops en avance</b><span>Les drops s'ouvrent pour toi une heure avant tout le monde (déjà inclus avec le compte membre).</span></div>
+ </div>
+
+ <div class="tool">
+  <h2>S'abonner</h2>
+  <p class="desc">Le paiement passe par Halo'pays en mode abonnement : 4,99 € prélevés chaque mois, tu arrêtes quand tu veux.</p>
+  <a class="btn wide" id="subBtn" href="https://halopays.base44.app/pay/toutic-plus?montant=4.99&src=toutic-plus" style="margin-top:14px;display:block;text-align:center">S'abonner à TOUTIC+ — 4,99 €/mois</a>
+  <button class="btn wide ghost" id="actBtn" style="margin-top:10px">J'ai payé : activer TOUTIC+</button>
+  <p class="msg" id="plusMsg"></p>
+ </div>
+
+ <div class="tool hidden" id="activeBox">
+  <h2>TOUTIC+ actif <span class="plusbadge">PLUS</span></h2>
+  <p class="desc" id="activeUntil">…</p>
+  <p class="desc">Ton port est offert au panier et tes coins comptent double. Le badge PLUS est sur ton profil.</p>
+ </div>
+
+ <p class="desc" style="margin-top:18px">Besoin d'un compte membre d'abord ? <a href="membres.html">C'est gratuit, ici</a>.</p>
+</main>
+
+<div id="toast"></div>
+<footer><div class="wrap">
+ <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="membres.html">Membres</a><a href="admin.html">Espace admin</a>
+ <p>© 2026 TOUTIC. Tout est là.</p>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co';
+const SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+
+function ym(){const d=new Date();return 'plus'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0');}
+
+async function refresh(){
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user){$('actBtn').textContent='Se connecter d\u2019abord (membres), puis activer';$('actBtn').onclick=()=>location.href='membres.html';return;}
+ const {data:p}=await sb.from('profiles').select('plus_until').eq('id',user.id).single();
+ const until=p&&p.plus_until?new Date(p.plus_until):null;
+ if(until&&until>new Date()){
+  $('activeBox').classList.remove('hidden');
+  $('activeUntil').textContent='Actif jusqu\u2019au '+until.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+'.';
+  $('subBtn').classList.add('hidden');$('actBtn').classList.add('hidden');
+ }
+}
+
+$('actBtn').onclick=async()=>{
+ const msg=$('plusMsg');msg.className='msg';msg.textContent='';
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user){location.href='membres.html';return;}
+ $('actBtn').disabled=true;
+ const {data,error}=await sb.rpc('plus_activate',{p_ref:ym()});
+ $('actBtn').disabled=false;
+ if(error){msg.className='msg err';msg.textContent='Impossible d\u2019activer pour le moment.';}
+ else{msg.className='msg';msg.textContent='TOUTIC+ activ\u00e9 ! Profite du port offert et des coins doubl\u00e9s.';toast('TOUTIC+ activ\u00e9');refresh();}
+};
+
+function toast(t){const el=$('toast');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,2200)}
+const btn=document.getElementById('menuBtn'),links=document.getElementById('navlinks');
+if(btn&&links)btn.addEventListener('click',()=>links.classList.toggle('open'));
+(async()=>{await new Promise(r=>setTimeout(r,300));refresh();})();
+</script>
+<script src="script.js"></script>
+</body>
+</html>

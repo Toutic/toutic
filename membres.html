@@ -35,6 +35,7 @@
   <a href="boutique.html">Boutique</a>
   <a href="labo.html">Le Labo</a>
   <a href="club.html">Le Club</a>
+  <a href="plus.html">TOUTIC+</a>
   <a href="membres.html" class="on">Membres</a>
   <a href="panier.html" id="cartLink">Panier (0)</a>
  </div>
@@ -82,6 +83,17 @@
    <p class="desc" id="defiProgress">…</p>
    <button class="btn small" id="claimBtn" disabled>Récupérer mes 100 coins</button>
    <p class="msg" id="defiMsg"></p>
+  </div>
+  <div class="tool hidden" id="plusBox" style="margin-top:16px">
+   <h2>Passe en <span style="color:var(--acc)">TOUTIC+</span></h2>
+   <p class="desc">4,99 € par mois, sans engagement : <b>port offert</b> sur chaque commande vers la France (les autres paient 4,99 €), <b>coins doublés</b> (votes, catégories, commandes, défis) et ton <b>badge PLUS</b> sur le profil.</p>
+   <a class="btn small" href="plus.html" style="margin-top:12px;display:inline-block">Voir TOUTIC+</a>
+   <button class="btn small ghost" id="plusPaidBtn" style="margin-top:12px">J'ai payé : activer TOUTIC+</button>
+   <p class="msg" id="plusMsg"></p>
+  </div>
+  <div class="tool hidden" id="plusActive" style="margin-top:16px">
+   <h2>TOUTIC+ <span style="background:var(--acc);color:#0c0d10;font-weight:800;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px">PLUS</span></h2>
+   <p class="desc">…</p>
   </div>
   <div class="tool" style="margin-top:16px">
    <h2>Tes avantages membres</h2>
@@ -132,6 +144,12 @@ async function showProfile(){
  $('statCoins').textContent=(p&&p.coins!=null)?p.coins:0;
  $('statSince').textContent=fmtDate((p&&p.created_at)||user.created_at);
  $('username').value=(p&&p.username)||user.email.split('@')[0];
+ const until=p&&p.plus_until?new Date(p.plus_until):null;
+ const isPlus=until&&until>new Date();
+ $('statMember').textContent=isPlus?'TOUTIC+':'Membre';
+ $('statMember').style.color=isPlus?'var(--acc)':'';
+ const pb=document.getElementById('plusBox');if(pb)pb.classList.toggle('hidden',!!isPlus);
+ const pa=document.getElementById('plusActive');if(pa){pa.classList.toggle('hidden',!isPlus);if(isPlus)pa.querySelector('p.desc').textContent='Actif jusqu\u2019au '+until.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' : port offert au panier et coins doubl\u00e9s.';}
  if(typeof refreshDefi==='function')refreshDefi();
 }
 
@@ -159,6 +177,16 @@ $('saveBtn').onclick=async()=>{
 };
 
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+function plusYm(){const d=new Date();return 'plus'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0');}
+$('plusPaidBtn').onclick=async()=>{
+ const msg=$('plusMsg');msg.className='msg';msg.textContent='';
+ $('plusPaidBtn').disabled=true;
+ const {data,error}=await sb.rpc('plus_activate',{p_ref:plusYm()});
+ $('plusPaidBtn').disabled=false;
+ if(error){msg.className='msg err';msg.textContent='Impossible d\u2019activer pour le moment.'}
+ else{msg.className='msg';msg.textContent='TOUTIC+ activ\u00e9 ! Port offert et coins doubl\u00e9s.';toast('TOUTIC+ activ\u00e9');showProfile()}
+};
 
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
