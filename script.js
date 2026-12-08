@@ -5,6 +5,13 @@ function saveCart(c){localStorage.setItem('toutic-cart',JSON.stringify(c));updat
 function cartCount(){return cartItems().length;}
 function updateCartLink(){const l=document.getElementById('cartLink');if(l)l.textContent='Panier ('+cartCount()+')';}
 function initials(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
+function statusLabel(s){if(!s)return '';const m={'Expédié par le fournisseur':'Expédition depuis l\'Europe'};return m[s]||s;}
+function priceNum(p){const n=parseFloat(String(p.price||'0').replace(',','.'));return isNaN(n)?0:n;}
+function sortProducts(items){
+ const pop=items.filter(p=>(p.pop||0)>0).sort((a,b)=>(b.pop||0)-(a.pop||0));
+ const rest=items.filter(p=>!(p.pop>0)).map(p=>({p:p,k:Math.random()*(1+priceNum(p))})).sort((a,b)=>a.k-b.k).map(x=>x.p);
+ return pop.concat(rest);
+}
 function productMedia(p){return p.img?'<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">':'<div class="digi">'+initials(p.name)+'</div>';}
 function backInit(){const b=document.createElement('button');b.id='backBtn';b.className='backbtn';b.textContent='← Retour';
  b.addEventListener('click',()=>{let same=false;try{same=new URL(document.referrer).host===location.host}catch(e){}
@@ -17,23 +24,47 @@ async function loadCatalog(){
  const r=await fetch('products.json');return await r.json();
 }
 async function loadProducts(){
- const items=await loadCatalog();
- const grid=document.getElementById('grid');const chips=document.querySelectorAll('.chip');
- let filter='all';
+ const items=sortProducts(await loadCatalog());
+ const grid=document.getElementById('grid');
+ const chipsBox=document.getElementById('chips');
+ if(chipsBox){
+  const cats=['all'];
+  items.forEach(p=>{if(!cats.includes(p.cat))cats.push(p.cat);});
+  chipsBox.innerHTML=cats.map((c,i)=>'<button class="chip'+(i===0?' on':'')+'" data-filter="'+(c==='all'?'all':c.replace(/"/g,'&quot;'))+'">'+(c==='all'?'Tout':c)+'</button>').join('');
+ }
+ let filter='all';let query='';
+ const search=document.getElementById('search');
+ if(search)search.addEventListener('input',()=>{query=search.value.trim().toLowerCase();render();});
+ function bindChips(){
+  const chips=document.querySelectorAll('.chip');
+  chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('on'));c.classList.add('on');filter=c.dataset.filter;render();}));
+ }
+ bindChips();
  function render(){
   grid.innerHTML='';
-  items.filter(p=>filter==='all'||p.cat===filter).forEach(p=>{
+  const shown=items.filter(p=>(filter==='all'||p.cat===filter)&&(!query||p.name.toLowerCase().includes(query)));
+  if(!shown.length){grid.innerHTML='<p class="note">Aucun produit ne correspond à ta recherche.</p>';return;}
+  shown.forEach(p=>{
    const el=document.createElement('article');el.className='pcard';
    el.innerHTML='<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
     +'<div class="body"><h4>'+p.name+'</h4><p class="desc">'+p.desc+'</p>'
-    +'<span class="pill">'+p.status+'</span>'
+    +'<span class="pill">'+statusLabel(p.status)+'</span>'
     +'<div class="row"><span class="price">'+p.price+'</span></div>'
     +'<a class="btn wide" href="produit.html?id='+encodeURIComponent(p.id)+'">Voir le produit</a></div>';
    grid.appendChild(el);
   });
  }
- chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('on'));c.classList.add('on');filter=c.dataset.filter;render();}));
  render();window.__products=items;
+}
+async function loadHome(){
+ const items=await loadCatalog();
+ const count=document.getElementById('prodCount');
+ if(count)count.textContent=items.length+' produits en ligne, de nouveaux arrivent chaque jour.';
+ const box=document.getElementById('featured');if(!box)return;
+ const top=sortProducts(items).slice(0,4);
+ box.innerHTML=top.map(p=>'<a class="pcard" href="produit.html?id='+encodeURIComponent(p.id)+'">'
+  +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
+  +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('');
 }
 async function renderCart(){
  const list=document.getElementById('cartList');if(!list)return;
@@ -45,7 +76,7 @@ async function renderCart(){
  let total=0;
  list.innerHTML=rows.map(p=>{let pr=parseFloat(p.price.replace(',','.'));if(isNaN(pr))pr=0;total+=pr;
   return '<div class="cartitem">'+(p.img?'<img src="'+p.img+'" alt="">':'<div class="digi digism">'+initials(p.name)+'</div>')
-   +'<div class="nm"><b>'+p.name+'</b><br><span class="tag">'+p.cat+' · '+p.status+'</span></div>'
+   +'<div class="nm"><b>'+p.name+'</b><br><span class="tag">'+p.cat+' · '+statusLabel(p.status)+'</span></div>'
    +'<span class="pr">'+p.price+'</span><button data-remove="'+p.id+'">Retirer</button></div>';}).join('');
  const tot=document.getElementById('cartTotal');if(tot)tot.textContent=total.toFixed(2).replace('.',',')+' €';
 }
@@ -71,7 +102,7 @@ async function orderSubmit(e){
  body.set('nb_produits',String(rows.length));
  body.set('total',total.toFixed(2).replace('.',',')+' €');
  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});}catch(err){}
- saveCart([]);renderCart();e.target.reset();
+ saveCart([]);renderCart();
  toast('Commande envoyée ! On te redirige vers le paiement...');
  window.location.href='https://halopays.base44.app/pay/toutic-commande?montant='+total.toFixed(2)+'&src=toutic';
 }
