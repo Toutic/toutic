@@ -56,6 +56,7 @@
  <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="membres.html">Membres</a><a href="admin.html">Espace admin</a>
  <p>© 2026 TOUTIC. Tout est là.</p>
 </div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="script.js"></script>
 <script>
 async function loadProduct(){
@@ -77,6 +78,29 @@ async function loadProduct(){
   +'<button class="btn wide" id="addBtn">Ajouter au panier</button>'
   +'<a class="btn ghost wide" href="panier.html" style="margin-top:10px">Voir le panier</a>'
   +'</div>';
+ const ds=dropState(p);
+ if(ds&&ds.s!=='open'){
+  const member=await isMember();
+  const pass=dropUnlocked(p.id);
+  if(!(ds.s==='early'&&(member||pass))){
+   const ouvreM=fmtHour(ds.at-EARLY_MS),ouvreP=fmtHour(ds.at);
+   document.getElementById('addBtn').outerHTML=
+    '<div class="tool" style="margin-top:14px"><b>Drop r\u00e9serv\u00e9 aux membres</b>'
+    +'<p class="desc">'+(ds.s==='early'
+      ?'Les membres y ont acc\u00e8s d\u00e8s '+ouvreM+'. Public '+ouvreP+'.'
+      :'Ouvre \u00e0 tous '+ouvreP+'. Les membres y acc\u00e8dent une heure avant, \u00e0 '+ouvreM+'.')+'</p>'
+    +'<div id="cd" style="font-family:Anton;font-size:32px;color:var(--acc);margin:6px 0">'+fmtCountdown(ds.at-(ds.s==='early'?0:EARLY_MS)-Date.now())+'</div>'
+    +'<a class="btn wide" href="https://halopays.base44.app/pay/toutic-drop?montant=1.50&src=drop-'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">D\u00e9bloquer ce drop maintenant · 1,50 \u20ac</a>'
+    +'<button class="btn ghost wide" id="paidBtn" style="margin-top:8px">J\u2019ai pay\u00e9 : d\u00e9bloquer</button>'
+    +'<a class="btn ghost wide" href="membres.html" style="margin-top:8px">Devenir membre (gratuit, tous les drops)</a>'
+    +'<p class="desc" id="paidMsg" style="margin-top:8px">Tu as pay\u00e9 le pass ? Reviens sur cette page et clique sur \u00ab J\u2019ai pay\u00e9 \u00bb pour ouvrir le drop tout de suite.</p></div>';
+   document.getElementById('paidBtn').addEventListener('click',()=>{unlockDrop(p.id);toast('Drop d\u00e9bloqu\u00e9, bonne d\u00e9couverte !');setTimeout(()=>location.reload(),600);});
+   setInterval(()=>{const c=document.getElementById('cd');if(c)c.textContent=fmtCountdown(ds.at-(ds.s==='early'?0:EARLY_MS)-Date.now());},30000);
+   loadRelated(p);return;
+  }
+  const libelle=member?'Acc\u00e8s membre actif : tu es une heure en avance':'Pass actif : drop d\u00e9bloqu\u00e9, tu es une heure en avance';
+  document.getElementById('addBtn').outerHTML='<span class="pill" style="border-color:var(--ok);color:var(--ok);margin-bottom:8px">'+libelle+'</span><button class="btn wide" id="addBtn">Ajouter au panier</button>';
+ }
  document.getElementById('addBtn').addEventListener('click',()=>{
   const c=cartItems();
   if(c.some(x=>x.id===p.id)){toast('Il est déjà dans ton panier');return;}

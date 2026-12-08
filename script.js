@@ -7,6 +7,39 @@ function updateCartLink(){const l=document.getElementById('cartLink');if(l)l.tex
 function initials(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
 function statusLabel(s){if(!s)return '';const m={'Expédié par le fournisseur':'Expédition depuis l\'Europe'};return m[s]||s;}
 function priceNum(p){const n=parseFloat(String(p.price||'0').replace(',','.'));return isNaN(n)?0:n;}
+
+// ---- Membres & drops (phase 2 : accès membre 1h avant) ----
+const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co',SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
+let __sb=null,__member=null;
+function sbClient(){if(!__sb&&window.supabase){try{__sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}}return __sb;}
+async function isMember(){if(__member!==null)return __member;const c=sbClient();if(!c){__member=false;return false}
+ try{const {data:{user}}=await c.auth.getUser();__member=!!user}catch(e){__member=false}
+ return __member;}
+const EARLY_MS=3600000;
+function dropState(p){if(!p.drop_at)return null;const at=Date.parse(p.drop_at);if(isNaN(at))return null;
+ const n=Date.now();if(n>=at)return{s:'open',at};if(n>=at-EARLY_MS)return{s:'early',at};return{s:'soon',at};}
+function sameDay(a,b){return a.toDateString()===b.toDateString();}
+function fmtHour(ts){const d=new Date(ts),t=new Date(),dem=new Date(Date.now()+86400000);
+ const j=sameDay(d,t)?"aujourd\u2019hui":sameDay(d,dem)?"demain":d.toLocaleDateString('fr-FR',{weekday:'long'});
+ return j+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
+function fmtCountdown(ms){ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);
+ return (h?h+' h ':'')+m+' min';}
+function dropUnlocked(id){try{return localStorage.getItem('toutic-pass-'+id)==='1'}catch(e){return false}}
+function unlockDrop(id){try{localStorage.setItem('toutic-pass-'+id,'1')}catch(e){}}
+function dropCard(p,acc){
+ const ds=acc.ds,access=acc.access,locked=acc.locked;
+ const badge=access==='member'?'DROP · MEMBRES':'DROP';
+ const info=locked
+  ?(ds.s==='early'
+    ?'<b>Les membres y sont d\u00e9j\u00e0.</b> Connecte-toi pour ouvrir maintenant · public '+fmtHour(ds.at)
+    :'Acc\u00e8s membres '+fmtHour(ds.at-EARLY_MS)+' · public '+fmtHour(ds.at))
+  :'Ouverture pour tous : '+fmtHour(ds.at);
+ const target=ds.s==='early'&&!locked?ds.at:(ds.s==='early'?ds.at-EARLY_MS:ds.at);
+ return '<a class="pcard" href="produit.html?id='+encodeURIComponent(p.id)+'">'
+  +'<div class="ph">'+productMedia(p)+'<span class="badge">'+badge+'</span></div>'
+  +'<div class="body"><h4>'+p.name+'</h4><p class="desc">'+info+(locked?'<br><span class="dropcd" data-at="'+target+'">'+fmtCountdown(target-Date.now())+'</span>':'')+'</p>'
+  +'<div class="row"><span class="price">'+p.price+'</span></div></div></a>';
+}
 function sortProducts(items){
  const pop=items.filter(p=>(p.pop||0)>0).sort((a,b)=>(b.pop||0)-(a.pop||0));
  const rest=items.filter(p=>!(p.pop>0)).map(p=>({p:p,k:Math.random()*(1+priceNum(p))})).sort((a,b)=>a.k-b.k).map(x=>x.p);
@@ -47,21 +80,30 @@ async function loadProducts(){
   chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('on'));c.classList.add('on');filter=c.dataset.filter;render();}));
  }
  bindChips();
- function render(){
+ async function render(){
+  const member=await isMember();
   grid.innerHTML='';
   const shown=items.filter(p=>(filter==='all'||p.cat===filter)&&(!query||p.name.toLowerCase().includes(query)||(p.desc||'').toLowerCase().includes(query)||(p.cat||'').toLowerCase().includes(query)));
   if(!shown.length){grid.innerHTML='<p class="note">Aucun produit ne correspond à ta recherche.</p>';return;}
   shown.forEach(p=>{
+   const ds=dropState(p);
    const el=document.createElement('article');el.className='pcard';
-   el.innerHTML='<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
-    +'<div class="body"><h4>'+p.name+'</h4><p class="desc">'+p.desc+'</p>'
-    +'<span class="pill">'+statusLabel(p.status)+'</span>'
-    +'<div class="row"><span class="price">'+p.price+'</span></div>'
-    +'<a class="btn wide" href="produit.html?id='+encodeURIComponent(p.id)+'">Voir le produit</a></div>';
+   if(ds&&ds.s!=='open'){
+    const pass=dropUnlocked(p.id);
+    const card=dropCard(p,{ds:ds,access:member?'member':(pass?'pass':null),locked:!(ds.s==='early'&&(member||pass))});
+    el.innerHTML=card.replace('<a class="pcard" href','<a class="pcard" style="grid-column:1/-1" href');
+   }else{
+    el.innerHTML='<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
+     +'<div class="body"><h4>'+p.name+'</h4><p class="desc">'+p.desc+'</p>'
+     +'<span class="pill">'+statusLabel(p.status)+'</span>'
+     +'<div class="row"><span class="price">'+p.price+'</span></div>'
+     +'<a class="btn wide" href="produit.html?id='+encodeURIComponent(p.id)+'">Voir le produit</a></div>';
+   }
    grid.appendChild(el);
   });
  }
  render();window.__products=items;
+ renderDrops(items);
 }
 async function loadRelated(cur){
  const box=document.getElementById('related');if(!box)return;
@@ -78,7 +120,7 @@ async function loadHome(){
  const count=document.getElementById('prodCount');
  if(count)count.textContent=items.length+' produits en ligne, de nouveaux arrivent chaque jour.';
  const box=document.getElementById('featured');if(!box)return;
- const top=sortProducts(items).slice(0,4);
+ const top=sortProducts(items.filter(p=>{const d=dropState(p);return !d||d.s==='open';})).slice(0,4);
  box.innerHTML=top.map(p=>'<a class="pcard" href="produit.html?id='+encodeURIComponent(p.id)+'">'
   +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
   +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('');
@@ -124,3 +166,18 @@ async function orderSubmit(e){
  window.location.href='https://halopays.base44.app/pay/toutic-commande?montant='+total.toFixed(2)+'&src=toutic';
 }
 document.addEventListener('submit',e=>{if(e.target.id==='orderForm')orderSubmit(e);});
+
+async function renderDrops(items){
+ const sec=document.getElementById('dropSection');if(!sec)return;
+ const member=await isMember();
+ const drops=items.filter(p=>{const d=dropState(p);return d&&d.s!=='open';});
+ if(!drops.length){sec.style.display='none';return;}
+ sec.style.display='block';
+ const grid=document.getElementById('dropGrid');
+ grid.innerHTML=drops.map(p=>{const ds=dropState(p);const pass=dropUnlocked(p.id);
+  return dropCard(p,{ds:ds,access:member?'member':(pass?'pass':null),locked:!(ds.s==='early'&&(member||pass))});}).join('');
+ const note=document.getElementById('dropNote');
+ if(note)note.innerHTML=member?'Tu es membre : les drops s\u2019ouvrent pour toi une heure avant tout le monde.':'Les membres connect\u00e9s ouvrent les drops une heure avant tout le monde. Pas membre ? Tu peux d\u00e9bloquer un drop seul pour 1,50 \u20ac sur sa page. Ou <a href="membres.html">devenir membre</a>, c\u2019est gratuit.';
+}
+setInterval(()=>{const g=document.getElementById('dropGrid');
+ if(g)g.querySelectorAll('.dropcd').forEach(el=>{el.textContent=fmtCountdown(Number(el.dataset.at)-Date.now());});},30000);
