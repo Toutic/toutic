@@ -76,10 +76,17 @@
    <button class="btn small ghost" id="logoutBtn" style="margin-top:12px">Se déconnecter</button>
    <p class="msg" id="profMsg"></p>
   </div>
+  <div class="tool" id="defiBox">
+   <h2>Défi de la semaine</h2>
+   <p class="desc">Vote 5 catégories différentes en 7 jours et gagne <b>100 coins</b>.</p>
+   <p class="desc" id="defiProgress">…</p>
+   <button class="btn small" id="claimBtn" disabled>Récupérer mes 100 coins</button>
+   <p class="msg" id="defiMsg"></p>
+  </div>
   <div class="tool" style="margin-top:16px">
    <h2>Tes avantages membres</h2>
    <p class="desc">· Drops visibles <b>1 heure avant</b> tout le monde (en ligne)
-· Tu proposes et votes les <b>catégories de la boutique</b><br>· Des coins gagnés en participant (défis, votes, partages)<br>· Ton pseudo dans la communauté TOUTIC</p>
+· Tu proposes et votes les <b>catégories de la boutique</b><br>· Des coins : <b>+2</b> par vote de catégorie, <b>+5</b> quand tu proposes une catégorie, <b>+100</b> au défi de la semaine<br>· Ton pseudo dans la communauté TOUTIC</p>
   </div>
  </section>
 
@@ -125,6 +132,7 @@ async function showProfile(){
  $('statCoins').textContent=(p&&p.coins!=null)?p.coins:0;
  $('statSince').textContent=fmtDate((p&&p.created_at)||user.created_at);
  $('username').value=(p&&p.username)||user.email.split('@')[0];
+ if(typeof refreshDefi==='function')refreshDefi();
 }
 
 $('sendBtn').onclick=async()=>{
@@ -169,7 +177,7 @@ async function loadCats(){
   const voted=mine.has(c.id);
   row.innerHTML='<div><b>'+esc(c.name)+'</b>'+(voted?'<span class="votedtag">ton vote</span>':'')+'</div>';
   const b=document.createElement('button');b.className='btn small ghost';b.textContent='▲ '+c.votes;b.disabled=voted;
-  b.onclick=async()=>{b.disabled=true;const {error:e}=await sb.rpc('vote_category',{p_id:c.id});if(e){toast('Erreur : '+e.message);b.disabled=false}else{toast('Vote pris en compte');loadCats()}};
+  b.onclick=async()=>{b.disabled=true;const {error:e}=await sb.rpc('vote_category',{p_id:c.id});if(e){toast('Erreur : '+e.message);b.disabled=false}else{toast('Vote pris en compte : +2 coins');try{await sb.rpc('award_coins',{p_kind:'vote_cat',p_ref:'cat'+c.id})}catch(_e){};loadCats();showProfile();refreshDefi()}};
   row.appendChild(b);box.appendChild(row);
  });
 }
@@ -180,9 +188,26 @@ $('proposeBtn').onclick=async()=>{
  if(!user){msg.className='msg err';msg.textContent='Connecte-toi en haut pour proposer et voter.';return}
  const name=$('newCat').value.trim();
  if(name.length<2){msg.className='msg err';msg.textContent='Au moins 2 caractères.';return}
- const {error}=await sb.from('categories').insert({name:name,created_by:user.id});
+ const {data:ins,error}=await sb.from('categories').insert({name:name,created_by:user.id}).select('id');
  if(error){msg.className='msg err';msg.textContent=(error.message||'').indexOf('duplicate')>-1?'Cette catégorie existe déjà.':'Erreur : '+error.message}
- else{$('newCat').value='';msg.className='msg';msg.textContent='Proposée ! Fais-la voter par la communauté.';loadCats()}
+ else{try{await sb.rpc('award_coins',{p_kind:'propose_cat',p_ref:'cat'+ins[0].id})}catch(_e){}
+  $('newCat').value='';msg.className='msg';msg.textContent='Proposée (+5 coins) ! Fais-la voter par la communauté.';loadCats();showProfile()}
+};
+
+
+async function refreshDefi(){
+ const {data:{user}}=await sb.auth.getUser();if(!user)return;
+ const {data:mv}=await sb.from('category_votes').select('category_id').eq('user_id',user.id).gte('created_at',new Date(Date.now()-7*864e5).toISOString());
+ const n=new Set((mv||[]).map(v=>v.category_id)).size;
+ $('defiProgress').textContent=n+' / 5 votes cette semaine';
+ $('claimBtn').disabled=n<5;
+}
+
+$('claimBtn').onclick=async()=>{
+ const msg=$('defiMsg');msg.className='msg';msg.textContent='';
+ const {data,error}=await sb.rpc('claim_weekly');
+ if(error){msg.className='msg err';msg.textContent='Défi pas encore terminé : il manque des votes.'}
+ else{msg.className='msg';msg.textContent='+'+data+' coins !';toast('Défi validé : +'+data+' coins');showProfile();refreshDefi()}
 };
 
 function toast(t){const el=$('toast');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,2200)}
