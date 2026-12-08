@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "days": {},
   "total_answered": 0,
   "badges": [],
   "exercise": {
-    "jour": 22,
-    "text": "jour TOUTIC, décision de patron : le bonnet Y2K crâne te coûte 25 € à l'achat, fixes son prix TOUTIC et décide du bonus buzz.",
-    "sent": "2026-12-07",
+    "jour": 23,
+    "text": "jour ETS2, décision de tournée : ta Scania est à Rouen, la livraison est à Marseille, 900 km. Départ demain 6h. Planifie la journée.",
+    "sent": "2026-12-08",
     "questions": [
-      "Le bonnet Y2K crâne de ta boutique te coûte 25 € à l'achat. À combien le vends-tu sur TOUTIC ?",
-      "Explique ton calcul en une phrase (quelle règle de marge tu appliques).",
-      "Un créateur fait un buzz sur ce bonnet : tu l'offres en bonus gratuit sur les commandes, oui ou non ? Pourquoi en une phrase ?"
+      "À 90 km/h de moyenne, combien d'heures de conduite pour 900 km ?",
+      "Tu peux finir en une journée avec la limite journalière normale de conduite ? Réponds oui ou non en une phrase (pense à la règle des 10 h).",
+      "Combien de pauses de 45 min minimum tu dois caser pendant cette journée, et pourquoi en une phrase ?"
     ]
   },
   "answers": [],
