@@ -30,8 +30,10 @@
  <div class="loginbox">
   <h2 style="font-size:30px">Espace admin</h2>
   <p class="lead center">Réservé à l'équipe TOUTIC. Connecte-toi avec le compte admin de l'équipe.</p>
-  <button class="btn wide" id="idOpen">Se connecter</button>
-  <p class="note center" style="margin-top:14px;line-height:1.6">Première fois ? Ouvre le mail d'invitation (celui du site TOUTIC) dans ta boîte et clique le lien pour créer ton mot de passe admin. Ensuite ce bouton marche direct.</p>
+  <label for="adminEmail" style="margin-top:14px">E-mail admin</label>
+  <input type="email" id="adminEmail" placeholder="admin@toutic" autocomplete="email">
+  <button class="btn wide" id="idOpen" style="margin-top:14px">Recevoir mon lien de connexion</button>
+  <p class="note center" style="margin-top:14px;line-height:1.6">On t'envoie un lien magique par e-mail, comme sur la page membres. Clique dessus : tu es connecté.</p>
   <p class="note" id="idErr" style="margin-top:10px"></p>
  </div>
 </main>
@@ -96,7 +98,7 @@
 
 <div id="toast"></div>
 <footer><div class="wrap"><p>© 2026 TOUTIC. Tout est là.</p></div></footer>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="script.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -173,14 +175,34 @@ document.querySelector('form[name="nouveau-produit"]').addEventListener('submit'
  finally{$('np-send').disabled=false;$('np-send').textContent=f.mode==='modif'?'Enregistrer les modifications':'Enregistrer sur le site';}
 });
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}
-if(window.netlifyIdentity){
- netlifyIdentity.init({APIUrl:'https://toutic.netlify.app/.netlify/identity'});
- netlifyIdentity.on('init',u=>{if(u)showDash(u);});
- netlifyIdentity.on('login',u=>{if(u&&u.email===ADMIN){showDash(u);}else if(u){$('idErr').textContent="Ce compte n'est pas admin.";netlifyIdentity.logout();}});
- netlifyIdentity.on('error',err=>{$('idErr').textContent='Connexion impossible : '+(err&&err.message?err.message:'réessaie');});
- $('idOpen').addEventListener('click',()=>netlifyIdentity.open());
- $('logout').addEventListener('click',()=>{netlifyIdentity.logout();$('dash').classList.add('hidden');$('loginArea').classList.remove('hidden');});
+const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co';
+const SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
+const REDIR='https://toutic.github.io/toutic/admin.html';
+const sbAdmin=supabase.createClient(SB_URL,SB_KEY);
+async function checkAdmin(user){
+ if(!user)return false;
+ if(user.email===ADMIN){showDash(user);return true;}
+ $('idErr').textContent="Ce compte n'est pas admin : "+user.email;
+ await sbAdmin.auth.signOut();
+ return false;
 }
+(async()=>{
+ const {data:{user}}=await sbAdmin.auth.getUser();
+ checkAdmin(user);
+})();
+$('idOpen').addEventListener('click',async()=>{
+ const email=$('adminEmail').value.trim();
+ if(!email){$('idErr').textContent='Mets ton e-mail.';return;}
+ $('idErr').textContent='';
+ $('idOpen').disabled=true;$('idOpen').textContent='Envoi…';
+ const {error}=await sbAdmin.auth.signInWithOtp({email,options:{emailRedirectTo:REDIR}});
+ $('idOpen').disabled=false;$('idOpen').textContent='Recevoir mon lien de connexion';
+ $('idErr').textContent=error?('Erreur : '+error.message):'Le lien part ! Ouvre ta boîte mail et clique dessus.';
+});
+sbAdmin.auth.onAuthStateChange(async(e,d)=>{
+ if(e==='SIGNED_IN'&&d&&d.user)checkAdmin(d.user);
+});
+$('logout').addEventListener('click',async()=>{await sbAdmin.auth.signOut();$('dash').classList.add('hidden');$('loginArea').classList.remove('hidden');});
 </script>
 </body>
 </html>
