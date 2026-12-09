@@ -78,7 +78,7 @@
    <label for="np-desc">Description</label><textarea id="np-desc" name="description" required></textarea>
    <button class="btn wide" type="submit" id="np-send">Enregistrer sur le site</button>
    <button class="btn ghost wide hidden" type="button" id="np-cancel">Annuler la modification</button>
-   <p class="note">Le produit est enregistré directement dans le catalogue en ligne : la boutique se met à jour en moins d'une minute. Si le catalogue n'est pas connecté (pas de token), la demande part par email à l'admin à la place.</p>
+   <p class="note">Le produit est enregistré directement dans le catalogue en ligne : la boutique se met à jour en moins d'une minute. Si le catalogue n'est pas connecté (pas de token), la demande passe par la page support à la place.</p>
   </form>
 
   <h3 style="margin-top:26px">Tickets &amp; messages</h3>
@@ -102,17 +102,25 @@
 <script src="script.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const ADMIN='carlsoquet@gmail.com';
 const REPO='toutic/toutic-catalog';
+async function loadFourn(){
+ try{
+  const {data,error}=await sbAdmin.from('fournisseurs_priv').select('id,fourn,lien,price_usd');
+  if(error||!data)return {};
+  const m={};data.forEach(x=>{m[x.id]={fourn:x.fourn||'',lien:x.lien||'',priceUsd:x.price_usd};});return m;
+ }catch(e){return {};}
+}
 function showDash(u){
  $('loginArea').classList.add('hidden');$('dash').classList.remove('hidden');
- refreshGh();refreshStats();
+ refreshGh();
+ loadFourn().then(f=>{window.FOURN=f;refreshStats();});
 }
 function refreshStats(){
  loadCatalog().then(items=>{
+  const itemsF=items.map(p=>Object.assign({},p,(window.FOURN||{})[p.id]||{}));
   $('stProd').textContent=items.length;
   $('stCat').textContent=new Set(items.map(p=>p.cat)).size;
-window.PRODS=items;
+window.PRODS=itemsF;
   $('prodRows').innerHTML=items.map((p,i)=>'<tr class="prow" data-i="'+i+'" title="Cliquer pour modifier"><td>'+(p.img?'<img src="'+p.img+'" alt="">':'—')+'</td><td>'+p.name+'</td><td>'+p.cat+'</td><td>'+p.price+'</td><td>'+(p.fourn?p.fourn:'<i>démo</i>')+'</td></tr>').join('');
   document.querySelectorAll('.prow').forEach(tr=>tr.addEventListener('click',()=>startEdit(+tr.dataset.i)));
  });
@@ -155,9 +163,8 @@ document.querySelector('form[name="nouveau-produit"]').addEventListener('submit'
  const f=Object.fromEntries(new FormData(e.target).entries());
  const tok=localStorage.getItem('toutic_gh_token');
  if(!tok){
-  const corps='Nouveau produit TOUTIC%0D%0ANom : '+encodeURIComponent(f.nom)+'%0D%0ACatégorie : '+encodeURIComponent(f.categorie)+'%0D%0APrix : '+encodeURIComponent(f.prix)+'%0D%0AFournisseur : '+encodeURIComponent(f.fournisseur||'')+'%0D%0ALien : '+encodeURIComponent(f['lien-fournisseur']||'')+'%0D%0AImage : '+encodeURIComponent(f.img||'')+'%0D%0ADescription : '+encodeURIComponent(f.description||'');
-  window.location.href='mailto:'+ADMIN+'?subject='+encodeURIComponent('TOUTIC – demande produit : '+f.nom)+'&body='+corps;
-  toast('Catalogue non connecté : la demande part par email');
+  window.location.href='support.html';
+  toast('Catalogue non connecté : envoie ta demande via la page support');
   return;
  }
  $('np-send').disabled=true;$('np-send').textContent='Enregistrement…';
@@ -165,7 +172,9 @@ document.querySelector('form[name="nouveau-produit"]').addEventListener('submit'
   const meta=await (await fetch('https://api.github.com/repos/'+REPO+'/contents/products.json?ref=main')).json();
   if(!meta.content) throw new Error('catalogue illisible');
   const items=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(meta.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));
-  const p={id:(f.mode==='modif'&&f.id)?f.id:slug(f.nom),name:f.nom,type:'physical',cat:f.categorie,price:f.prix,status:'Expédié par le fournisseur',desc:f.description,fourn:f.fournisseur||'',lien:f['lien-fournisseur']||'',img:f.img||''};
+  const p={id:(f.mode==='modif'&&f.id)?f.id:slug(f.nom),name:f.nom,type:'physical',cat:f.categorie,price:f.prix,status:'Expédié par le fournisseur',desc:f.description,img:f.img||''};
+  const four={id:p.id,fourn:f.fournisseur||'',lien:f['lien-fournisseur']||'',price_usd:((window.FOURN||{})[p.id]||{}).priceUsd||null};
+  try{await sbAdmin.from('fournisseurs_priv').upsert(four);}catch(fe){}
   const i=items.findIndex(x=>x.id===p.id||(x.name||'').toLowerCase()===p.name.toLowerCase());
   if(i>=0){items[i]=p;}else{items.push(p);}
   const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/products.json',{method:'PUT',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'},body:JSON.stringify({message:(f.mode==='modif'?'Modification produit ':'Ajout produit ')+p.name+' (admin TOUTIC)',content:btoa(unescape(encodeURIComponent(JSON.stringify(items,null,1)))),sha:meta.sha,branch:'main'})});
@@ -181,7 +190,8 @@ const REDIR='https://toutic.github.io/toutic/admin.html';
 const sbAdmin=supabase.createClient(SB_URL,SB_KEY);
 async function checkAdmin(user){
  if(!user)return false;
- if(user.email===ADMIN){showDash(user);return true;}
+ const {data:pr}=await sbAdmin.from('profiles').select('is_admin').eq('id',user.id).single();
+ if(pr&&pr.is_admin){showDash(user);return true;}
  $('idErr').textContent="Ce compte n'est pas admin : "+user.email;
  await sbAdmin.auth.signOut();
  return false;
