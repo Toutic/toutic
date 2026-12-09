@@ -66,6 +66,7 @@ function writeCache(d){try{localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date
 async function loadCatalog(){
  const fresh=readCache();if(fresh)return fresh;
  try{const r=await fetch('https://raw.githubusercontent.com/toutic/toutic-catalog/main/products.json',{cache:'no-store'});if(r.ok){const d=await r.json();writeCache(d);return d;}}catch(e){}
+ try{const sb=sbClient();if(sb){const{data:bk,error:be}=await sb.from('catalogue_backup').select('id,name,cat,price,descr,img,pop,status,type,drop_at');if(!be&&bk&&bk.length){const d=bk.map(x=>({id:x.id,name:x.name,cat:x.cat,price:x.price,desc:x.descr,img:x.img,pop:x.pop,status:x.status,type:x.type,drop_at:x.drop_at}));writeCache(d);return d;}}}catch(e){}
  try{const r=await fetch('/api/products');if(r.ok)return await r.json();}catch(e){}
  const r=await fetch('products.json');return await r.json();
 }
