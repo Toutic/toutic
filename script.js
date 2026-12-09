@@ -204,3 +204,13 @@ async function renderDrops(items){
 }
 setInterval(()=>{const g=document.getElementById('dropGrid');
  if(g)g.querySelectorAll('.dropcd').forEach(el=>{el.textContent=fmtCountdown(Number(el.dataset.at)-Date.now());});},30000);
+
+
+/* Compteur de visites TOUTIC (Supabase) */
+(function(){
+  try{
+    var K='toutic_vid';var v=localStorage.getItem(K);
+    if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('v-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem(K,v);}
+    fetch('https://zjzfvouillxlamgqhrnw.supabase.co/rest/v1/pageviews',{method:'POST',headers:{'apikey':'sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y','Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v})});
+  }catch(e){}
+})();
