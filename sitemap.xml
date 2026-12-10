@@ -7,4 +7,9 @@
  <url><loc>https://toutic.github.io/toutic/produit.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
  <url><loc>https://toutic.github.io/toutic/panier.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
  <url><loc>https://toutic.github.io/toutic/support.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+
+ <url>
+  <loc>https://toutic.github.io/toutic/noel.html</loc>
+  <changefreq>daily</changefreq>
+ </url>
 </urlset>
