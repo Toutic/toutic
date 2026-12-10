@@ -59,9 +59,7 @@
   <div id="cartList"></div>
   <div id="cartTotalBox" style="display:none"><div class="total"><span>Total</span><span id="cartTotal">0,00 €</span></div></div>
   <div id="orderBox" style="display:none">
-   <form id="orderForm" name="commandes" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="commandes">
-    <p class="hidden"><label>Ne pas remplir : <input name="bot-field"></label></p>
+   <form id="orderForm" name="commandes" method="POST">
     <label for="f-prenom">Prénom</label>
     <input id="f-prenom" name="prenom" required autocomplete="given-name">
     <label for="f-email">Email</label>

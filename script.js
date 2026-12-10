@@ -177,19 +177,29 @@ async function orderSubmit(e){
  const plus=await isPlus();
  const port=(!digitalOnly&&!plus)?4.99:0;
  total+=port;
- const fd=new FormData(e.target);
- const body=new URLSearchParams();
- body.set('form-name','commandes');body.set('prenom',prenom);body.set('email',email);
- body.set('produits',rows.map(p=>p.id+' | '+p.name+' | '+p.price).join(' ;; '));
- body.set('nb_produits',String(rows.length));
- body.set('port',port.toFixed(2).replace('.',',')+' €');
- body.set('total',total.toFixed(2).replace('.',',')+' €');
- try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});}catch(err){}
+ const ref='CMD-'+Date.now().toString(36).toUpperCase();
+ const payUrl='https://halopays.base44.app/pay/toutic-commande?montant='+total.toFixed(2)+'&src=toutic';
+ const payload=rows.map(p=>({ref:ref,prenom:prenom,email:email,produit_id:p.id,produit_name:p.name,quantite:1,montant:(parseFloat(String(p.price).replace(',','.'))||0),statut:'nouveau',lien_paiement:payUrl}));
+ try{const r=await fetch(TT_SB_URL+'/rest/v1/commandes',{method:'POST',headers:{'apikey':TT_SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)console.warn('commande non enregistree',r.status);}catch(err){}
  saveCart([]);renderCart();
  toast('Commande envoyée ! On te redirige vers le paiement...');
- window.location.href='https://halopays.base44.app/pay/toutic-commande?montant='+total.toFixed(2)+'&src=toutic';
+ window.location.href=payUrl;
 }
-document.addEventListener('submit',e=>{if(e.target.id==='orderForm')orderSubmit(e);});
+document.addEventListener('submit',async e=>{
+ const f=e.target;
+ if(f.id==='orderForm'){orderSubmit(e);return;}
+ if(f.name==='tickets'){e.preventDefault();
+  const nom=(f.querySelector('[name=nom]')||{}).value||'';const email=(f.querySelector('[name=email]')||{}).value||'';
+  const sujet=(f.querySelector('[name=sujet]')||{}).value||'';const message=(f.querySelector('[name=message]')||{}).value||'';
+  if(!nom||!email||!message){toast('Remplis ton nom, ton email et ton message');return;}
+  try{const r=await fetch(TT_SB_URL+'/rest/v1/tickets',{method:'POST',headers:{'apikey':TT_SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({nom:nom,email:email,sujet:sujet,message:message})});if(!r.ok)throw new Error(r.status);}catch(err){toast("Impossible d'envoyer le ticket, réessaie");return;}
+  f.reset();toast('Ticket envoyé ! On te répond par email.');return;}
+ if(f.name==='idees-club'){e.preventDefault();
+  const pseudo=(f.querySelector('[name=pseudo]')||{}).value||'';const idee=(f.querySelector('[name=idee]')||{}).value||'';
+  if(!pseudo||!idee){toast('Remplis ton pseudo et ton idée');return;}
+  try{const r=await fetch(TT_SB_URL+'/rest/v1/idees_club',{method:'POST',headers:{'apikey':TT_SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({pseudo:pseudo,idee:idee})});if(!r.ok)throw new Error(r.status);}catch(err){toast("Impossible d'envoyer l'idée, réessaie");return;}
+  f.reset();toast('Idée postée sur le mur !');return;}
+});
 
 async function renderDrops(items){
  const sec=document.getElementById('dropSection');if(!sec)return;
