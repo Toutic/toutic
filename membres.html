@@ -96,6 +96,12 @@
    <h2>TOUTIC+ <span style="background:var(--acc);color:#0c0d10;font-weight:800;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px">PLUS</span></h2>
    <p class="desc">…</p>
   </div>
+  <div class="tool" id="coinShop" style="margin-top:16px">
+   <h2>Échanger tes coins</h2>
+   <p class="desc">Tes coins deviennent de vrais avantages. Le code s’affiche tout de suite et tu le tapes au moment de commander.</p>
+   <div id="coinShopList"><p class="desc">Chargement…</p></div>
+   <p class="msg" id="coinShopMsg"></p>
+  </div>
   <div class="tool" style="margin-top:16px">
    <h2>Tes avantages membres</h2>
    <p class="desc">· Drops visibles <b>1 heure avant</b> tout le monde (en ligne)
@@ -153,6 +159,7 @@ async function showProfile(){
  const pb=document.getElementById('plusBox');if(pb)pb.classList.toggle('hidden',!!isPlus);
  const pa=document.getElementById('plusActive');if(pa){pa.classList.toggle('hidden',!isPlus);if(isPlus)pa.querySelector('p.desc').textContent='Actif jusqu\u2019au '+until.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' : port offert au panier et coins doubl\u00e9s.';}
  if(typeof refreshDefi==='function')refreshDefi();
+ if(typeof loadCoinShop==='function')loadCoinShop();
 }
 
 $('sendBtn').onclick=async()=>{
@@ -228,6 +235,35 @@ $('proposeBtn').onclick=async()=>{
   $('newCat').value='';msg.className='msg';msg.textContent='Proposée (+5 coins) ! Fais-la voter par la communauté.';loadCats();showProfile()}
 };
 
+const COIN_OFFERS=[
+ {kind:'reduc',coins:100,title:'1 \u20ac de r\u00e9duction',desc:'100 coins : moins 1 \u20ac sur ta prochaine commande.'},
+ {kind:'port',coins:300,title:'Port offert',desc:'300 coins : la livraison offerte en France sur ta prochaine commande.'},
+ {kind:'bonus',coins:500,title:'Produit bonus',desc:'500 coins : un petit produit bonus gliss\u00e9 dans ton colis.'}
+];
+async function loadCoinShop(){
+ const box=$('coinShopList');if(!box)return;
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user){box.innerHTML='<p class="desc">Connecte-toi pour \u00e9changer tes coins.</p>';return}
+ const {data:codes}=await sb.from('coin_codes').select('*').is('used_at',null).order('created_at',{ascending:false});
+ const active=new Map(((codes||[])).map(c=>[c.kind,c]));
+ box.innerHTML='';
+ COIN_OFFERS.forEach(o=>{
+  const c=active.get(o.kind);
+  const row=document.createElement('div');row.className='catrow';
+  row.innerHTML='<div><b>'+o.title+'</b><p class="desc">'+o.desc+(c?'<br>Ton code : <b>'+esc(c.code)+'</b>':'')+'</p></div>';
+  const b=document.createElement('button');b.className='btn small';
+  if(c){b.textContent='D\u00e9j\u00e0 actif';b.disabled=true}
+  else{b.textContent=o.coins+' coins';
+   b.onclick=async()=>{const msg=$('coinShopMsg');msg.className='msg';msg.textContent='';
+    b.disabled=true;
+    const {data:code,error}=await sb.rpc('redeem_coins',{p_kind:o.kind});
+    b.disabled=false;
+    if(error){msg.className='msg err';msg.textContent='Pas assez de coins pour cet \u00e9change (il en faut '+o.coins+').';toast('Pas assez de coins')}
+    else{msg.className='msg';msg.textContent='\u00c9change valid\u00e9 ! Ton code : '+code+' \u2014 tu le tapes au moment de commander.';toast(o.title+' activ\u00e9 !');showProfile()}
+   };}
+  row.appendChild(b);box.appendChild(row);
+ });
+}
 
 async function refreshDefi(){
  const {data:{user}}=await sb.auth.getUser();if(!user)return;
