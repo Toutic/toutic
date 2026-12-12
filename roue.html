@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La roue du jour — TOUTIC</title>
+<meta name="description" content="La roue du jour TOUTIC : 1 tour gratuit par jour, des coins à gagner et une série à tenir. Reviens chaque jour.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+ .wrapw{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:22px}
+ @media(min-width:820px){.wrapw{grid-template-columns:minmax(0,420px) 1fr;align-items:start}}
+ .wheelbox{display:flex;flex-direction:column;align-items:center;gap:16px}
+ .wheelzone{position:relative;width:min(340px,84vw)}
+ .wheel{width:100%;aspect-ratio:1;border-radius:50%;position:relative;border:5px solid #23262d;
+  background:conic-gradient(#191c22 0 45deg,#1f2229 45deg 90deg,#191c22 90deg 135deg,#1f2229 135deg 180deg,#191c22 180deg 225deg,#2a1a10 225deg 270deg,#191c22 270deg 315deg,#1f2229 315deg 360deg);
+  transition:transform 3.6s cubic-bezier(.15,.85,.15,1);box-shadow:0 0 0 1px #23262d,0 18px 50px rgba(0,0,0,.45)}
+ .wheel .seg{position:absolute;inset:0;transform:rotate(var(--r))}
+ .wheel .seg span{position:absolute;top:7%;left:50%;transform:translateX(-50%);font-weight:800;font-size:14px;color:var(--mut)}
+ .wheel .seg.gold span{color:var(--acc)}
+ .pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--acc);z-index:3}
+ .hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;
+  background:var(--acc);color:#111;border:0;font-family:Anton,Inter,sans-serif;font-size:15px;letter-spacing:1px;cursor:pointer;z-index:2}
+ .hub:disabled{cursor:default;opacity:.85}
+ .resline{min-height:26px;font-weight:600;text-align:center}
+ .resline .big{font-family:Anton;font-size:26px;color:var(--acc)}
+ .sidecard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+ .sidecard h3{margin:0 0 8px}
+ .streak{display:flex;gap:10px;align-items:center}
+ .streak b{font-family:Anton;font-size:30px;color:var(--acc)}
+ .pillok{background:var(--ok);color:#0c0d10;font-weight:800;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px;display:inline-block}
+ .muted{color:var(--mut);font-size:14px}
+ .hidden{display:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="index.html">TOUTIC<span>.</span></a>
+ <button id="menuBtn" aria-label="Menu">☰</button>
+ <div class="navlinks" id="navlinks">
+  <a href="index.html">Accueil</a>
+  <a href="boutique.html">Boutique</a>
+  <a href="noel.html">Guide cadeaux 🎄</a>
+  <a href="labo.html">Le Labo</a>
+  <a href="club.html">Le Club</a>
+  <a href="roue.html" class="on">La roue 🎡</a>
+  <a href="plus.html">TOUTIC+</a>
+  <a href="membres.html">Membres</a>
+  <a href="panier.html" id="cartLink">Panier (0)</a>
+ </div>
+</div></nav>
+
+<header class="hero" style="padding:60px 0 36px">
+ <div class="wrap">
+  <p class="kicker">La roue du jour</p>
+  <h1>Un tour <em>gratuit</em>, chaque jour.</h1>
+  <p class="lead">Fais tourner la roue une fois par jour : des coins à gagner, une série à tenir. 7 jours d'affilée, c'est +100 coins bonus. Premier tour : la case vide disparaît.</p>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="wrapw">
+  <div class="wheelbox">
+   <div class="wheelzone">
+    <div class="pointer"></div>
+    <div class="wheel" id="wheel"></div>
+    <button class="hub" id="spinBtn">TOURNER</button>
+   </div>
+   <p class="resline" id="resline">Prêt à tourner.</p>
+   <p class="muted" id="nextline"></p>
+  </div>
+  <div>
+   <div class="sidecard">
+    <h3>Ta série</h3>
+    <div class="streak"><b id="streakN">0</b><span class="muted">jour(s) d'affilée</span></div>
+    <p class="muted" id="bonusLine" style="margin-top:10px">Prochaine étape : 7 jours d'affilée = +100 coins bonus.</p>
+   </div>
+   <div class="sidecard" style="margin-top:16px">
+    <h3>Tes coins</h3>
+    <p class="muted" id="coinLine">Chargement…</p>
+    <p class="muted hidden" id="pendLine" style="margin-top:8px"></p>
+    <a class="btn small" href="membres.html" style="margin-top:12px;display:inline-block" id="joinBtn">Créer mon compte membre (gratuit)</a>
+   </div>
+   <div class="sidecard" style="margin-top:16px">
+    <h3>Comment ça marche</h3>
+    <p class="muted">· 1 tour gratuit par jour, la roue se remet à minuit.<br>· Les coins s'ajoutent à ton compte membre (TOUTIC+ les compte double).<br>· Pas de compte ? Tes gains t'attendent : crée ton compte membre gratuit et ils passent sur ton profil.<br>· 7 jours d'affilée = +100 coins bonus.</p>
+   </div>
+  </div>
+ </div>
+</main>
+
+<div id="toast"></div>
+<footer><div class="wrap">
+ <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="membres.html">Membres</a>
+ <a href="legal.html">Mentions légales</a><a href="legal.html#cgv">CGV</a><a href="legal.html#conf">Confidentialité</a>
+ <p>© 2026 TOUTIC. Tout est là.</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="script.js"></script>
+<script>
+const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co',SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const SEGS=['+5','Rien','+10','+20','+5','+50','Rien','+10'];
+const KEY='toutic-roue-v1';
+function parisDate(ts){return new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts));}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function state(){const s=load();if(!s.pend)s.pend=[];return s;}
+(async()=>{
+ const wheel=document.getElementById('wheel');
+ wheel.innerHTML=SEGS.map((t,i)=>'<div class="seg'+(t==='+50'?' gold':'')+'" style="--r:'+(i*45+22.5)+'deg"><span>'+t+'</span></div>').join('');
+ const s=state();const today=parisDate(Date.now());
+ const memberLine=document.getElementById('coinLine'),pendLine=document.getElementById('pendLine'),joinBtn=document.getElementById('joinBtn');
+ let member=false;
+ try{const{data:{user}}=await sb.auth.getUser();member=!!user;}catch(e){}
+ function ui(){
+  document.getElementById('streakN').textContent=s.streak||0;
+  const step=7-((s.streak||0)%7);
+  document.getElementById('bonusLine').textContent=(s.streak&&(s.streak%7===0))?'Série de 7 tenue : +100 coins bonus encaissés 🎉':'Prochaine étape : '+step+' jour(s) de plus = +100 coins bonus.';
+  if(member){memberLine.textContent='Connecté : tes coins de la roue partent direct sur ton profil (double pour TOUTIC+).';joinBtn.classList.add('hidden');}
+  else{memberLine.textContent='Pas encore membre : tes gains de la roue t\'attendent ici.';joinBtn.classList.remove('hidden');}
+  const pend=s.pend.reduce((a,p)=>a+p.v,0);
+  if(pend>0){pendLine.classList.remove('hidden');pendLine.textContent='Coins en attente : '+pend;}
+ }
+ // crédite les gains en attente si le visiteur est maintenant membre
+ if(member&&s.pend.length){
+  let ok=0;
+  for(const p of s.pend.slice()){
+   try{const{error}=await sb.rpc('award_wheel_coins',{p_ref:'roue-'+p.d,p_amount:p.v});if(!error){ok+=p.v;s.pend=s.pend.filter(x=>x!==p);}}catch(e){}
+  }
+  if(ok>0){toast('+'+ok+' coins récupérés de la roue !');save(s);}
+ }
+ ui();
+ if(s.today&&s.today.d===today){
+  document.getElementById('resline').innerHTML='Déjà tourné aujourd\'hui : <span class="big">'+(s.today.v?('+'+s.today.v+' coins'):'Rien')+'</span>';
+  document.getElementById('spinBtn').disabled=true;
+  tickNext();
+ }else if(s.today&&s.today.d&&s.today.d!==today){
+  // nouvelle journée : la série continue seulement si hier a été joué
+  if(s.last&&s.last!==parisDate(Date.now()-864e5))s.streak=0;
+  save(s);ui();
+ }
+ function pick(){
+  const first=!(s.last);
+  let pool;
+  if(first)pool=[{v:5,w:5},{v:10,w:4},{v:20,w:3},{v:50,w:2}];
+  else pool=[{v:0,w:5},{v:5,w:5},{v:10,w:3},{v:20,w:2},{v:50,w:1}];
+  let tot=pool.reduce((a,p)=>a+p.w,0),r=Math.random()*tot;
+  for(const p of pool){r-=p.w;if(r<=0)return p.v;}
+  return pool[0].v;
+ }
+ let rot=0,spinning=false;
+ document.getElementById('spinBtn').addEventListener('click',()=>{
+  if(spinning||document.getElementById('spinBtn').disabled)return;
+  spinning=true;const btn=document.getElementById('spinBtn');btn.disabled=true;
+  const v=pick();
+  const idxs=SEGS.map((t,i)=>({t,i})).filter(x=>(x.t==='Rien'?'0':x.t.replace('+',''))==String(v));
+  const idx=idxs[Math.floor(Math.random()*idxs.length)].i;
+  const target=((360-(idx*45+22.5))%360+360)%360;
+  rot+=360*5+((target-(rot%360))%360+360)%360;
+  wheel.style.transform='rotate('+rot+'deg)';
+  document.getElementById('resline').textContent='La roue tourne…';
+  setTimeout(async()=>{
+   const t=parisDate(Date.now());
+   const y=parisDate(Date.now()-864e5);
+   s.streak=(s.last===y)?(s.streak||0)+1:1;
+   s.last=t;
+   let shown=String(v);
+   if(v>0){
+    if(member){
+     try{const{data,error}=await sb.rpc('award_wheel_coins',{p_ref:'roue-'+t,p_amount:v});
+      if(!error){shown='+'+data+' coins';if(data!==v)shown+=' (TOUTIC+)';}
+      else{s.pend.push({d:t,v:v});save(s);shown='+'+v+' coins en attente';}
+     }catch(e){s.pend.push({d:t,v:v});save(s);shown='+'+v+' coins en attente';}
+    }else{s.pend.push({d:t,v:v});save(s);shown='+'+v+' coins en attente';}
+   }else{shown='Rien cette fois…';}
+   if(s.streak>0&&s.streak%7===0&&member){
+    try{await sb.rpc('award_wheel_coins',{p_ref:'roue-bonus-'+t,p_amount:100});}catch(e){}
+   }
+   s.today={d:t,v:v};save(s);ui();spinning=false;
+   document.getElementById('resline').innerHTML=s.streak%7===0?'Série de 7 ! <span class="big">+100 coins bonus</span>':'Gagné : <span class="big">'+shown+'</span>';
+   tickNext();
+  },3700);
+ });
+ function tickNext(){
+  const el=document.getElementById('nextline');
+  function upd(){
+   const pn=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+   const nm=new Date(pn);nm.setHours(24,0,0,0);
+   const ms=nm-pn,h=Math.floor(ms/36e5),m=Math.round(ms%36e5/6e4);
+   el.textContent='Prochain tour dans '+(h?h+' h ':'')+m+' min.';
+  }
+  upd();setInterval(upd,30000);
+ }
+})();
+</script>
+</body>
+</html>
