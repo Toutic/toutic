@@ -39,7 +39,9 @@
   <a href="admin.html">Admin</a>
   <a href="plus.html">TOUTIC+</a>
   <a href="membres.html">Membres</a>
-  <a href="panier.html" id="cartLink">Panier (0)</a>
+  <a href="telechargements.html">Téléchargements</a>
+
+ <a href="panier.html" id="cartLink">Panier (0)</a>
  </div>
 </div></nav>
 
@@ -61,7 +63,8 @@
   <div id="cartList"></div>
   <div id="cartTotalBox" style="display:none"><div class="total"><span>Total</span><span id="cartTotal">0,00 €</span></div></div>
   <div id="orderBox" style="display:none">
-   <form id="orderForm" name="commandes" method="POST">
+   <p style="font-size:13px;color:var(--muted,#9aa3b2);margin-bottom:12px">Produits numériques ? Après le paiement, tes fichiers seront disponibles sur la page <a href="telechargements.html">Téléchargements</a> (l'email que tu entres ici servira à les retrouver).</p>
+ <form id="orderForm" name="commandes" method="POST">
     <label for="f-prenom">Prénom</label>
     <input id="f-prenom" name="prenom" required autocomplete="given-name">
     <label for="f-email">Email</label>

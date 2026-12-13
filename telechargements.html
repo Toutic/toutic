@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes téléchargements — TOUTIC</title>
+<meta name="theme-color" content="#0c0d10">
+<meta name="description" content="Récupère tes fichiers numériques TOUTIC : entre l'email de ta commande et télécharge.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="xmas-band"><div class="wrap"><a href="noel.html">🎄 Guide cadeaux de Noël : trouve ton cadeau avant le 24 →</a></div></div>
+<nav><div class="wrap">
+ <a class="logo" href="index.html">TOUTIC<span>.</span></a>
+ <button id="menuBtn" aria-label="Menu">☰</button>
+ <div class="navlinks" id="navlinks">
+  <a href="index.html">Accueil</a>
+  <a href="boutique.html">Boutique</a>
+  <a href="noel.html">Guide cadeaux 🎄</a>
+  <a href="labo.html">Le Labo</a>
+  <a href="club.html">Le Club</a> <a href="roue.html">La roue 🎡</a>
+  <a href="plus.html">TOUTIC+</a>
+  <a href="membres.html">Membres</a>
+  <a href="telechargements.html" class="on">Téléchargements</a>
+ <a href="panier.html" id="cartLink">Panier (0)</a>
+  </div>
+</div></nav>
+
+<header class="hero2" style="min-height:0;height:auto;padding:40px 0;background:linear-gradient(180deg,#191c22,#0c0d10)">
+ <div class="wrap">
+  <p class="kicker">Produits numériques</p>
+  <h2>Tes fichiers, <em>prêts à télécharger</em></h2>
+ </div>
+</header>
+
+<main class="wrap">
+<section>
+ <p class="lead">Tu as acheté un produit numérique (pack, planner, calendrier…) ? Entre l'email que tu as utilisé pour commander : si le paiement est validé, tes fichiers s'affichent ici, sans compte ni mot de passe.</p>
+ <form id="dlForm" style="max-width:560px;display:flex;gap:10px;flex-wrap:wrap">
+  <input id="dl-email" type="email" required placeholder="ton@email.com" style="flex:1;min-width:240px">
+  <button class="btn" type="submit">Voir mes fichiers</button>
+ </form>
+ <div id="dlResult" style="margin-top:24px"></div>
+ <p style="margin-top:28px;color:var(--muted,#9aa3b2);font-size:14px">Pas encore validé ? Le paiement est vérifié à la main, ça peut prendre quelques minutes. Toujours rien après quelques heures ? <a href="support.html">Ouvre un ticket</a> et on règle ça.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a> <a href="roue.html">La roue 🎡</a><a href="membres.html">Membres</a><a href="admin.html">Espace admin</a>
+ <a href="legal.html">Mentions légales</a><a href="legal.html#cgv">CGV</a><a href="legal.html#conf">Confidentialité</a>
+ <p>© 2026 TOUTIC. Tout est là.</p>
+</div></footer>
+<script src="script.js"></script>
+<script>
+document.addEventListener('submit',function(e){
+ if(e.target.id!=='dlForm')return;
+ e.preventDefault();
+ var email=(document.getElementById('dl-email').value||'').trim();
+ var box=document.getElementById('dlResult');
+ if(!email){box.innerHTML='';return;}
+ box.innerHTML='<p>Récupération en cours…</p>';
+ fetch('https://zjzfvouillxlamgqhrnw.supabase.co/rest/v1/rpc/toutic_get_downloads',{
+  method:'POST',headers:{'apikey':'sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y','Content-Type':'application/json'},
+  body:JSON.stringify({p_email:email})
+ }).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(rows){
+  var seen={};var list=[];
+  rows.forEach(function(r){if(!seen[r.produit_id]){seen[r.produit_id]=true;list.push(r);}});
+  if(!list.length){box.innerHTML='<p>Aucun fichier pour cet email pour le moment. Si tu viens de payer, reteste dans quelques minutes.</p>';return;}
+  box.innerHTML='<ul style="list-style:none;padding:0;display:grid;gap:12px">'+list.map(function(r){
+   return '<li style="border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.03)"><b>'+r.produit_name+'</b><br><a class="btn" style="margin-top:10px;display:inline-block" href="'+r.fichier_url+'" download>Télécharger</a></li>';
+  }).join('')+'</ul><p style="margin-top:16px;font-size:13px;color:var(--muted,#9aa3b2)">Commande '+list[0].ref+' — garde cette page, tes fichiers y restent.</p>';
+ }).catch(function(){box.innerHTML='<p>Impossible de vérifier pour le moment, réessaie dans un instant.</p>';});
+});
+</script>
+</body>
+</html>
