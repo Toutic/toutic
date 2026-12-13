@@ -160,6 +160,19 @@ async function showProfile(){
  $('statMember').style.color=isPlus?'var(--acc)':'';
  const pb=document.getElementById('plusBox');if(pb)pb.classList.toggle('hidden',!!isPlus);
  const pa=document.getElementById('plusActive');if(pa){pa.classList.toggle('hidden',!isPlus);if(isPlus)pa.querySelector('p.desc').textContent='Actif jusqu\u2019au '+until.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' : port offert au panier et coins doubl\u00e9s.';}
+ // roue : crédite les gains gagnés avant l'inscription (ils attendaient dans le navigateur)
+ try{const rs=JSON.parse(localStorage.getItem('toutic-roue-v1')||'{}');
+  if(rs&&rs.pend&&rs.pend.length){
+   let ok=0;
+   for(const pe of rs.pend.slice()){
+    try{const{error:e2}=await sb.rpc('award_wheel_coins',{p_ref:'roue-'+pe.d,p_amount:pe.v});
+     if(!e2){ok+=pe.v;rs.pend=rs.pend.filter(x=>x!==pe);}}catch(_e){}
+   }
+   if(ok>0){localStorage.setItem('toutic-roue-v1',JSON.stringify(rs));
+    const{data:p2}=await sb.from('profiles').select('coins').eq('id',user.id).single();
+    if(p2&&p2.coins!=null)$('statCoins').textContent=p2.coins;
+    toast('+'+ok+' coins récupérés de la roue !');}
+  }}catch(e){}
  if(typeof refreshDefi==='function')refreshDefi();
  if(typeof loadCoinShop==='function')loadCoinShop();
 }
