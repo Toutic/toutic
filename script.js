@@ -217,12 +217,46 @@ setInterval(()=>{const g=document.getElementById('dropGrid');
  if(g)g.querySelectorAll('.dropcd').forEach(el=>{el.textContent=fmtCountdown(Number(el.dataset.at)-Date.now());});},30000);
 
 
-/* Compteur de visites TOUTIC (Supabase) */
+/* Compteur de visites TOUTIC (Supabase) — mode privé :
+   le propriétaire du site n'est pas compté. 3 couches :
+   1) activation par lien secret ?fo=1 (drapeau local + cookie 1 an)
+   2) chaque nouvel identifiant visiteur créé en mode privé est ajouté à la table visites_exclues (Supabase)
+   3) si connecté en tant que propriétaire (compte membre), le mode privé s'active tout seul
+   Le compteur nocturne retire aussi les vid de visites_exclues (filet de sécurité). */
 (function(){
   try{
-    var K='toutic_vid';var v=localStorage.getItem(K);
+    var K='toutic_vid';
+    var v=localStorage.getItem(K);
     if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('v-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem(K,v);}
-    fetch('https://zjzfvouillxlamgqhrnw.supabase.co/rest/v1/pageviews',{method:'POST',headers:{'apikey':'sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y','Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v})});
+    var SB='https://zjzfvouillxlamgqhrnw.supabase.co/rest/v1',KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
+    var OWNER='e2218b79-561d-4e53-b700-fc7aa09f6e77';
+    function exclu(src){
+      try{fetch(SB+'/visites_exclues',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates'},body:JSON.stringify({vid:v,source:src})});}catch(e){}
+    }
+    function activer(src){
+      try{localStorage.setItem('toutic_priv','1');}catch(e){}
+      try{document.cookie='toutic_priv=1;max-age=31536000;path=/;SameSite=Lax';}catch(e){}
+      exclu(src);
+      if(window.toast)toast('Mode privé activé : tes visites ne comptent plus');
+    }
+    try{
+      var u=new URL(location.href);
+      if(u.searchParams.get('fo')==='1'){
+        u.searchParams.delete('fo');
+        try{history.replaceState(null,'',u.pathname+u.search);}catch(e){}
+        if(localStorage.getItem('toutic_priv')!=='1')activer('lien');
+      }
+    }catch(e){}
+    var priv=false;
+    try{priv=localStorage.getItem('toutic_priv')==='1';}catch(e){}
+    var cookie=/(?:^|;\s*)toutic_priv=1(?:;|$)/.test(document.cookie);
+    if(priv||cookie){exclu('auto');return;}
+    try{
+      if(window.sbClient){var sbx=sbClient();if(sbx){sbx.auth.getUser().then(function(r){
+        if(r&&r.data&&r.data.user&&r.data.user.id===OWNER)activer('membre');
+      }).catch(function(){});}}
+    }catch(e){}
+    fetch(SB+'/pageviews',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v})});
   }catch(e){}
 })();
 /* === Neige de Noel (1er dec - 6 janv, respecte prefers-reduced-motion) === */
