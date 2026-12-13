@@ -18,7 +18,7 @@
  .wheelbox{display:flex;flex-direction:column;align-items:center;gap:16px}
  .wheelzone{position:relative;width:min(340px,84vw)}
  .wheel{width:100%;aspect-ratio:1;border-radius:50%;position:relative;border:5px solid #23262d;
-  background:conic-gradient(#191c22 0 45deg,#1f2229 45deg 90deg,#191c22 90deg 135deg,#1f2229 135deg 180deg,#191c22 180deg 225deg,#2a1a10 225deg 270deg,#191c22 270deg 315deg,#1f2229 315deg 360deg);
+  background:conic-gradient(#191c22 0 36deg,#1f2229 36deg 72deg,#191c22 72deg 108deg,#1f2229 108deg 144deg,#191c22 144deg 180deg,#2a1a10 180deg 216deg,#1f2229 216deg 252deg,#191c22 252deg 288deg,#1f2229 288deg 324deg,#191c22 324deg 360deg);
   transition:transform 3.6s cubic-bezier(.15,.85,.15,1);box-shadow:0 0 0 1px #23262d,0 18px 50px rgba(0,0,0,.45)}
  .wheel .seg{position:absolute;inset:0;transform:rotate(var(--r))}
  .wheel .seg span{position:absolute;top:7%;left:50%;transform:translateX(-50%);font-weight:800;font-size:14px;color:var(--mut)}
@@ -106,7 +106,7 @@
 <script>
 const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co',SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
 const sb=supabase.createClient(SB_URL,SB_KEY);
-const SEGS=['+5','Rien','+10','+20','+5','+50','Rien','+10'];
+const SEGS=['+5','Rien','+10','+20','+5','+50','Rien','+10','+20','+5'];
 const KEY='toutic-roue-v1';
 function parisDate(ts){return new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts));}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
@@ -114,7 +114,7 @@ function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function state(){const s=load();if(!s.pend)s.pend=[];return s;}
 (async()=>{
  const wheel=document.getElementById('wheel');
- wheel.innerHTML=SEGS.map((t,i)=>'<div class="seg'+(t==='+50'?' gold':'')+'" style="--r:'+(i*45+22.5)+'deg"><span>'+t+'</span></div>').join('');
+ wheel.innerHTML=SEGS.map((t,i)=>'<div class="seg'+(t==='+50'?' gold':'')+'" style="--r:'+(i*36+18)+'deg"><span>'+t+'</span></div>').join('');
  const s=state();const today=parisDate(Date.now());
  const memberLine=document.getElementById('coinLine'),pendLine=document.getElementById('pendLine'),joinBtn=document.getElementById('joinBtn');
  let member=false;
@@ -162,7 +162,7 @@ function state(){const s=load();if(!s.pend)s.pend=[];return s;}
   const v=pick();
   const idxs=SEGS.map((t,i)=>({t,i})).filter(x=>(x.t==='Rien'?'0':x.t.replace('+',''))==String(v));
   const idx=idxs[Math.floor(Math.random()*idxs.length)].i;
-  const target=((360-(idx*45+22.5))%360+360)%360;
+  const target=((360-(idx*36+18))%360+360)%360;
   rot+=360*5+((target-(rot%360))%360+360)%360;
   wheel.style.transform='rotate('+rot+'deg)';
   document.getElementById('resline').textContent='La roue tourne…';
