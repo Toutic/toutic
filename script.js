@@ -256,7 +256,10 @@ setInterval(()=>{const g=document.getElementById('dropGrid');
         if(r&&r.data&&r.data.user&&r.data.user.id===OWNER)activer('membre');
       }).catch(function(){});}}
     }catch(e){}
-    fetch(SB+'/pageviews',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v})});
+    /* Visite réelle : comptée seulement si le visiteur reste 10 s ou plus. */
+    setTimeout(function(){
+      try{fetch(SB+'/pageviews',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v})});}catch(e){}
+    },10000);
   }catch(e){}
 })();
 /* === Neige de Noel (1er dec - 6 janv, respecte prefers-reduced-motion) === */
