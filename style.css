@@ -137,3 +137,18 @@ footer a:hover{color:var(--txt)}
 .cartitem button:hover{color:var(--txt);border-color:var(--acc)}
 .total{display:flex;justify-content:space-between;align-items:center;font-family:Anton;font-size:22px;border-top:1px solid var(--line);padding-top:12px;margin:14px 0}
 .tag{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+
+/* === Noel + confiance === */
+.xmas-band{background:linear-gradient(90deg,#2b1014,#173226 55%,#101f2b);border-bottom:1px solid #2c3a34;text-align:center}
+.xmas-band a{display:block;padding:9px 14px;color:#ffd9a8;font-size:13px;font-weight:600;letter-spacing:.4px;text-decoration:none}
+.xmas-band a:hover{color:#fff}
+.trust-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.tcard .ic{font-size:22px;line-height:1.2}
+.tcard h4{font-size:14px;margin-bottom:3px}
+.tcard p{color:var(--mut);font-size:12.5px}
+.tcard a{color:var(--acc);text-decoration:none}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+.snow i{position:absolute;top:-4vh;display:block;border-radius:50%;background:#fff;animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translate3d(0,-4vh,0)}100%{transform:translate3d(var(--sw,0px),108vh,0)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}

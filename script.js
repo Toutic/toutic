@@ -225,3 +225,25 @@ setInterval(()=>{const g=document.getElementById('dropGrid');
     fetch('https://zjzfvouillxlamgqhrnw.supabase.co/rest/v1/pageviews',{method:'POST',headers:{'apikey':'sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y','Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v})});
   }catch(e){}
 })();
+/* === Neige de Noel (1er dec - 6 janv, respecte prefers-reduced-motion) === */
+(function(){
+ try{
+  var d=new Date(),m=d.getMonth()+1;
+  var on=(m===12)||(m===1&&d.getDate()<=6);
+  if(!on)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var box=document.createElement('div');box.className='snow';box.setAttribute('aria-hidden','true');
+  for(var i=0;i<36;i++){
+   var f=document.createElement('i');
+   var s=2+Math.random()*4;
+   f.style.width=s+'px';f.style.height=s+'px';
+   f.style.left=(Math.random()*100).toFixed(1)+'%';
+   f.style.opacity=(0.25+Math.random()*0.5).toFixed(2);
+   f.style.setProperty('--sw',(Math.round(Math.random()*120-60))+'px');
+   f.style.animationDuration=(9+Math.random()*14).toFixed(1)+'s';
+   f.style.animationDelay=(-(Math.random()*20)).toFixed(1)+'s';
+   box.appendChild(f);
+  }
+  document.body.appendChild(box);
+ }catch(e){}
+})();
