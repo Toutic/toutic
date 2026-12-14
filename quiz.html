@@ -107,9 +107,14 @@ function result(){
   + '<p class="ctanote">Résultat à envoyer : « Je suis '+esc(r.title)+' '+r.emoji+' → '+esc(r.name)+' ('+r.price+') — quiz TOUTIC »</p>'
   + '</div><div class="bar"><i style="width:100%"></i></div>';
  document.getElementById('againBtn').addEventListener('click',()=>{step=0;score={};render();});
- document.getElementById('shareBtn').addEventListener('click',async()=>{
-   const txt = 'Je suis '+r.title+' '+r.emoji+' → '+r.name+' ('+r.price+') — quiz TOUTIC : https://toutic.github.io/toutic/quiz.html';
-   try{ await navigator.clipboard.writeText(txt); document.getElementById('shareBtn').textContent='Copié ✅'; }
+  document.getElementById('shareBtn').addEventListener('click',async()=>{
+   const txt = 'Je suis '+r.title+' '+r.emoji+' \u2192 '+r.name+' ('+r.price+') \u2014 quiz TOUTIC : https://toutic.github.io/toutic/quiz.html';
+   const btn = document.getElementById('shareBtn');
+   if(navigator.share){
+     try{ await navigator.share({title:'Quiz cadeau TOUTIC', text:txt, url:'https://toutic.github.io/toutic/quiz.html'}); btn.textContent='Envoy\u00e9 \ud83c\udf89'; return; }
+     catch(e){ if(e && e.name==='AbortError'){ return; } }
+   }
+   try{ await navigator.clipboard.writeText(txt); btn.textContent='Copi\u00e9 \u2705'; }
    catch(e){ prompt('Copie ce texte :', txt); }
  });
 }
