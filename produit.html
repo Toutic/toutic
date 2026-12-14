@@ -73,6 +73,18 @@ async function loadProduct(){
  const box=document.getElementById('pdp');
  if(!p){box.innerHTML='<p class="lead">Produit introuvable. <a href="boutique.html">Retour à la boutique</a></p>';return;}
  document.title=p.name+' — TOUTIC';
+ const mdesc=document.querySelector('meta[name="description"]');if(mdesc)mdesc.setAttribute('content',p.desc);
+ const mogt=document.querySelector('meta[property="og:title"]');if(mogt)mogt.setAttribute('content',p.name+' — TOUTIC');
+ const mogd=document.querySelector('meta[property="og:description"]');if(mogd)mogd.setAttribute('content',p.desc);
+ const mogi=document.querySelector('meta[property="og:image"]');if(mogi&&p.img)mogi.setAttribute('content',p.img);
+ try{
+  const priceNum=parseFloat(String(p.price).replace(',','.').replace(/[^0-9.]/g,''));
+  if(isFinite(priceNum)&&p.img){
+   const ld=document.createElement('script');ld.type='application/ld+json';
+   ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,image:[p.img],description:p.desc,sku:p.id,brand:{'@type':'Brand',name:'TOUTIC'},offers:{'@type':'Offer',url:location.href,priceCurrency:'EUR',price:priceNum.toFixed(2),availability:'https://schema.org/InStock',itemCondition:'https://schema.org/NewCondition'}});
+   document.head.appendChild(ld);
+  }
+ }catch(e){}
  box.innerHTML=
   '<div class="ph">'+(p.img?'<img src="'+p.img+'" alt="'+p.name+'">':'<div class="digi">'+p.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()+'</div>')+'</div>'
   +'<div class="info">'
