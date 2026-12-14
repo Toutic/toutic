@@ -1484,5 +1484,60 @@
   "status": "Expédié par le fournisseur",
   "desc": "Ton smoothie où tu veux : blender portable rechargeable en USB, 10 lames qui écrasent même la glace, 450 ml, tu bois direct dans la bouteille. 105 avis vérifiés, 4,5/5.",
   "img": "https://cdn.shopify.com/s/files/1/0733/9085/0223/files/IMG-4185.jpg"
+ },
+ {
+  "id": "boucles-antibruit-loop",
+  "name": "Boucles antibruit style Loop : concert, révisions, sommeil",
+  "type": "physical",
+  "cat": "Tech",
+  "price": "4,99 €",
+  "status": "Expédié par le fournisseur",
+  "desc": "Le mode silence dans la poche : boucles en silicone souple qui réduisent le bruit de 25 à 30 dB, discrètes et réutilisables, pour dormir, réviser ou tenir tout un concert sans griller ses oreilles. Boîtier inclus.",
+  "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sba092ffcbcae4e2fb6d816308c510116r.png",
+  "pop": 50
+ },
+ {
+  "id": "squishy-antistress-lent",
+  "name": "Squishy anti-stress à retour lent",
+  "type": "physical",
+  "cat": "Tech",
+  "price": "5,99 €",
+  "status": "Expédié par le fournisseur",
+  "desc": "Tu écrases, il reprend sa forme tout doucement : le petit anti-stress qui occupe tes mains en cours, dans le bus ou pendant les révisions. 150 avis vérifiés, 4,5/5, plus de 2 000 vendus.",
+  "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sebb1b5fad4a34ce1ba47b3e0d5bbc4f58.jpg",
+  "pop": 50
+ },
+ {
+  "id": "veilleuse-animale-led",
+  "name": "Veilleuse animale LED tactile rechargeable (lapin, panda, mouton)",
+  "type": "physical",
+  "cat": "Déco",
+  "price": "7,99 €",
+  "status": "Expédié par le fournisseur",
+  "desc": "La peluche-lumière pour la chambre : silicone doux, intensité réglable, minuterie auto et recharge USB. S'allume d'une petite tape, s'éteint toute seule pendant le sommeil.",
+  "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sae353684e8e14168b4b7b9265b5396b8c.jpg",
+  "pop": 50
+ },
+ {
+  "id": "mini-gaufrier-coeur",
+  "name": "Mini gaufrier cœur anti-adhésif",
+  "type": "physical",
+  "cat": "Déco",
+  "price": "18,99 €",
+  "status": "Expédié par le fournisseur",
+  "desc": "Les gaufres en forme de cœur, prêtes en 5 minutes : plaque anti-adhésif qui ne colle pas, format mini qui se glisse dans un placard. Le cadeau gourmand qui fait mouche. 1 000+ vendus, 4,7/5.",
+  "img": "https://ae-pic-a1.aliexpress-media.com/kf/A0a970f2c603c4cef89266fc9f3bfcbf1z.jpg",
+  "pop": 50
+ },
+ {
+  "id": "masque-collagene-glass-skin",
+  "name": "Masque collagène overnight « glass skin »",
+  "type": "physical",
+  "cat": "Mode",
+  "price": "4,99 €",
+  "status": "Expédié par le fournisseur",
+  "desc": "La routine K-beauty virale : tu l'étales le soir avec la spatule, ça forme un film, et le matin tu le détaches pour une peau lisse et brillante façon glass skin. Spatule incluse.",
+  "img": "https://ae-pic-a1.aliexpress-media.com/kf/Se5b448b3f26949e89e95afce87fb98e8O.jpg",
+  "pop": 50
  }
 ]
