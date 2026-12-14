@@ -82,5 +82,22 @@
 <article class="pcard"><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0008/5894/7642/files/00_black_wireless_hero.jpg" alt="Lampe lune lévitante 3D avec charge sans fil et lueur RGB" loading="lazy"><span class="badge">Déco</span></div><div class="body"><h4>Lampe lune lévitante 3D avec charge sans fil et lueur RGB</h4><p class="desc">Une lune 3D qui flotte au-dessus de sa base par lévitation magnétique, avec lueur RGB et charge sans fil intégrée. 71 avis vérifiés, 4,5/5.</p><span class="pill">Expédié par le fournisseur</span><div class="row"><span class="price">29,99 €</span></div><p class="giftfor">Une lune qui flotte, l effet garanti</p><a class="btn wide" href="produit.html?id=lampe-lune-levitante">Voir le produit</a></div></article></div></section>
 <p class="note" style="max-width:760px;margin:26px auto;text-align:center;padding:0 16px">Prix affichés au moment de la mise à jour du catalogue, finissant en ,99 comme toujours. Expédition suivie depuis le fournisseur : prévois quelques jours avant le réveillon, les derniers commandés partent en premier.</p>
 <script src="script.js"></script>
+
+<canvas id="neige-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:9998"></canvas>
+<script>
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.getElementById('neige-canvas'),x=c.getContext('2d');let w,h;
+ function rs(){w=c.width=innerWidth;h=c.height=innerHeight;}
+ rs();addEventListener('resize',rs);
+ const N=80,f=Array.from({length:N},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.5,s:.4+Math.random()*1.1,d:Math.random()*Math.PI*2}));
+ function tick(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.75)';
+  for(const p of f){p.y+=p.s;p.d+=.008;p.x+=Math.sin(p.d);if(p.y>h+4){p.y=-4;p.x=Math.random()*w;}
+   x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+  requestAnimationFrame(tick);}
+ tick();
+})();
+</script>
+
 </body>
 </html>

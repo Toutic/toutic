@@ -100,5 +100,22 @@
 <script src="script.js"></script>
 <script src="roue-popup.js"></script>
 <script>loadHome();</script>
+
+<canvas id="neige-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:9998"></canvas>
+<script>
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.getElementById('neige-canvas'),x=c.getContext('2d');let w,h;
+ function rs(){w=c.width=innerWidth;h=c.height=innerHeight;}
+ rs();addEventListener('resize',rs);
+ const N=80,f=Array.from({length:N},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.5,s:.4+Math.random()*1.1,d:Math.random()*Math.PI*2}));
+ function tick(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.75)';
+  for(const p of f){p.y+=p.s;p.d+=.008;p.x+=Math.sin(p.d);if(p.y>h+4){p.y=-4;p.x=Math.random()*w;}
+   x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+  requestAnimationFrame(tick);}
+ tick();
+})();
+</script>
+
 </body>
 </html>
