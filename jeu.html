@@ -70,7 +70,7 @@ let squishys=[],score=0,best=+(localStorage.getItem('squishy_best')||0),timeLeft
 document.getElementById('best').textContent=best;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function spawnOne(){
-  const w=cv.width,h=cv.height,R=rnd(26,40);
+  const w=cv.width,h=cv.height,R=rnd(36,52);
   squishys.push({x:rnd(R+10,w-R-10),y:rnd(R+40,h-R-10),R,r:0,state:'in',t:0,hue:rnd(0,360)});
 }
 function blob(s,t){
@@ -111,7 +111,7 @@ function loop(ts){
   for(const s of squishys){
     s.t+=dt;
     if(s.state==='in'&&s.t>=.22){s.state='live';s.t=0;}
-    else if(s.state==='live'&&s.t>1.25){s.state='out';s.t=0;}
+    else if(s.state==='live'&&s.t>1.5){s.state='out';s.t=0;}
     else if(s.state==='out'&&s.t>=1){s.dead=true;}
     else if(s.state==='squish'&&s.t>=.35){s.dead=true;}
   }
