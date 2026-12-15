@@ -232,20 +232,20 @@ function dessine(dt){
 function rond(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
 function dessineCamion(x,y,w,h){
   const a=w/2,b=h/2;
-  ctx.fillStyle="#1a1e26";roundRect(x-a*0.8,y-b*1.05,w*0.8*2,h*0.14,4);ctx.fill();
-  roundRect(x-a*0.8,y+b*0.9,w*0.8*2,h*0.14,4);ctx.fill();
+  ctx.fillStyle="#1a1e26";roundRect(x-w*0.4,y-b*1.05,w*0.8,h*0.14,4);ctx.fill();
+  roundRect(x-w*0.4,y+b*0.9,w*0.8,h*0.14,4);ctx.fill();
   ctx.fillStyle="#ff7a1a";roundRect(x-a,y-b,w,h*0.62,8);ctx.fill();
   ctx.fillStyle="#ffb066";roundRect(x-a*0.72,y+b*0.55,w*0.72*2,h*0.36,5);ctx.fill();
   ctx.fillStyle="#14100b";ctx.font="bold "+Math.floor(w*0.24)+"px system-ui";ctx.textAlign="center";
   ctx.fillText("TOUTIC",x,y-b*0.15);
-  ctx.fillStyle="#9fd8ff";roundRect(x-a*0.8,y+b*0.62,w*0.8*2,h*0.16,3);ctx.fill();
+  ctx.fillStyle="#9fd8ff";roundRect(x-w*0.4,y+b*0.62,w*0.8,h*0.16,3);ctx.fill();
 }
 function dessineVoiture(x,y,w,coul){
   const h=w*1.5,a=w/2,b=h/2;
-  ctx.fillStyle="#14171d";roundRect(x-a*0.85,y-b*1.05,w*0.85*2,h*0.14,3);ctx.fill();
-  roundRect(x-a*0.85,y+b*0.9,w*0.85*2,h*0.14,3);ctx.fill();
+  ctx.fillStyle="#14171d";roundRect(x-w*0.425,y-b*1.05,w*0.85,h*0.14,3);ctx.fill();
+  roundRect(x-w*0.425,y+b*0.9,w*0.85,h*0.14,3);ctx.fill();
   ctx.fillStyle=coul;roundRect(x-a,y-b,w,h*0.72,7);ctx.fill();
-  ctx.fillStyle="#cfe8ff";roundRect(x-a*0.6,y-b*0.55,w*0.6*2,h*0.3,4);ctx.fill();
+  ctx.fillStyle="#cfe8ff";roundRect(x-w*0.3,y-b*0.55,w*0.6,h*0.3,4);ctx.fill();
 }
 function dessineColis(x,y,s,coul,ribbon){
   const a=s/2;
