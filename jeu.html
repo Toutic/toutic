@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attrape-Squishy — TOUTIC</title>
+<meta name="description" content="Le mini-jeu TOUTIC : attrape un maximum de squishys en 30 secondes.">
+<link rel="icon" href="img/hero.png">
+<style>
+:root{--bg:#0c0d10;--panel:#14161b;--line:#23262d;--txt:#e8e6e1;--mut:#8b8f98;--acc:#ff5c00}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:clip}
+header{width:100%;max-width:1080px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:2px;color:var(--txt);text-decoration:none}
+.logo b{color:var(--acc)}
+nav a{color:var(--mut);text-decoration:none;font-size:14px}
+main{width:100%;max-width:560px;padding:8px 12px 40px;flex:1}
+.bar{display:flex;justify-content:space-between;align-items:baseline;padding:6px 2px}
+.bar .t{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:1px}
+.bar .s{color:var(--mut);font-size:14px}
+.bar .s b{color:var(--acc);font-size:18px}
+#stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%}
+.overlay{position:absolute;inset:0;background:rgba(12,13,16,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:14px}
+.overlay h1{font-family:Anton,Impact,sans-serif;font-size:34px;letter-spacing:1px}
+.overlay h1 span{color:var(--acc)}
+.overlay p{color:var(--mut);font-size:15px;max-width:34ch}
+.big{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;font-size:16px}
+.ghost{background:none;border:1px solid var(--line);color:var(--txt);padding:10px 20px;border-radius:12px;font-size:15px;cursor:pointer;font-family:inherit}
+.score-final{font-family:Anton,Impact,sans-serif;font-size:56px;color:var(--acc)}
+footer{width:100%;max-width:1080px;padding:18px 16px;color:var(--mut);font-size:13px;text-align:center}
+footer a{color:var(--mut)}
+.pop{position:absolute;font-weight:800;color:var(--acc);pointer-events:none;animation:rise .7s ease-out forwards;font-size:18px}
+@keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/">TOUT<b>IC</b></a>
+  <nav><a href="/boutique.html">boutique</a></nav>
+</header>
+<main>
+  <div class="bar">
+    <span class="t" id="timer">30</span>
+    <span class="s">score <b id="score">0</b> &nbsp;·&nbsp; record <b id="best">0</b></span>
+  </div>
+  <div id="stage">
+    <canvas id="cv" width="536" height="420"></canvas>
+    <div class="overlay" id="start">
+      <h1>Attrape-<span>Squishy</span></h1>
+      <p>Ils apparaissent, tu les écrases, ils reprennent leur forme. 30 secondes, attrape un max.</p>
+      <button class="big" id="go">Jouer</button>
+    </div>
+    <div class="overlay hidden" id="end">
+      <p>temps écoulé, score :</p>
+      <div class="score-final" id="final">0</div>
+      <p id="bestline"></p>
+      <a class="big" href="produit.html?id=squishy-antistress-lent">Le vrai squishy : 5,99 € sur TOUTIC</a>
+      <button class="ghost" id="again">Rejouer</button>
+    </div>
+  </div>
+</main>
+<footer>TOUTIC — tout est là. <a href="/">toutic.github.io</a></footer>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+function fit(){const r=stage.clientWidth;cv.width=r;cv.height=Math.round(r*0.78);}
+fit();addEventListener('resize',fit);
+let squishys=[],score=0,best=+(localStorage.getItem('squishy_best')||0),timeLeft=30,running=false,last=0,spawn=0;
+document.getElementById('best').textContent=best;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function spawnOne(){
+  const w=cv.width,h=cv.height,R=rnd(26,40);
+  squishys.push({x:rnd(R+10,w-R-10),y:rnd(R+40,h-R-10),R,r:0,state:'in',t:0,hue:rnd(0,360)});
+}
+function blob(s,t){
+  const p=Math.min(s.r/s.R,1),ease=p<1?(1-Math.pow(1-p,3)):1;
+  const R=s.R*ease*(s.state==='out'?(1-s.t):1);
+  if(R<=1)return;
+  ctx.save();ctx.translate(s.x,s.y);
+  let sqx=1,sqy=1;
+  if(s.state==='squish'){const k=s.t;sqx=1+.55*Math.sin(k*Math.PI);sqy=1-.5*Math.sin(k*Math.PI);}
+  ctx.scale(sqx,sqy);
+  const g=ctx.createRadialGradient(-R*.3,-R*.3,R*.1,0,0,R);
+  g.addColorStop(0,'#ffe1ec');g.addColorStop(1,'#ff9ec4');
+  ctx.fillStyle=g;ctx.beginPath();
+  for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,rr=R*(1+.08*Math.sin(a*3+t*3));i?ctx.lineTo(rr*Math.cos(a),rr*Math.sin(a)):ctx.moveTo(rr*Math.cos(a),rr*Math.sin(a));}
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle='#3b2430';
+  ctx.beginPath();ctx.ellipse(-R*.32,-R*.12,R*.09,R*.13,0,0,7);ctx.fill();
+  ctx.beginPath();ctx.ellipse(R*.32,-R*.12,R*.09,R*.13,0,0,7);ctx.fill();
+  ctx.lineWidth=R*.06;ctx.strokeStyle='#3b2430';ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(0,R*.14,R*.3,.15*Math.PI,.85*Math.PI);ctx.stroke();
+  ctx.fillStyle='rgba(255,92,0,.85)';
+  ctx.beginPath();ctx.ellipse(-R*.42,-R*.42,R*.13,R*.09,-.6,0,7);ctx.fill();
+  ctx.beginPath();ctx.ellipse(R*.42,-R*.42,R*.13,R*.09,.6,0,7);ctx.fill();
+  ctx.restore();
+}
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(!running){draw();return;}
+  const dt=Math.min((ts-last)/1000,.05);last=ts;
+  spawn-=dt;
+  if(spawn<=0){spawnOne();spawn=rnd(.45,.85);}
+  timeLeft-=dt;
+  const tEl=document.getElementById('timer');
+  tEl.textContent=Math.max(0,Math.ceil(timeLeft));
+  tEl.style.color=timeLeft<6?'var(--acc)':'';
+  if(timeLeft<=0)finish();
+  for(const s of squishys){
+    s.t+=dt;
+    if(s.state==='in'&&s.t>=.22){s.state='live';s.t=0;}
+    else if(s.state==='live'&&s.t>1.25){s.state='out';s.t=0;}
+    else if(s.state==='out'&&s.t>=1){s.dead=true;}
+    else if(s.state==='squish'&&s.t>=.35){s.dead=true;}
+  }
+  squishys=squishys.filter(s=>!s.dead);
+  draw();
+}
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);for(const s of squishys)blob(s,last);}
+function hit(e){
+  if(!running)return;
+  const rect=cv.getBoundingClientRect(),scale=cv.width/rect.width;
+  const x=(e.clientX-rect.left)*scale,y=(e.clientY-rect.top)*scale;
+  for(let i=squishys.length-1;i>=0;i--){
+    const s=squishys[i];
+    if(s.state==='live'&&Math.hypot(x-s.x,y-s.y)<s.R*1.25){
+      s.state='squish';s.t=0;score++;
+      document.getElementById('score').textContent=score;
+      const p=document.createElement('div');p.className='pop';p.textContent='+1';
+      p.style.left=(s.x/scale-12)+'px';p.style.top=(s.y/scale-20)+'px';
+      stage.appendChild(p);setTimeout(()=>p.remove(),700);
+      break;
+    }
+  }
+}
+cv.addEventListener('pointerdown',hit);
+function start(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('end').classList.add('hidden');
+  squishys=[];score=0;timeLeft=30;spawn=0;running=true;
+  document.getElementById('score').textContent=0;
+  last=performance.now();
+}
+function finish(){
+  running=false;squishys=[];
+  document.getElementById('final').textContent=score;
+  let nb=false;
+  if(score>best){best=score;localStorage.setItem('squishy_best',best);nb=true;}
+  document.getElementById('best').textContent=best;
+  document.getElementById('bestline').textContent=nb?'nouveau record !':'ton record : '+best;
+  document.getElementById('end').classList.remove('hidden');
+}
+document.getElementById('go').addEventListener('click',start);
+document.getElementById('again').addEventListener('click',start);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
