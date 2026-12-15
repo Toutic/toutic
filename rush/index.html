@@ -219,7 +219,7 @@ function dessine(dt){
     else if(e.type==="cadeau")dessineColis(x,e.y,m,"#e0455c","#2fbf71");
     else{ctx.font=Math.floor(m*1.1)+"px serif";ctx.textAlign="center";ctx.fillText("❤️",x,e.y+m*0.5);}
   }
-  if(!(invincible>0&&Math.floor(invincible*10)%2===0))dessineCamion(joueur.x,joueur.y,largeurVoie*0.72,largeurVoie*0.95);
+  if(joueur&&!(invincible>0&&Math.floor(invincible*10)%2===0))dessineCamion(joueur.x,joueur.y,largeurVoie*0.72,largeurVoie*0.95);
   ctx.fillStyle="rgba(10,12,16,.55)";ctx.fillRect(0,0,W,54);
   ctx.font="bold 20px system-ui";ctx.fillStyle="#fff";ctx.textAlign="left";
   ctx.fillText("📏 "+metres+" m",12,35);
