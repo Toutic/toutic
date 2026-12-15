@@ -74,12 +74,13 @@ function spawnOne(){
   squishys.push({x:rnd(R+10,w-R-10),y:rnd(R+40,h-R-10),R,r:0,state:'in',t:0,hue:rnd(0,360)});
 }
 function blob(s,t){
-  const p=Math.min(s.r/s.R,1),ease=p<1?(1-Math.pow(1-p,3)):1;
-  const R=s.R*ease*(s.state==='out'?(1-s.t):1);
+  let ease=1,fade=1,sqx=1,sqy=1;
+  if(s.state==='in'){const p=Math.min(s.t/.22,1);ease=1-Math.pow(1-p,3);}
+  else if(s.state==='out'){fade=1-s.t;}
+  else if(s.state==='squish'){const w=Math.sin(Math.min(s.t/.35,1)*Math.PI);sqx=1+.55*w;sqy=1-.5*w;}
+  const R=s.R*ease*fade;
   if(R<=1)return;
   ctx.save();ctx.translate(s.x,s.y);
-  let sqx=1,sqy=1;
-  if(s.state==='squish'){const k=s.t;sqx=1+.55*Math.sin(k*Math.PI);sqy=1-.5*Math.sin(k*Math.PI);}
   ctx.scale(sqx,sqy);
   const g=ctx.createRadialGradient(-R*.3,-R*.3,R*.1,0,0,R);
   g.addColorStop(0,'#ffe1ec');g.addColorStop(1,'#ff9ec4');
