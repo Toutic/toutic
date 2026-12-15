@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>TOUTIC Rush 🚚 livraison de Noël</title>
+<meta name="theme-color" content="#0e1116">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚚</text></svg>">
+<style>
+  :root{color-scheme:dark}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#0e1116;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+  #c{display:block;width:100vw;height:100vh;touch-action:none}
+  .voile{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,12,16,.82);backdrop-filter:blur(3px);text-align:center;padding:24px;z-index:5}
+  .cache{display:none!important}
+  h1{font-size:clamp(28px,9vw,52px);letter-spacing:1px}
+  h1 span{color:#ff7a1a}
+  .sous{color:#c9d2e0;font-size:clamp(14px,3.6vw,18px);max-width:340px}
+  .btn{background:#ff7a1a;color:#14100b;border:0;border-radius:999px;padding:14px 38px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #b34f00}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b34f00}
+  .btn.second{background:#232a35;color:#fff;box-shadow:0 6px 0 #12161d;text-decoration:none;font-weight:700;display:inline-block}
+  .astuce{color:#8b96a6;font-size:13px}
+  .fin{font-size:clamp(20px,6vw,30px)}
+  .scorebig{font-size:clamp(34px,10vw,54px);font-weight:900;color:#ffd54f}
+  .record{color:#5dff9b;font-weight:700}
+  a.lien{color:#ff9a4d;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="menu" class="voile">
+  <h1>TOUTIC <span>RUSH</span> 🚚</h1>
+  <p class="sous">Livres les colis de Noël, évite le trafic, et surtout… n'écrase pas le camion.</p>
+  <button id="bJouer" class="btn">JOUER</button>
+  <p class="astuce" id="recordMenu"></p>
+  <p class="astuce">← → ou tape à gauche / à droite pour changer de voie</p>
+</div>
+
+<div id="pause" class="voile cache">
+  <h1 class="fin">⏸️ Pause</h1>
+  <p class="sous">Touche l'écran pour reprendre</p>
+</div>
+
+<div id="fin" class="voile cache">
+  <h1 class="fin">💥 Crash !</h1>
+  <p class="scorebig" id="scoreFin">0</p>
+  <p class="sous" id="detailFin"></p>
+  <p class="astuce" id="recordFin"></p>
+  <button id="bRejouer" class="btn">REJOUER</button>
+  <a class="btn second" href="../boutique.html">🛍️ La boutique</a>
+</div>
+
+<script>
+"use strict";
+const cv=document.getElementById("c"),ctx=cv.getContext("2d");
+let W=0,H=0,DPR=1;
+function redim(){
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  W=window.innerWidth;H=window.innerHeight;
+  cv.width=W*DPR;cv.height=H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  calcVoies();
+}
+const NB_VOIES=4;
+let xVoie=[],largeurVoie=80,routeX=0,routeL=320;
+function calcVoies(){
+  largeurVoie=Math.max(56,Math.min(96,W/5));
+  routeL=largeurVoie*NB_VOIES;
+  routeX=(W-routeL)/2;
+  xVoie=[];for(let i=0;i<NB_VOIES;i++)xVoie.push(routeX+largeurVoie/2+largeurVoie*i);
+}
+window.addEventListener("resize",redim);redim();
+
+// ---------- audio ----------
+let actx=null;
+function son(f,d,type,vol){
+  try{
+    if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type=type||"square";o.frequency.value=f;
+    g.gain.value=vol||0.06;
+    g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+d);
+    o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d);
+  }catch(e){}
+}
+
+// ---------- etat ----------
+const S={menu:0,jeu:1,pause:2,fin:3};
+let etat=S.menu;
+let joueur,entites,score,metres,colis,vies,combo,vitesse,decalage,prochRangee,invincible,secousse,meilleur=0,flocons=[];
+try{meilleur=parseInt(localStorage.getItem("toutic_rush_best")||"0",10)||0}catch(e){}
+function initFlocons(){flocons=[];for(let i=0;i<50;i++)flocons.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,v:20+Math.random()*45,d:Math.random()*2})}
+initFlocons();
+function reset(){
+  joueur={voie:1,x:xVoie[1],y:H*0.76,w:largeurVoie*0.72,h:largeurVoie*0.95};
+  entites=[];score=0;metres=0;colis=0;vies=3;combo=0;
+  vitesse=240;decalage=0;prochRangee=200;invincible=0;secousse=0;
+}
+function ecran(i){document.getElementById("menu").classList.toggle("cache",i!==S.menu);
+  document.getElementById("pause").classList.toggle("cache",i!==S.pause);
+  document.getElementById("fin").classList.toggle("cache",i!==S.fin);}
+function majRecords(){
+  const m=document.getElementById("recordMenu"),f=document.getElementById("recordFin");
+  m.textContent=meilleur>0?("Record : "+meilleur):"";
+}
+majRecords();
+
+function demarrer(){reset();etat=S.jeu;ecran(S.jeu);son(660,0.08,"square");son(880,0.12,"square");}
+document.getElementById("bJouer").addEventListener("click",demarrer);
+document.getElementById("bRejouer").addEventListener("click",demarrer);
+function versPause(){if(etat===S.jeu){etat=S.pause;ecran(S.pause);}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)versPause();});
+document.getElementById("pause").addEventListener("pointerdown",()=>{if(etat===S.pause){etat=S.jeu;ecran(S.jeu);}});
+
+// ---------- controles ----------
+function bouger(sens){
+  if(etat!==S.jeu)return;
+  const nv=Math.max(0,Math.min(NB_VOIES-1,joueur.voie+sens));
+  if(nv!==joueur.voie){joueur.voie=nv;son(420,0.05,"triangle",0.04);}
+}
+window.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"||e.key==="a"||e.key==="q"){bouger(-1);e.preventDefault();}
+  else if(e.key==="ArrowRight"||e.key==="d"){bouger(1);e.preventDefault();}
+  else if(e.key==="Enter"&&etat!==S.jeu){demarrer();}
+  else if(e.key==="p"){if(etat===S.jeu)versPause();else if(etat===S.pause){etat=S.jeu;ecran(S.jeu);}}
+});
+window.addEventListener("pointerdown",e=>{
+  if(etat===S.jeu&&e.target===cv)bouger(e.clientX<W/2?-1:1);
+});
+
+// ---------- apparition ----------
+const COULEURS=["#4aa3ff","#e05252","#7a5cff","#2fbf71","#ff4fa3","#e6b23c"];
+function nouvelleRangée(){
+  const idx=[0,1,2,3].sort(()=>Math.random()-0.5);
+  const nbVoitures=1+Math.floor(Math.random()*3);
+  let libre=[0,1,2,3];
+  for(let i=0;i<nbVoitures;i++){
+    entites.push({type:"voiture",voie:idx[i],y:-90,vx:0,coul:COULEURS[Math.floor(Math.random()*COULEURS.length)],vit:vitesse*(0.9+Math.random()*0.35)});
+    libre=libre.filter(v=>v!==idx[i]);
+  }
+  const r=Math.random();
+  if(libre.length&&(r<0.5))entites.push({type:"colis",voie:libre[Math.floor(Math.random()*libre.length)],y:-90,vit:vitesse});
+  else if(libre.length&&r<0.62)entites.push({type:"cadeau",voie:libre[Math.floor(Math.random()*libre.length)],y:-90,vit:vitesse});
+  else if(r<0.66&&vies<3)entites.push({type:"coeur",voie:libre[Math.floor(Math.random()*libre.length)],y:-90,vit:vitesse});
+}
+
+// ---------- boucle ----------
+let dernierT=0;
+function boucle(t){
+  requestAnimationFrame(boucle);
+  const dt=Math.min(0.05,(t-dernierT)/1000||0);dernierT=t;
+  maj(dt);dessine(dt);
+}
+function maj(dt){
+  for(const f of flocons){f.y+=f.v*dt;f.x+=Math.sin(f.d+f.y*0.01)*0.3;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}}
+  if(etat!==S.jeu)return;
+  vitesse=Math.min(680,240+metres*0.4);
+  decalage+=vitesse*dt;
+  metres=Math.floor(decalage/10);
+  if(decalage>=prochRangee){nouvelleRangée();prochRangee+=260+Math.random()*220;}
+  joueur.x+=(xVoie[joueur.voie]-joueur.x)*Math.min(1,dt*14);
+  const pj={x:joueur.x-joueur.w*0.36,y:joueur.y-joueur.h*0.4,w:joueur.w*0.72,h:joueur.h*0.8};
+  if(invincible>0)invincible-=dt;
+  if(secousse>0)secousse-=dt;
+  for(let i=entites.length-1;i>=0;i--){
+    const e=entites[i];e.y+=e.vit*dt;
+    if(e.y>H+110){entites.splice(i,1);continue;}
+    const m=0.68,tailles={voiture:0.62,colis:0.55,cadeau:0.55,coeur:0.5};
+    const t2={x:xVoie[e.voie]-largeurVoie*m/2,y:e.y-40*m,w:largeurVoie*m,h:80*m};
+    if(pj.x<t2.x+t2.w&&pj.x+pj.w>t2.x&&pj.y<t2.y+t2.h&&pj.y+pj.h>t2.y){
+      if(e.type==="voiture"){
+        if(invincible<=0){
+          vies--;combo=0;invincible=1.6;secousse=0.35;
+          son(110,0.3,"sawtooth",0.12);
+          entites.splice(i,1);
+          if(vies<=0){finDePartie();return;}
+        }
+      }else{
+        if(e.type==="colis"){colis++;combo++;score+=15+Math.min(35,combo*2);son(880,0.09,"square");}
+        else if(e.type==="cadeau"){score+=60;son(1100,0.12,"square",0.08);}
+        else{vies++;son(700,0.15,"sine",0.08);}
+        entites.splice(i,1);
+      }
+    }
+  }
+  score=Math.max(score,metres);
+}
+function finDePartie(){
+  etat=S.fin;ecran(S.fin);
+  const s=Math.round(score);
+  const rec=s>meilleur;
+  if(rec){meilleur=s;try{localStorage.setItem("toutic_rush_best",String(s))}catch(e){}}
+  document.getElementById("scoreFin").textContent=s;
+  document.getElementById("detailFin").textContent=colis+" colis livrés, "+metres+" m parcourus";
+  document.getElementById("recordFin").textContent=rec?"🎉 Nouveau record !":"Record : "+meilleur;
+  majRecords();son(200,0.4,"sawtooth",0.1);setTimeout(()=>son(140,0.5,"sawtooth",0.1),160);
+}
+
+// ---------- dessin ----------
+function dessine(dt){
+  ctx.save();
+  if(secousse>0)ctx.translate((Math.random()-0.5)*10*secousse*3,(Math.random()-0.5)*10*secousse*3);
+  ctx.fillStyle="#101a12";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#242a34";ctx.fillRect(routeX,0,routeL,H);
+  ctx.fillStyle="#ffd54f";
+  for(let i=1;i<NB_VOIES;i++){
+    for(let y=-60+(decalage%120);y<H;y+=120)ctx.fillRect(routeX+i*largeurVoie-2,y,4,60);
+  }
+  ctx.fillStyle="#3a4250";ctx.fillRect(routeX-8,0,8,H);ctx.fillRect(routeX+routeL,0,8,H);
+  ctx.fillStyle="rgba(255,255,255,0.9)";
+  for(const f of flocons){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();}
+  for(const e of entites){
+    const x=xVoie[e.voie],tailles={voiture:0.62,colis:0.55,cadeau:0.55,coeur:0.5};
+    const m=largeurVoie*tailles[e.type];
+    if(e.type==="voiture")dessineVoiture(x,e.y,m,e.coul);
+    else if(e.type==="colis")dessineColis(x,e.y,m,"#a5672a","#ffd54f");
+    else if(e.type==="cadeau")dessineColis(x,e.y,m,"#e0455c","#2fbf71");
+    else{ctx.font=Math.floor(m*1.1)+"px serif";ctx.textAlign="center";ctx.fillText("❤️",x,e.y+m*0.5);}
+  }
+  if(!(invincible>0&&Math.floor(invincible*10)%2===0))dessineCamion(joueur.x,joueur.y,largeurVoie*0.72,largeurVoie*0.95);
+  ctx.fillStyle="rgba(10,12,16,.55)";ctx.fillRect(0,0,W,54);
+  ctx.font="bold 20px system-ui";ctx.fillStyle="#fff";ctx.textAlign="left";
+  ctx.fillText("📏 "+metres+" m",12,35);
+  ctx.fillText("📦 "+colis,12+ctx.measureText("📏 "+metres+" m   ").width+8,35);
+  ctx.textAlign="right";
+  ctx.fillText("❤️".repeat(Math.max(0,vies)),W-12,35);
+  ctx.fillStyle="#ffd54f";ctx.fillText(String(Math.round(score)),W-12-60,35);
+  ctx.restore();
+}
+function rond(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
+function dessineCamion(x,y,w,h){
+  const a=w/2,b=h/2;
+  ctx.fillStyle="#1a1e26";roundRect(x-a*0.8,y-b*1.05,w*0.8*2,h*0.14,4);ctx.fill();
+  roundRect(x-a*0.8,y+b*0.9,w*0.8*2,h*0.14,4);ctx.fill();
+  ctx.fillStyle="#ff7a1a";roundRect(x-a,y-b,w,h*0.62,8);ctx.fill();
+  ctx.fillStyle="#ffb066";roundRect(x-a*0.72,y+b*0.55,w*0.72*2,h*0.36,5);ctx.fill();
+  ctx.fillStyle="#14100b";ctx.font="bold "+Math.floor(w*0.24)+"px system-ui";ctx.textAlign="center";
+  ctx.fillText("TOUTIC",x,y-b*0.15);
+  ctx.fillStyle="#9fd8ff";roundRect(x-a*0.8,y+b*0.62,w*0.8*2,h*0.16,3);ctx.fill();
+}
+function dessineVoiture(x,y,w,coul){
+  const h=w*1.5,a=w/2,b=h/2;
+  ctx.fillStyle="#14171d";roundRect(x-a*0.85,y-b*1.05,w*0.85*2,h*0.14,3);ctx.fill();
+  roundRect(x-a*0.85,y+b*0.9,w*0.85*2,h*0.14,3);ctx.fill();
+  ctx.fillStyle=coul;roundRect(x-a,y-b,w,h*0.72,7);ctx.fill();
+  ctx.fillStyle="#cfe8ff";roundRect(x-a*0.6,y-b*0.55,w*0.6*2,h*0.3,4);ctx.fill();
+}
+function dessineColis(x,y,s,coul,ribbon){
+  const a=s/2;
+  ctx.fillStyle=coul;roundRect(x-a,y-a,s,s,4);ctx.fill();
+  ctx.strokeStyle=ribbon;ctx.lineWidth=Math.max(3,s*0.12);
+  ctx.beginPath();ctx.moveTo(x,y-a);ctx.lineTo(x,y+a);ctx.moveTo(x-a,y);ctx.lineTo(x+a,y);ctx.stroke();
+}
+function roundRect(x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+requestAnimationFrame(boucle);
+</script>
+</body>
+</html>
