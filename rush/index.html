@@ -89,7 +89,7 @@ function son(f,d,type,vol){
 // ---------- etat ----------
 const S={menu:0,jeu:1,pause:2,fin:3};
 let etat=S.menu;
-let joueur,entites,score,metres,colis,vies,combo,vitesse,decalage,prochRangee,invincible,secousse,meilleur=0,flocons=[];
+let joueur=null,entites=[],score=0,metres=0,colis=0,vies=3,combo=0,vitesse=240,decalage=0,prochRangee=200,invincible=0,secousse=0,meilleur=0,flocons=[];
 try{meilleur=parseInt(localStorage.getItem("toutic_rush_best")||"0",10)||0}catch(e){}
 function initFlocons(){flocons=[];for(let i=0;i<50;i++)flocons.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,v:20+Math.random()*45,d:Math.random()*2})}
 initFlocons();
