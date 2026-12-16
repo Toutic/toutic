@@ -20,7 +20,7 @@ function watchGrid(box){
  });
  obs.observe(box,{childList:true});
 }
-var io=('IntersectionObserver'in window)?new IntersectionObserver(function(es){
+var io=window.__ttIO=('IntersectionObserver'in window)?new IntersectionObserver(function(es){
  es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('tt-in');io.unobserve(en.target)}});
 },{rootMargin:'0px 0px -8% 0px',threshold:.06}):null;
 function initReveal(){
@@ -186,4 +186,143 @@ document.addEventListener('click',function(e){
 },true);
 var cl=$('#cartLink');
 if(cl){new MutationObserver(function(){cl.classList.remove('tt-pop');void cl.offsetWidth;cl.classList.add('tt-pop')}).observe(cl,{childList:true,characterData:true,subtree:true})}
+})();
+
+/* === VAGUE 2 : titres, tilt 3D, progression, ripple, confettis, fondu images === */
+(function(){
+'use strict';
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var FINE=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+
+/* Barre de progression du scroll + nav qui se compacte */
+var bar=document.createElement('div');bar.className='tt-progress';document.body.appendChild(bar);
+var nav=document.querySelector('nav'),tick=false;
+function onScroll(){
+ if(tick)return;tick=true;
+ requestAnimationFrame(function(){
+  var max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(max>0?(scrollY/max*100):0)+'%';
+  if(nav)nav.classList.toggle('tt-nav-small',scrollY>40);
+  tick=false;
+ });
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* Titres hero : les lettres montent une a une */
+function splitChars(el){
+ var i=0;
+ function walk(n){
+  Array.prototype.slice.call(n.childNodes).forEach(function(node){
+   if(node.nodeType===3){
+    var frag=document.createDocumentFragment();
+    node.textContent.split('').forEach(function(ch){
+     if(ch===' '){frag.appendChild(document.createTextNode(' '));return}
+     var s=document.createElement('span');s.className='tt-ch';s.textContent=ch;
+     s.style.setProperty('--d',(i++*0.03)+'s');frag.appendChild(s);
+    });
+    n.replaceChild(frag,node);
+   }else if(node.nodeType===1&&!node.classList.contains('tt-ch'))walk(node);
+  });
+ }
+ walk(el);
+}
+var HERO_SEL='.hero h1,.hero2 h2,.hero2 h1';
+function initHero(){
+ $$(HERO_SEL).forEach(splitChars);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHero);else initHero();
+
+/* Titres de section : memes classes de revelation que les cartes */
+function initHeadings(){
+ $$('main h2,main h3').forEach(function(el){
+  if(el.dataset.ttSeen)return;el.dataset.ttSeen='1';
+  if(window.__ttIO){el.classList.add('tt-wait');window.__ttIO.observe(el);}
+  else el.classList.add('tt-in');
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeadings);else initHeadings();
+/* pdp (fiche produit) est remplie tard : on la surveille aussi */
+(function(){
+ var box=document.getElementById('pdp');if(!box)return;
+ new MutationObserver(function(){initHeadings()}).observe(box,{childList:true,subtree:true});
+})();
+
+/* Tilt 3D des cartes produit (souris uniquement) */
+if(FINE){
+ var tilted=null;
+ document.addEventListener('mouseover',function(e){
+  var c=e.target&&e.target.closest?e.target.closest('.pcard'):null;
+  if(c&&c!==tilted)tilted=c;
+ },true);
+ document.addEventListener('mousemove',function(e){
+  if(!tilted)return;
+  var r=tilted.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+  var rx=((e.clientY-(r.top+r.height/2))/r.height*-7).toFixed(2);
+  var ry=((e.clientX-(r.left+r.width/2))/r.width*7).toFixed(2);
+  tilted.style.transform='perspective(700px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-4px) scale(1.015)';
+ });
+ document.addEventListener('mouseout',function(e){
+  var c=e.target&&e.target.closest?e.target.closest('.pcard'):null;
+  if(c&&c===tilted&&(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('.pcard'))){
+   tilted.style.transform='';tilted=null;
+  }
+ });
+}
+
+/* Ripple au clic sur les boutons */
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('.btn'):null;
+ if(!b||b.classList.contains('ghost'))return;
+ var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;
+ var s=document.createElement('span');s.className='tt-ripple';
+ s.style.width=s.style.height=d+'px';
+ s.style.left=(e.clientX-r.left-d/2)+'px';
+ s.style.top=(e.clientY-r.top-d/2)+'px';
+ b.appendChild(s);
+ setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},650);
+});
+
+/* Confettis quand un produit part au panier */
+function confetti(b){
+ var r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ var cols=['#ff5c00','#ffb37a','#2fbf71','#ffffff'];
+ for(var i=0;i<16;i++){
+  var p=document.createElement('span');p.className='tt-conf';
+  p.style.background=cols[i%cols.length];
+  p.style.left=cx+'px';p.style.top=cy+'px';
+  document.body.appendChild(p);
+  var a=Math.random()*Math.PI*2,v=60+Math.random()*110;
+  p.animate([
+   {transform:'translate(-50%,-50%) scale(1)',opacity:1},
+   {transform:'translate('+(-50+Math.cos(a)*v)+'px,'+(30+Math.sin(a)*v-40)+'px) rotate('+(Math.random()*360)+'deg) scale(.4)',opacity:0}
+  ],{duration:650+Math.random()*350,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=function(el){return function(){el.parentNode.removeChild(el)}}(p);
+ }
+}
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('#addBtn'):null;
+ if(!b)return;
+ var id=new URLSearchParams(location.search).get('id');
+ var cart=[];try{cart=JSON.parse(localStorage.getItem('toutic-cart')||'[]')}catch(err){}
+ if(id&&cart.some(function(x){return x.id===id}))return;
+ confetti(b);
+},true);
+
+/* Photos produit : fondu a l'apparition */
+function fadeImgs(root){
+ $$('.pcard .ph img,.pdp .ph img,.cartitem img',root).forEach(function(img){
+  if(img.dataset.ttFade)return;img.dataset.ttFade='1';
+  img.classList.add('tt-fadeimg');
+  if(img.complete&&img.naturalWidth)img.classList.add('tt-loaded');
+  else img.addEventListener('load',function(){img.classList.add('tt-loaded')},{once:true});
+ });
+}
+function initFade(){fadeImgs(document);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initFade);else initFade();
+['grid','featured','dropGrid','related','pdp','cartList'].forEach(function(id){
+ var box=document.getElementById(id);if(!box)return;
+ new MutationObserver(function(){fadeImgs(box)}).observe(box,{childList:true,subtree:true});
+});
 })();

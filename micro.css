@@ -67,3 +67,51 @@
  #cartLink.tt-pop{animation:tt-pop .45s var(--tt-spring)}
  @keyframes tt-pop{0%{transform:scale(1)}35%{transform:scale(1.18)}100%{transform:scale(1)}}
 }
+
+/* === VAGUE 2 : le site respirant (titres, tilt 3D, marquee, ripple, progression) === */
+@media (prefers-reduced-motion: no-preference){
+ /* 1. Titre hero : les lettres montent une a une */
+ .hero h1 .tt-ch,.hero2 h2 .tt-ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(5deg);animation:tt-letter .5s var(--tt-spring) forwards;animation-delay:var(--d,0s)}
+ @keyframes tt-letter{to{opacity:1;transform:none}}
+
+ /* 2. Tilt 3D des cartes produit (inline par JS) + zoom photo au survol */
+ .pcard .ph img{transition:transform .7s var(--tt-out)}
+ .tt-hoverable .pcard:hover .ph img{transform:scale(1.06)}
+
+ /* 3. Barre de progression de scroll */
+ .tt-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),#ffb37a);z-index:120;pointer-events:none;box-shadow:0 0 8px rgba(255,92,0,.5)}
+
+ /* 4. Barre de nav qui se compacte au scroll */
+ nav .wrap{transition:height .3s var(--tt-out)}
+ nav.tt-nav-small{box-shadow:0 6px 18px rgba(0,0,0,.5)}
+ nav.tt-nav-small .wrap{height:46px}
+ @media(max-width:760px){nav.tt-nav-small .wrap{height:50px}}
+
+ /* 5. Ripple orange au clic sur les boutons */
+ .btn{position:relative;overflow:hidden}
+ .tt-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:tt-rip .55s ease-out forwards;pointer-events:none}
+ @keyframes tt-rip{to{transform:scale(1);opacity:0}}
+
+ /* 6. Bandeau defilant TOUTIC */
+ .tt-marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+ .tt-marquee:hover .track{animation-play-state:paused}
+ .tt-marquee .track{display:flex;width:max-content;animation:tt-marq 26s linear infinite}
+ .tt-marquee span{font-family:Anton,Impact,sans-serif;font-size:15px;letter-spacing:2px;padding:12px 0;color:var(--mut);white-space:nowrap;text-transform:uppercase}
+ .tt-marquee span i{font-style:normal;color:var(--acc);padding:0 14px}
+ @keyframes tt-marq{to{transform:translateX(-50%)}}
+
+ /* 7. Toast qui rebondit */
+ #toast.show{animation:tt-toast .5s var(--tt-spring)}
+ @keyframes tt-toast{0%{transform:translateX(-50%) translateY(20px) scale(.9)}60%{transform:translateX(-50%) translateY(-3px) scale(1.03)}100%{transform:translateX(-50%) translateY(0)}}
+
+ /* 8. Photos qui apparaissent en fondu quand elles chargent */
+ .tt-fadeimg{opacity:0;transition:opacity .5s ease}
+ .tt-fadeimg.tt-loaded{opacity:1}
+
+ /* 9. Titres de section qui se revelent au scroll */
+ body.tt-ready main h2,body.tt-ready main h3{opacity:0;transform:translateY(18px)}
+ body.tt-ready main h2.tt-in,body.tt-ready main h3.tt-in{opacity:1;transform:none;transition:opacity .55s var(--tt-out),transform .55s var(--tt-out)}
+
+ /* 10. Confettis d'ajout au panier */
+ .tt-conf{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:130}
+}
