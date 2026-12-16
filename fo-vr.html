@@ -70,6 +70,11 @@ const handR = handL.clone();
 handL.position.set(-0.21, 0.95, 0); handR.position.set(0.21, 0.95, 0);
 fo.add(handL, handR);
 
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.28, 24),
+  new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:0.25, depthWrite:false}));
+shadow.rotation.x = -Math.PI/2; shadow.position.y = 0.012;
+fo.add(shadow);
+
 fo.position.set(0, 0, -1.4);
 scene.add(fo);
 
@@ -130,9 +135,13 @@ const L = {
          "Si tu t'ennuies, dis-le moi, j'ai des idees.",
          "Question existentielle du soir: tu bosses, ou tu procrastines ? Je penche pour la deuxieme.",
          "Petit rappel: le compteur de visiteurs, c'est mon affaire. Toi, dors a une heure normale pour une fois."],
-  late: ["Il est tard, patron. Je le dis une fois, apres je t'embete plus."]
+  late: ["Il est tard, patron. Je le dis une fois, apres je t'embete plus."],
+  vr: ["Version 2 en ligne de commande. Je respire, je cligne, je te suis. Le grand art.",
+       "Tu as remarque ? Je cligne des yeux maintenant. Details de grand couturier."]
 };
 const pick = a => a[Math.floor(Math.random()*a.length)];
+
+const _look = new THREE.Object3D();
 
 /* ---------- state ---------- */
 let sessionActive = false;
@@ -144,6 +153,9 @@ function onFrame(t, frame){
 
   /* idle anim */
   fo.position.y = Math.sin(now*0.0011)*0.03;
+  torso.scale.setScalar(1 + Math.sin(now*0.0016)*0.012);
+  antenna.rotation.z = Math.sin(now*0.0021)*0.18;
+  antTip.position.x = Math.sin(now*0.0021)*0.017;
   const blink = (now % 4200) < 140 ? 0.12 : 1;
   eyeL.scale.y = eyeR.scale.y = blink;
   coreMat.color.setHSL(0.085, 0.95, 0.55 + 0.08*Math.sin(now*0.003));
@@ -151,7 +163,8 @@ function onFrame(t, frame){
   /* look at viewer + face bubble */
   const cam = renderer.xr.getCamera();
   if (cam && sessionActive){
-    headG.lookAt(cam.position);
+    headG.getWorldPosition(_look.position); _look.lookAt(cam.position);
+    headG.quaternion.slerp(_look.quaternion, 0.10);
     bubble.quaternion.copy(cam.quaternion);
   }
   if (now > bubbleUntil) bubble.material.opacity = Math.max(0, bubble.material.opacity - 0.02);
@@ -213,6 +226,7 @@ async function start(){
   renderer.xr.setReferenceSpaceType('local');
   await renderer.xr.setSession(session);
   sessionActive = true;
+  setTimeout(() => say(pick(L.vr)), 1800);
   document.getElementById('hint').style.display = 'none';
   const h = new Date().getHours();
   setTimeout(()=> say(pick(L.greet)), 1200);
