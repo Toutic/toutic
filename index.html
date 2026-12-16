@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TOUTIC — Tout est là.</title>
-<meta name="theme-color" content="#0c0d10">
+<meta name="theme-color" content="#0a0b0d">
 <meta name="description" content="Une boutique où l'on trouve de tout, des outils gratuits pour gérer tes trucs, et une communauté qui fait le reste. Un seul site au lieu de dix applis.">
 <meta property="og:title" content="TOUTIC — Tout est là.">
 <meta property="og:description" content="Une boutique où l'on trouve de tout, des outils gratuits pour gérer tes trucs, et une communauté qui fait le reste. Un seul site au lieu de dix applis.">
@@ -29,22 +29,16 @@
 <body>
 <div class="xmas-band"><div class="wrap"><a href="noel.html">🎄 Guide cadeaux de Noël : trouve ton cadeau avant le 24 →</a></div></div>
 <nav><div class="wrap">
- <a class="logo" href="index.html">TOUTIC<span>.</span></a>
+ <a class="logo" href="index.html"><i></i>TOUTIC</a>
  <button id="menuBtn" aria-label="Menu">☰</button>
  <div class="navlinks" id="navlinks">
   <a href="index.html" class="on">Accueil</a>
   <a href="boutique.html">Boutique</a>
-  <a href="noel.html">Guide cadeaux 🎄</a> <a href="quiz.html">Quiz 🎁</a> <a href="jeu.html">Jeu 🎮</a>
-  <a href="promo-78.html">Chez nous 🏘️</a>
+  <a href="noel.html">Guide cadeaux</a>
   <a href="labo.html">Le Labo</a>
-  <a href="club.html">Le Club</a> <a href="roue.html">La roue 🎡</a>
-  <a href="admin.html">Admin</a>
-  <a href="plus.html">TOUTIC+</a>
-  <a href="membres.html">Membres</a>
- <a href="telechargements.html">Téléchargements</a>
-
- <a href="panier.html" id="cartLink">Panier (0)</a>
-  </div>
+  <a href="club.html">Le Club</a>
+  <a href="panier.html" id="cartLink">Panier (0)</a>
+ </div>
 </div></nav>
 
 <header class="hero">
@@ -54,52 +48,55 @@
   <h1>TOUTIC</h1>
   <p class="lead">Une boutique où l'on trouve de tout, des outils gratuits pour gérer tes trucs, et une communauté qui fait le reste. Un seul site au lieu de dix applis.</p>
   <div class="duo">
-   <a class="btn" href="boutique.html">Entrer dans la boutique</a>
+   <a class="btn" href="boutique.html">Entrer dans la boutique <span class="ar">→</span></a>
    <a class="btn ghost" href="labo.html">Découvrir le Labo</a>
   </div>
  </div>
 </header>
 <div class="tt-marquee" aria-hidden="true"><div class="track"><span>TOUT EST LÀ<i>✦</i>NOUVEAUTÉS CHAQUE JOUR<i>✦</i>LIVRAISON SUIVIE<i>✦</i>PAIEMENT SÉCURISÉ<i>✦</i>DROPS MEMBRES EN AVANCE<i>✦</i>SUPPORT 7J/7<i>✦</i></span><span>TOUT EST LÀ<i>✦</i>NOUVEAUTÉS CHAQUE JOUR<i>✦</i>LIVRAISON SUIVIE<i>✦</i>PAIEMENT SÉCURISÉ<i>✦</i>DROPS MEMBRES EN AVANCE<i>✦</i>SUPPORT 7J/7<i>✦</i></span></div></div>
 
-<section class="trust"><div class="grid trust-grid" style="margin-top:18px">
- <div class="tcard"><span class="ic">🔒</span><div><h4>Paiement sécurisé</h4><p>Le paiement se règle sur HALO'pays, une plateforme dédiée, et rien d'autre.</p></div></div>
- <div class="tcard"><span class="ic">💬</span><div><h4>Une question ? On répond</h4><p>Un doute avant d'acheter, un souci après : <a href="support.html">écris-nous</a>, on s'en occupe.</p></div></div>
- <div class="tcard"><span class="ic">📦</span><div><h4>Commandes suivies</h4><p>Chaque commande a son numéro, enregistré chez nous : en cas de souci, on a tout sous la main.</p></div></div>
- <div class="tcard"><span class="ic">🤝</span><div><h4>Une marque qui soigne</h4><p>TOUTIC est une petite marque indépendante : chaque commande est traitée à la main.</p></div></div>
-</div></section>
+<section class="tt-strip" style="padding:26px 0"><div class="wrap"><div class="grid trust-grid" style="margin:0">
+ <div class="tcard"><span class="ic">🔒</span><div><h4>Paiement sécurisé</h4><p>Sur HALO'pays, une plateforme dédiée.</p></div></div>
+ <div class="tcard"><span class="ic">💬</span><div><h4>Une question ? On répond</h4><p><a href="support.html">Écris-nous</a>, on s'en occupe.</p></div></div>
+ <div class="tcard"><span class="ic">📦</span><div><h4>Commandes suivies</h4><p>Chaque commande a son numéro.</p></div></div>
+ <div class="tcard"><span class="ic">🤝</span><div><h4>Une marque qui soigne</h4><p>Petite marque indépendante, tout à la main.</p></div></div>
+</div></div></section>
 
 <main class="wrap">
 <section>
- <div class="card" style="border-color:var(--acc)">
-  <div class="body" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-   <div><h3 style="margin:0">🎡 La roue du jour</h3><p class="desc">1 tour gratuit chaque jour : des coins à gagner, une série à tenir. 7 jours d'affilée = +100 coins bonus. Premier tour : la case vide disparaît.</p></div>
-   <a class="btn small" href="roue.html">Tourner la roue</a>
-  </div>
- </div>
-</section>
-<section>
  <h2>Trois branches, <em>une marque</em></h2>
- <div class="grid" style="margin-top:18px">
-  <div class="card"><div class="body"><h3>01 · La Boutique</h3><p class="desc">Des produits viraux de partout : tech, déco, gaming, mode, digital. Nouveautés chaque jour, catégories créées par la communauté, et tout le monde peut y vendre.</p><a class="btn small" href="boutique.html">Voir la boutique</a></div></div>
-  <div class="card"><div class="body"><h3>02 · Le Labo</h3><p class="desc">Huit outils gratuits et sans compte, réunis au même endroit : convertisseur, minuteur focus, mot de passe, to-do, moyenne… Gère tes trucs sans dix onglets.</p><a class="btn small" href="labo.html">Ouvrir le Labo</a></div></div>
-  <div class="card"><div class="body"><h3>03 · Le Club</h3><p class="desc">La communauté TOUTIC : défis du mois, drops limités, mur des idées. Tu proposes tes idées, la communauté décide.</p><a class="btn small" href="club.html">Rejoindre le Club</a></div></div>
-  
-  <div class="card"><div class="body"><h3>04 · Espace membre</h3><p class="desc">Un compte gratuit, des coins, et surtout les drops ouverts une heure avant tout le monde. Pas de mot de passe, juste ton e-mail.</p><a class="btn small" href="membres.html">Rejoindre les membres</a></div></div>
+ <p class="lead" style="margin-top:0">Tout TOUTIC tient ici. Choisis ton entrée.</p>
+ <div class="grid" style="margin-top:22px">
+  <div class="card"><div class="body"><h3>La Boutique</h3><p class="desc">Produits viraux de partout : tech, déco, gaming, mode, digital. Nouveautés chaque jour.</p><a class="btn small" href="boutique.html">Voir la boutique <span class="ar">→</span></a></div></div>
+  <div class="card"><div class="body"><h3>Le Labo</h3><p class="desc">Huit outils gratuits, sans compte : convertisseur, minuteur focus, mot de passe, to-do, moyenne…</p><a class="btn small" href="labo.html">Ouvrir le Labo <span class="ar">→</span></a></div></div>
+  <div class="card"><div class="body"><h3>Le Club</h3><p class="desc">Défis du mois, drops limités, mur des idées. Tu proposes, la communauté décide.</p><a class="btn small" href="club.html">Rejoindre le Club <span class="ar">→</span></a></div></div>
+  <div class="card"><div class="body"><h3>Espace membre</h3><p class="desc">Compte gratuit, des coins, et les drops ouverts une heure avant tout le monde.</p><a class="btn small" href="membres.html">Rejoindre <span class="ar">→</span></a></div></div>
  </div>
 </section>
 <section>
- <h3>Les produits qui cartonnent</h3>
- <div class="grid tight" id="featured" style="margin-top:14px"></div>
- <p class="note" style="margin-top:10px" id="prodCount">Produits en cours de chargement…</p>
+ <h2>Les produits qui <em>cartonnent</em></h2>
+ <div class="grid tight" id="featured" style="margin-top:22px"></div>
+ <p class="note" style="margin-top:12px" id="prodCount">Produits en cours de chargement…</p>
+</section>
+<section>
+ <div class="tt-cta">
+  <h2 style="margin-bottom:8px">Tout est là. <em>Vraiment tout.</em></h2>
+  <p class="lead" style="margin:0 auto 22px;max-width:480px;text-align:center">172 produits qui attendent, des outils gratuits, une communauté. Il ne manque que toi.</p>
+  <a class="btn" href="boutique.html">Faire un tour <span class="ar">→</span></a>
+ </div>
 </section>
 </main>
 
 <div id="toast"></div>
 <footer><div class="wrap">
- <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a> <a href="roue.html">La roue 🎡</a><a href="membres.html">Membres</a><a href="admin.html">Espace admin</a>
- <a href="legal.html">Mentions légales</a><a href="legal.html#cgv">CGV</a><a href="legal.html#conf">Confidentialité</a>
- <p class="note" style="margin-top:8px">On est là aussi : <a href="https://x.com/toutic_officiel" rel="noopener">X</a> · <a href="https://fr.pinterest.com/carlsoquet0278/toutic/" rel="noopener">Pinterest</a> · <a href="https://mastodon.social/@toutic" rel="me noopener">Mastodon</a> · <a href="https://www.reddit.com/user/toutic_officiel" rel="noopener">Reddit</a></p>
- <p>© 2026 TOUTIC. Tout est là.</p>
+ <div class="links">
+  <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="noel.html">Guide cadeaux 🎄</a><a href="quiz.html">Quiz 🎁</a><a href="jeu.html">Jeu 🎮</a><a href="roue.html">La roue 🎡</a><a href="promo-78.html">Chez nous 🏘️</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="membres.html">Membres</a><a href="plus.html">TOUTIC+</a><a href="telechargements.html">Téléchargements</a><a href="support.html">Support</a><a href="admin.html">Espace admin</a>
+ </div>
+ <div class="links">
+  <a href="legal.html">Mentions légales</a><a href="legal.html#cgv">CGV</a><a href="legal.html#conf">Confidentialité</a>
+ </div>
+ <p class="note">On est là aussi : <a href="https://x.com/toutic_officiel" rel="noopener">X</a> · <a href="https://fr.pinterest.com/carlsoquet0278/toutic/" rel="noopener">Pinterest</a> · <a href="https://mastodon.social/@toutic" rel="me noopener">Mastodon</a> · <a href="https://www.reddit.com/user/toutic_officiel" rel="noopener">Reddit</a></p>
+ <p style="margin-top:8px">© 2026 TOUTIC. Tout est là.</p>
 </div></footer>
 <script src="script.js"></script>
 <script src="roue-popup.js"></script>
