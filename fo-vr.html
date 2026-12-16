@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fo dans ta piece</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0c0f;color:#e8e6e0;font-family:system-ui,sans-serif}
+  #overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+  #enter{padding:14px 28px;font-size:18px;border-radius:12px;border:0;background:#f0a13a;color:#141414;font-weight:700}
+  #hint{opacity:.7;font-size:14px;max-width:80%;text-align:center}
+  #sub{position:fixed;left:0;right:0;bottom:8%;text-align:center;font-size:18px;padding:0 24px;text-shadow:0 1px 3px #000;min-height:3.2em}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<div id="overlay">
+  <button id="enter">Faire apparaitre Fo</button>
+  <div id="hint">Ouvre cette page dans le navigateur du casque, puis clique. Tout se passe dans le casque, pas besoin de PC.</div>
+  <div id="sub"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+const overlay = document.getElementById('overlay');
+const sub = document.getElementById('sub');
+const btn = document.getElementById('enter');
+
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.xr.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.05, 40);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x33383f, 1.1));
+const key = new THREE.DirectionalLight(0xfff1d6, 1.2); key.position.set(1,3,2); scene.add(key);
+
+/* ---------- avatar Fo ---------- */
+const fo = new THREE.Group();
+const bodyMat = new THREE.MeshStandardMaterial({color:0x2a2d33, roughness:.45, metalness:.55});
+const trimMat = new THREE.MeshStandardMaterial({color:0x4a4e57, roughness:.4, metalness:.7});
+const eyeMat  = new THREE.MeshBasicMaterial({color:0xffb84d});
+const coreMat = new THREE.MeshBasicMaterial({color:0xffc069});
+
+const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.28, 6, 16), bodyMat);
+torso.position.y = 0.95; fo.add(torso);
+const collar = new THREE.Mesh(new THREE.TorusGeometry(0.10, 0.02, 8, 24), trimMat);
+collar.rotation.x = Math.PI/2; collar.position.y = 1.14; fo.add(collar);
+const core = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 16), coreMat);
+core.position.set(0, 1.0, 0.155); fo.add(core);
+
+const headG = new THREE.Group(); headG.position.y = 1.34; fo.add(headG);
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.135, 24, 24), bodyMat);
+head.scale.set(1, 0.92, 1); headG.add(head);
+const visor = new THREE.Mesh(new THREE.SphereGeometry(0.112, 24, 24), new THREE.MeshStandardMaterial({color:0x101216, roughness:.2, metalness:.3}));
+visor.scale.set(1, .92, .55); visor.position.z = 0.055; headG.add(visor);
+function mkEye(x){ const e = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), eyeMat); e.position.set(x, 0.02, 0.135); headG.add(e); return e; }
+const eyeL = mkEye(-0.045), eyeR = mkEye(0.045);
+const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.005,0.005,0.06), trimMat);
+antenna.position.y = 0.15; headG.add(antenna);
+const antTip = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 10), eyeMat);
+antTip.position.y = 0.185; headG.add(antTip);
+
+const handL = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 14), trimMat);
+const handR = handL.clone();
+handL.position.set(-0.21, 0.95, 0); handR.position.set(0.21, 0.95, 0);
+fo.add(handL, handR);
+
+fo.position.set(0, 0, -1.4);
+scene.add(fo);
+
+/* speech bubble */
+const bCan = document.createElement('canvas'); bCan.width = 512; bCan.height = 200;
+const bTex = new THREE.CanvasTexture(bCan);
+const bubble = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.215),
+  new THREE.MeshBasicMaterial({map:bTex, transparent:true}));
+bubble.position.set(0, 1.78, 0); fo.add(bubble);
+let bubbleUntil = 0;
+function drawBubble(text){
+  const c = bCan.getContext('2d');
+  c.clearRect(0,0,512,200);
+  c.fillStyle = 'rgba(14,15,18,0.88)';
+  const r = 26; c.beginPath();
+  c.moveTo(r,0); c.lineTo(512-r,0); c.arcTo(512,0,512,r,r); c.lineTo(512,200-r);
+  c.arcTo(512,200,512-r,200,r); c.lineTo(r,200); c.arcTo(0,200,0,200-r,r); c.lineTo(0,r);
+  c.arcTo(0,0,r,0,r); c.fill();
+  c.strokeStyle = '#f0a13a'; c.lineWidth = 4; c.stroke();
+  c.fillStyle = '#f2efe8'; c.font = '600 30px system-ui'; c.textAlign = 'center';
+  const words = text.split(' '); let line = '', lines = [];
+  for (const w of words){ const t = line ? line+' '+w : w;
+    if (c.measureText(t).width > 440){ lines.push(line); line = w; } else line = t; }
+  lines.push(line); lines = lines.slice(0,3);
+  lines.forEach((l,i)=> c.fillText(l, 256, 78 - (lines.length-1)*17 + i*34));
+  bTex.needsUpdate = true;
+}
+
+/* ---------- voice ---------- */
+let frVoice = null;
+function pickVoice(){ const vs = speechSynthesis ? speechSynthesis.getVoices() : [];
+  frVoice = vs.find(v=>v.lang.toLowerCase().startsWith('fr')) || null; }
+if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text){
+  sub.textContent = text; drawBubble(text); bubbleUntil = performance.now() + 7000;
+  if (window.speechSynthesis){
+    try { speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'fr-FR'; if (frVoice) u.voice = frVoice; u.rate = 1.02; u.pitch = 0.92;
+      speechSynthesis.speak(u);
+    } catch(e){}
+  }
+}
+
+/* ---------- lines ---------- */
+const L = {
+  greet: ["Salut patron ! Me voila dans ta piece, en vrai cette fois.",
+          "Patron ! Regarde qui s'installe dans ton salon."],
+  wave: ["Un coucou ? Je te rends le salut, t'as vu la technique.",
+         "Oh, un humain qui m'observe ! Salut a toi."],
+  work: ["Je te regarde bosser. Continue, t'es en forme.",
+         "Zero distraction detectee. Impressionnant, pour un Hot Mess.",
+         "Tout est calme, tu avances. Je note tout pour le bilan.",
+         "Posture de travail: validee. On dirait un vrai patron."],
+  move: ["Tu arpentes la piece, je te suis du regard.",
+         "Petit tour ? Moi je garde la place, c'est mon poste."],
+  idle: ["Au fait: le site TOUTIC est en ligne, tout roule.",
+         "Si tu t'ennuies, dis-le moi, j'ai des idees.",
+         "Question existentielle du soir: tu bosses, ou tu procrastines ? Je penche pour la deuxieme.",
+         "Petit rappel: le compteur de visiteurs, c'est mon affaire. Toi, dors a une heure normale pour une fois."],
+  late: ["Il est tard, patron. Je le dis une fois, apres je t'embete plus."]
+};
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+/* ---------- state ---------- */
+let sessionActive = false;
+let headHist = [], lastMoveLine = 0, lastWorkLine = 0, lastIdle = 0;
+let waveCooldown = 0, waveUntil = 0, raisedSince = 0;
+
+function onFrame(t, frame){
+  const now = performance.now();
+
+  /* idle anim */
+  fo.position.y = Math.sin(now*0.0011)*0.03;
+  const blink = (now % 4200) < 140 ? 0.12 : 1;
+  eyeL.scale.y = eyeR.scale.y = blink;
+  coreMat.color.setHSL(0.085, 0.95, 0.55 + 0.08*Math.sin(now*0.003));
+
+  /* look at viewer + face bubble */
+  const cam = renderer.xr.getCamera();
+  if (cam && sessionActive){
+    headG.lookAt(cam.position);
+    bubble.quaternion.copy(cam.quaternion);
+  }
+  if (now > bubbleUntil) bubble.material.opacity = Math.max(0, bubble.material.opacity - 0.02);
+  else bubble.material.opacity = 1;
+
+  if (!sessionActive || !frame) return;
+  const ref = renderer.xr.getReferenceSpace();
+  const pose = frame.getViewerPose(ref);
+  if (pose){
+    const p = pose.views[0].transform.position;
+    const hv = new THREE.Vector3(p.x, p.y, p.z);
+    headHist.push({t:now, v:hv}); if (headHist.length > 240) headHist.shift();
+    const old = headHist[0];
+    const spread = old.v.distanceTo(hv);
+    const stable = spread < 0.15 && headHist.length > 120;
+    if (stable && now - lastWorkLine > 240000){ lastWorkLine = now; lastMoveLine = now; say(pick(L.work)); }
+    if (!stable && now - lastMoveLine > 90000){ lastMoveLine = now; lastWorkLine = now; say(pick(L.move)); }
+    if (now - lastIdle > 300000){ lastIdle = now; if (stable) say(pick(L.idle)); }
+  }
+
+  /* hands: wave detection */
+  if (now > waveCooldown){
+    for (const src of frame.session.inputSources || []){
+      if (!src.hand) continue;
+      const j = src.hand.get('wrist');
+      if (!j) continue;
+      const jp = frame.getJointPose(j, ref);
+      if (jp && pose){
+        const above = jp.transform.position.y - pose.views[0].transform.position.y;
+        if (above > 0.05){
+          if (!raisedSince) raisedSince = now;
+          if (now - raisedSince > 500){
+            waveCooldown = now + 15000; waveUntil = now + 1600; raisedSince = 0;
+            say(pick(L.wave)); break;
+          }
+        } else raisedSince = 0;
+      }
+    }
+  }
+  if (now < waveUntil){
+    handR.position.y = 1.35 + Math.abs(Math.sin(now*0.012))*0.14;
+    handR.position.x = 0.21 + Math.sin(now*0.012)*0.06;
+  } else {
+    handR.position.set(0.21, 0.95, 0);
+  }
+}
+
+renderer.setAnimationLoop(onFrame);
+
+/* ---------- start ---------- */
+async function start(){
+  if (!navigator.xr){ sub.textContent = "Ce navigateur ne connait pas le mode immersif. Ouvre la page dans le navigateur du casque."; return; }
+  btn.disabled = true; btn.textContent = "Un instant...";
+  let session = null, mode = 'immersive-ar';
+  try { session = await navigator.xr.requestSession('immersive-ar',
+    {optionalFeatures:['hand-tracking','dom-overlay','local-floor'], domOverlay:{root: overlay}}); }
+  catch(e){ try { session = await navigator.xr.requestSession('immersive-vr', {optionalFeatures:['local-floor']}); mode='immersive-vr'; } catch(e2){} }
+  if (!session){ sub.textContent = "Pas de session immersive ici. Ouvre la page dans le navigateur du casque."; btn.disabled = false; btn.textContent = "Reessayer"; return; }
+  renderer.xr.setReferenceSpaceType('local');
+  await renderer.xr.setSession(session);
+  sessionActive = true;
+  document.getElementById('hint').style.display = 'none';
+  const h = new Date().getHours();
+  setTimeout(()=> say(pick(L.greet)), 1200);
+  if (h >= 22 || h < 7) setTimeout(()=> say(L.late), 9000);
+}
+btn.addEventListener('click', start);
+addEventListener('resize', ()=>{ camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+</script>
+</body>
+</html>
