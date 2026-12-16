@@ -21,6 +21,7 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="micro.css">
 <script>if(/^#(invite_token|confirmation_token|recovery_token)=/.test(location.hash))location.replace("admin.html"+location.hash);</script>
 </head>
 <body>
@@ -157,5 +158,6 @@ $('diceGo').addEventListener('click',()=>$('rnOut').textContent='🎲 '+ (1+Math
 $('coinGo').addEventListener('click',()=>$('rnOut').textContent=Math.random()<.5?'🪙 Pile':'🪙 Face');
 $('numGo').addEventListener('click',()=>$('rnOut').textContent='1-100 : '+ (1+Math.floor(Math.random()*100)));
 </script>
+<script src="micro.js" defer></script>
 </body>
 </html>

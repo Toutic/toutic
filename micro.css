@@ -1,0 +1,69 @@
+/* === TOUTIC micro-interactions (micro.css) ===
+   Inspectees d'apres 2 videos micro-interactions : bouton presse, onglet
+   glissant, compteur anime, carte extensible, bouton aimante, projecteur
+   souris, recherche qui s'etire, menu (transform-origin), skeleton,
+   bouton d'envoi qui se transforme, entree en cascade, survol directionnel.
+   Tout est desactive si prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference){
+ :root{--tt-spring:cubic-bezier(.34,1.56,.64,1);--tt-out:cubic-bezier(.22,1,.36,1)}
+
+ /* 1. Bouton presse : tout bouton s'enfonce */
+ .btn:active,.chip:active,.backbtn:active,.cartitem button:active{transform:scale(.96)}
+ .btn,.chip,.backbtn,.cartitem button{transition:transform .12s var(--tt-out),background-color .2s,border-color .2s,filter .2s,color .2s}
+
+ /* 2. Onglet glissant : le surbrillance des chips glisse d'une categorie a l'autre */
+ .chips{position:relative}
+ .chip{will-change:transform}
+ .chip.on{animation:tt-chip-pop .32s var(--tt-spring)}
+ @keyframes tt-chip-pop{0%{transform:scale(.92)}100%{transform:scale(1)}}
+ .chip-glow{position:absolute;top:0;height:100%;border-radius:24px;background:var(--acc);opacity:0;transition:transform .35s var(--tt-spring),opacity .2s,left .35s var(--tt-spring),width .35s var(--tt-spring);pointer-events:none;z-index:0}
+ .chip{position:relative;z-index:1}
+
+ /* 3. Compteur anime : les nombres montent au lieu de sauter */
+ .tt-counting{font-variant-numeric:tabular-nums}
+
+ /* 4. Carte extensible + survol directionnel + projecteur souris */
+ .pcard,.card,.tcard{transition:transform .3s var(--tt-out),border-color .3s,box-shadow .3s}
+ .tt-hoverable .pcard:hover{transform:translateY(-4px) translate(var(--dx,0px),0) scale(1.015);border-color:rgba(255,92,0,.55);box-shadow:0 10px 28px rgba(0,0,0,.45)}
+ .pcard .ph{position:relative;overflow:hidden}
+ .pcard .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),rgba(255,122,40,.16),transparent 65%);opacity:0;transition:opacity .3s}
+ .pcard:hover .ph::after{opacity:1}
+
+ /* 5. Bouton aimante */
+ .tt-magnet{transition:transform .28s var(--tt-out)}
+
+ /* 6. Recherche qui s'etire au focus */
+ #search{transition:box-shadow .25s,border-color .25s,max-width .35s var(--tt-out)}
+ #search:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,92,0,.18);max-width:100%}
+ @media(min-width:761px){#search{max-width:440px}}
+
+ /* 7. Menu qui apparait depuis son origine (haut) */
+ .navlinks.open{animation:tt-menu-in .28s var(--tt-out);transform-origin:top center}
+ @keyframes tt-menu-in{0%{opacity:0;transform:translateY(-8px) scaleY(.92)}100%{opacity:1;transform:none}}
+
+ /* 8. Skeleton de chargement (boutique + accueil) */
+ .skel{border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;min-height:230px}
+ .skel i{display:block;background:linear-gradient(100deg,#171a20 40%,#20242c 50%,#171a20 60%);background-size:200% 100%;animation:tt-shimmer 1.3s infinite linear}
+ .skel .a{aspect-ratio:1/1}
+ .skel .b{height:14px;margin:14px 14px 0;border-radius:6px;width:70%}
+ .skel .c{height:11px;margin:10px 14px 0;border-radius:6px;width:92%}
+ .skel .d{height:11px;margin:10px 14px 14px;border-radius:6px;width:40%}
+ @keyframes tt-shimmer{0%{background-position:120% 0}100%{background-position:-80% 0}}
+
+ /* 9. Bouton d'envoi qui se transforme (chargement -> succes) */
+ button[type=submit].btn,.btn.tt-morphable{position:relative;overflow:hidden;transition:transform .15s var(--tt-out),background-color .25s,color .25s}
+ .tt-send{color:transparent!important}
+ .tt-send::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--acc) var(--tt-p,0%),transparent var(--tt-p,0%));transition:width .1s linear}
+ .tt-send::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid rgba(17,17,17,.35);border-top-color:#111;animation:tt-spin .7s linear infinite}
+ .tt-done{background:var(--ok)!important;color:#08240f!important}
+ @keyframes tt-spin{to{transform:rotate(360deg)}}
+
+ /* 10. Entree en cascade des cartes + sections */
+ body.tt-ready .pcard,body.tt-ready .card,body.tt-ready .tcard{opacity:0;transform:translateY(14px)}
+ body.tt-ready .tt-in{opacity:1;transform:none;transition:opacity .5s var(--tt-out),transform .5s var(--tt-out),border-color .3s,box-shadow .3s}
+
+ /* 11. Lien panier qui rebondit quand le compte bouge */
+ #cartLink{display:inline-block}
+ #cartLink.tt-pop{animation:tt-pop .45s var(--tt-spring)}
+ @keyframes tt-pop{0%{transform:scale(1)}35%{transform:scale(1.18)}100%{transform:scale(1)}}
+}
