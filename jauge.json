@@ -1,14 +1,50 @@
 {
-  "updated": "16 déc 2026, 22:45",
+  "updated": "16 déc 2026, 23:40",
   "entries": [
-    {"ts": "16 déc 00:45", "label": "Solde reporté — le système est né cette nuit", "tokens": 8},
-    {"ts": "16 déc 19:12", "label": "Post du jour 16 publié (imprimante thermique de poche, X + Pinterest)", "tokens": 1},
-    {"ts": "16 déc 20:31", "label": "Rapport quotidien 20h rendu", "tokens": 1},
-    {"ts": "16 déc 21:00", "label": "Enrichissement boutique : 2 produits ajoutés (trépied octopus, rideau Mason)", "tokens": 2},
-    {"ts": "16 déc 21:31", "label": "Bilan 21h rendu", "tokens": 1},
-    {"ts": "16 déc 21:35", "label": "Pin du jour 17 préparé à l'avance", "tokens": 1},
-    {"ts": "16 déc 22:07", "label": "Fo VR v1 publiée en secret (page cachée TOUTIC)", "tokens": 1},
-    {"ts": "16 déc 22:30", "label": "Passe fournisseurs faite (SmartPicksWorld + Joydeco vérifiés en direct)", "tokens": 1}
+    {
+      "ts": "16 déc 00:45",
+      "label": "Solde reporté — le système est né cette nuit",
+      "tokens": 8
+    },
+    {
+      "ts": "16 déc 19:12",
+      "label": "Post du jour 16 publié (imprimante thermique de poche, X + Pinterest)",
+      "tokens": 1
+    },
+    {
+      "ts": "16 déc 20:31",
+      "label": "Rapport quotidien 20h rendu",
+      "tokens": 1
+    },
+    {
+      "ts": "16 déc 21:00",
+      "label": "Enrichissement boutique : 2 produits ajoutés (trépied octopus, rideau Mason)",
+      "tokens": 2
+    },
+    {
+      "ts": "16 déc 21:31",
+      "label": "Bilan 21h rendu",
+      "tokens": 1
+    },
+    {
+      "ts": "16 déc 21:35",
+      "label": "Pin du jour 17 préparé à l'avance",
+      "tokens": 1
+    },
+    {
+      "ts": "16 déc 22:07",
+      "label": "Fo VR v1 publiée en secret (page cachée TOUTIC)",
+      "tokens": 1
+    },
+    {
+      "ts": "16 déc 22:30",
+      "label": "Passe fournisseurs faite (SmartPicksWorld + Joydeco vérifiés en direct)",
+      "tokens": 1
+    },
+    {
+      "ts": "16 déc 2026, 23:35",
+      "label": "Revue fournisseurs : 3 prix basculés (réveil miroir, sapin LED, mini drone)"
+    }
   ],
   "actions": []
 }
