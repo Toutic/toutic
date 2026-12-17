@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services — TOUTIC</title>
+<meta name="description" content="TOUTIC conçoit pour toi : flyer, montage vidéo, logo, pack de posts. Fait à la main, livré par mail sous 48 h.">
+<meta property="og:title" content="Services — TOUTIC">
+<meta property="og:description" content="Flyer, montage vidéo, logo, pack de posts : fait à la main, livré par mail sous 48 h.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Services — TOUTIC">
+<meta name="twitter:description" content="Flyer, montage vidéo, logo, pack de posts : fait à la main, livré par mail sous 48 h.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>if(/^#(invite_token|confirmation_token|recovery_token)=/.test(location.hash))location.replace("admin.html"+location.hash);</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="micro.css">
+</head>
+<body>
+<div class="xmas-band"><div class="wrap"><a href="noel.html">🎄 Guide cadeaux de Noël : trouve ton cadeau avant le 24 →</a></div></div>
+<nav><div class="wrap">
+ <a class="logo" href="index.html"><i></i>TOUTIC</a>
+ <button id="menuBtn" aria-label="Menu">☰</button>
+ <div class="navlinks" id="navlinks">
+  <a href="index.html">Accueil</a>
+  <a href="boutique.html">Boutique</a>
+  <a href="noel.html">Guide cadeaux</a>
+  <a href="labo.html">Le Labo</a>
+  <a href="club.html">Le Club</a>
+  <a href="panier.html" id="cartLink">Panier (0)</a>
+ </div>
+</div></nav>
+
+<style>
+ .svc-hero{padding:64px 0 40px;text-align:center}
+ .svc-hero h1 em{color:var(--acc, #ff7a1a);font-style:normal}
+ .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+ .svc{background:var(--card,#14161b);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+ .svc .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+ .svc h3{margin:2px 0 4px}
+ .svc p{margin:0;font-size:14.5px;line-height:1.55;opacity:.85}
+ .svc .price{margin-top:auto;padding-top:10px;font-weight:800;font-size:22px}
+ .svc .incl{font-size:12.5px;opacity:.6;margin-top:2px}
+ .steps{counter-reset:s;margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+ .step{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px}
+ .step b{display:block;margin-bottom:6px}
+ .step b::before{counter-increment:s;content:counter(s) ". ";color:var(--acc,#ff7a1a)}
+ .faq p{margin:6px 0}
+</style>
+
+<header class="svc-hero"><div class="wrap">
+ <p class="kicker">Services · Fait à la main</p>
+ <h1>TOUTIC <em>Services</em></h1>
+ <p class="lead" style="max-width:620px;margin:10px auto 0">On conçoit, tu reçois. Tout en numérique, fait à la main une commande à la fois, livré par mail sous 48 h.</p>
+</div></header>
+
+<main class="wrap">
+<section>
+ <div class="svc-grid">
+  <div class="svc"><span class="tag">Imprimé &amp; local</span><h3>Conception de flyer</h3><p>Ton flyer ou ta carte prêt à imprimer : mise en page soignée, textes retravaillés, et le fichier PDF haute définition aux bonnes dimensions pour l'imprimeur.</p><span class="incl">2 retouches incluses · A4, A5 ou carte</span><span class="price">19,99 €</span></div>
+  <div class="svc"><span class="tag">Réseaux</span><h3>Montage vidéo courte</h3><p>Une vidéo de 15 à 45 secondes pour tes réseaux : découpe de tes clips, rythme, sous-titres propres, et une fin aux couleurs de ta marque.</p><span class="incl">2 retouches incluses · MP4 + format vertical</span><span class="price">24,99 €</span></div>
+  <div class="svc"><span class="tag">Identité</span><h3>Logo ou visuel simple</h3><p>Un logo simple ou un visuel pour tes posts, pensé pour être lisible partout, du profil à l'affiche.</p><span class="incl">2 retouches incluses · PNG + fond transparent</span><span class="price">14,99 €</span></div>
+  <div class="svc"><span class="tag">Réseaux</span><h3>Pack de posts réseaux</h3><p>Trois visuels assortis et les textes prêts à publier, dans les couleurs de ta marque. De quoi tenir une semaine sans y penser.</p><span class="incl">2 retouches incluses · 3 visuels + textes</span><span class="price">29,99 €</span></div>
+ </div>
+</section>
+
+<section style="margin-top:44px">
+ <h2>Comment ça marche</h2>
+ <div class="steps">
+  <div class="step"><b>Tu commandes</b><span class="desc">Comme un produit de la boutique, en deux minutes.</span></div>
+  <div class="step"><b>Tu donnes ton brief</b><span class="desc">Le mail de livraison te demande tes textes, ta marque et tes couleurs. Tu réponds, c'est tout.</span></div>
+  <div class="step"><b>Tu reçois sous 48 h</b><span class="desc">Ton fichier arrive par mail, retouches comprises si tu veux ajuster.</span></div>
+ </div>
+</section>
+
+<section style="margin-top:44px">
+ <h2>Les questions qu'on nous pose</h2>
+ <div class="faq" style="margin-top:12px">
+  <p><b>48 h, c'est garanti ?</b> Oui, à partir de ton brief. Si on dépasse, la commande est remboursée.</p>
+  <p><b>Et si je ne like pas le résultat ?</b> Deux retouches sont incluses. Et tant qu'on n'a pas commencé, on rembourse intégralement.</p>
+  <p><b>Je reçois quoi exactement ?</b> Des fichiers finis, prêts à l'emploi (PDF, PNG, MP4). Rien à installer.</p>
+  <p><b>Vous faites la distribution des flyers ?</b> Non, TOUTIC Services c'est la conception. L'impression reste chez ton imprimeur.</p>
+ </div>
+</section>
+
+<section style="margin:44px 0 60px;text-align:center">
+ <a class="btn" href="boutique.html?cat=Digital%20%26%20Créa">Commander un service <span class="ar">→</span></a>
+ <p class="note" style="margin-top:10px">Paiement sécurisé via HALO'pays. Livraison par mail, aucune adresse postale demandée.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="links">
+  <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="services.html">Services</a><a href="noel.html">Guide cadeaux 🎄</a><a href="quiz.html">Quiz 🎁</a><a href="jeu.html">Jeu 🎮</a><a href="roue.html">La roue 🎡</a><a href="promo-78.html">Chez nous 🏘️</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="membres.html">Membres</a><a href="plus.html">TOUTIC+</a><a href="telechargements.html">Téléchargements</a><a href="support.html">Support</a><a href="admin.html">Espace admin</a>
+ </div>
+ <div class="links">
+  <a href="legal.html">Mentions légales</a><a href="legal.html#cgv">CGV</a><a href="legal.html#conf">Confidentialité</a>
+ </div>
+ <p class="note">On est là aussi : <a href="https://x.com/toutic_officiel" rel="noopener">X</a> · <a href="https://fr.pinterest.com/carlsoquet0278/toutic/" rel="noopener">Pinterest</a> · <a href="https://mastodon.social/@toutic" rel="me noopener">Mastodon</a> · <a href="https://www.reddit.com/user/toutic_officiel" rel="noopener">Reddit</a></p>
+ <p style="margin-top:8px">© 2026 TOUTIC. Tout est là.</p>
+</div></footer>
+<script src="script.js"></script>
+<script src="micro.js" defer></script>
+</body>
+</html>
