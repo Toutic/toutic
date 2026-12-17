@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 09:05",
+  "updated": "17 déc 2026, 09:32",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -129,6 +129,16 @@
     {
       "ts": "17 déc 09:05",
       "label": "Revue fournisseurs : enceinte DOSS basculée à 38,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 09:32",
+      "label": "Revue fournisseurs : calendrier de l'Avent bois basculé à 18,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 09:32",
+      "label": "Revue fournisseurs : plaque Spotify LED basculée à 15,99 €",
       "tokens": 1
     }
   ],
