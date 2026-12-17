@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 09:32",
+  "updated": "17 déc 2026, 10:07",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -139,6 +139,16 @@
     {
       "ts": "17 déc 09:32",
       "label": "Revue fournisseurs : plaque Spotify LED basculée à 15,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 10:07",
+      "label": "Revue fournisseurs : sweat-plaid sherpa basculé à 30,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 10:07",
+      "label": "Revue fournisseurs : mug auto-mélangeur LED basculé à 29,99 €",
       "tokens": 1
     }
   ],
