@@ -116,12 +116,26 @@ async function loadProducts(){
  render();window.__products=items;
  renderDrops(items);
 }
+function ttSeed(s){var h=0;for(var i=0;i<s.length;i++)h=(Math.imul(h,31)+s.charCodeAt(i))>>>0;return h;}
+function ttPickWeighted(a,seed,n){
+ var rnd=(function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};})(seed);
+ var pool=a.slice(),out=[];
+ while(out.length<n&&pool.length){
+  var tot=0;pool.forEach(function(x){tot+=(Number(x.pop)||5)+1;});
+  var r=rnd()*tot,acc=0,pick=pool[0];
+  for(var i=0;i<pool.length;i++){acc+=(Number(pool[i].pop)||5)+1;if(r<=acc){pick=pool[i];break;}}
+  out.push(pool.splice(pool.indexOf(pick),1)[0]);
+ }
+ return out;}
 async function loadRelated(cur){
  const box=document.getElementById('related');if(!box)return;
- const items=(await loadCatalog()).filter(x=>x.id!==cur.id&&x.cat===cur.cat).slice(0,4);
- if(!items.length)return;
+ const all=(await loadCatalog()).filter(x=>x.id!==cur.id);
+ const allCat=all.filter(x=>x.cat===cur.cat);
+ let pool=ttPickWeighted(allCat,ttSeed(cur.id),4);
+ if(pool.length<4)pool=pool.concat(ttPickWeighted(all.filter(x=>!pool.some(y=>y.id===x.id)),ttSeed(cur.id+'b'),4-pool.length));
+ if(!pool.length)return;
  box.innerHTML='<h3 style="margin-bottom:12px">Dans le même esprit</h3><div class="grid tight">'
-  +items.map(p=>'<a class="pcard" href="produit.html?id='+encodeURIComponent(p.id)+'">'
+  +pool.map(p=>'<a class="pcard" href="produit.html?id='+encodeURIComponent(p.id)+'">'
    +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
    +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('')
   +'</div>';
