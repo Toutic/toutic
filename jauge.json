@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 10:07",
+  "updated": "17 déc 2026, 11:13",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -149,6 +149,11 @@
     {
       "ts": "17 déc 10:07",
       "label": "Revue fournisseurs : mug auto-mélangeur LED basculé à 29,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 11:13",
+      "label": "Revue fournisseurs : rideau lumineux LED 3x3 m basculé à 8,99 €",
       "tokens": 1
     }
   ],
