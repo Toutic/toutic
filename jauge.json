@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 01:08",
+  "updated": "17 déc 2026, 01:44",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -54,6 +54,11 @@
     {
       "ts": "17 déc 01:08",
       "label": "Revue fournisseurs : 2 prix basculés (porte-manettes mural, chaîne de taille)",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 01:44",
+      "label": "Revue fournisseurs : 1 prix basculé (support 360 bureau)",
       "tokens": 1
     }
   ],
