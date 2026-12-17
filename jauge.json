@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 06:15",
+  "updated": "17 déc 2026, 06:40",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -94,6 +94,16 @@
     {
       "ts": "17 déc 06:15",
       "label": "Revue fournisseurs : pot bonsai lévitant basculé à 34,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 06:40",
+      "label": "Revue fournisseurs : projecteur galaxie nébuleuse basculé à 30,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 06:40",
+      "label": "Revue fournisseurs : fontaine à eau pour chat basculée à 10,99 €",
       "tokens": 1
     }
   ],
