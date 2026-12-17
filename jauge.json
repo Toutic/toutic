@@ -1,206 +1,211 @@
 {
-  "updated": "17 déc 2026, 17:24",
-  "entries": [
-    {
-      "ts": "16 déc 00:45",
-      "label": "Solde reporté — le système est né cette nuit",
-      "tokens": 8
-    },
-    {
-      "ts": "16 déc 19:12",
-      "label": "Post du jour 16 publié (imprimante thermique de poche, X + Pinterest)",
-      "tokens": 1
-    },
-    {
-      "ts": "16 déc 20:31",
-      "label": "Rapport quotidien 20h rendu",
-      "tokens": 1
-    },
-    {
-      "ts": "16 déc 21:00",
-      "label": "Enrichissement boutique : 2 produits ajoutés (trépied octopus, rideau Mason)",
-      "tokens": 2
-    },
-    {
-      "ts": "16 déc 21:31",
-      "label": "Bilan 21h rendu",
-      "tokens": 1
-    },
-    {
-      "ts": "16 déc 21:35",
-      "label": "Pin du jour 17 préparé à l'avance",
-      "tokens": 1
-    },
-    {
-      "ts": "16 déc 22:07",
-      "label": "Fo VR v1 publiée en secret (page cachée TOUTIC)",
-      "tokens": 1
-    },
-    {
-      "ts": "16 déc 22:30",
-      "label": "Passe fournisseurs faite (SmartPicksWorld + Joydeco vérifiés en direct)",
-      "tokens": 1
-    },
-    {
-      "ts": "16 déc 2026, 23:35",
-      "label": "Revue fournisseurs : 3 prix basculés (réveil miroir, sapin LED, mini drone)",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 00:40",
-      "label": "Revue fournisseurs : 2 prix basculés (porte-clés pom-pom, snapback)",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 01:08",
-      "label": "Revue fournisseurs : 2 prix basculés (porte-manettes mural, chaîne de taille)",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 01:44",
-      "label": "Revue fournisseurs : 1 prix basculé (support 360 bureau)",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 02:14",
-      "label": "Revue fournisseurs : 1 prix basculé (parure de 2 bracelets joncs)",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 03:13",
-      "label": "Revue fournisseurs : cadenas à empreinte digitale basculé à 11,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 03:45",
-      "label": "Revue fournisseurs : chauffe-mains rechargeable basculé à 15,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 05:45",
-      "label": "Revue fournisseurs : console rétro portable basculée à 65,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 05:45",
-      "label": "Revue fournisseurs : compresseur de pneus basculé à 29,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 06:15",
-      "label": "Revue fournisseurs : panneaux lumineux hexagonaux basculés à 40,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 06:15",
-      "label": "Revue fournisseurs : pot bonsai lévitant basculé à 34,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 06:40",
-      "label": "Revue fournisseurs : projecteur galaxie nébuleuse basculé à 30,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 06:40",
-      "label": "Revue fournisseurs : fontaine à eau pour chat basculée à 10,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 07:05",
-      "label": "Revue fournisseurs : diffuseur d'arômes effet flamme basculé à 19,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 07:45",
-      "label": "Revue fournisseurs : micro Maono RGB basculé à 49,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 08:35",
-      "label": "Revue fournisseurs : cubes de rangement basculés à 38,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 08:35",
-      "label": "Revue fournisseurs : pistolet de massage basculé à 36,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 09:05",
-      "label": "Revue fournisseurs : enceinte DOSS basculée à 38,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 09:32",
-      "label": "Revue fournisseurs : calendrier de l'Avent bois basculé à 18,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 09:32",
-      "label": "Revue fournisseurs : plaque Spotify LED basculée à 15,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 10:07",
-      "label": "Revue fournisseurs : sweat-plaid sherpa basculé à 30,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 10:07",
-      "label": "Revue fournisseurs : mug auto-mélangeur LED basculé à 29,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 11:13",
-      "label": "Revue fournisseurs : rideau lumineux LED 3x3 m basculé à 8,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 11:38",
-      "label": "Revue fournisseurs : lanterne solaire de jardin IP65 basculée à 41,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 12:04",
-      "label": "Revue fournisseurs : lampe bouquet de tulipes LED basculée à 10,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 12:35",
-      "label": "Revue fournisseurs : pyjama renne famille basculé à 12,99 € la pièce",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 13:16",
-      "label": "Revue fournisseurs : lunettes gaming anti-lumière bleue basculées à 20,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 13:38",
-      "label": "Revue fournisseurs : mini support téléphone porte-clés basculé à 11,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 14:40",
-      "label": "Revue fournisseurs : peluche capybara géante 50 cm basculée à 30,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 16:22",
-      "label": "Revue fournisseurs : gants chauffants hiver basculés à 22,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 16:49",
-      "label": "Revue fournisseurs : écharpe chauffante USB basculée à 25,99 €",
-      "tokens": 1
-    },
-    {
-      "ts": "17 déc 17:24",
-      "label": "Revue fournisseurs : support laptop 2-en-1 basculé à 17,99 €",
-      "tokens": 1
-    }
-  ],
-  "actions": []
+ "updated": "17 déc 2026, 17:24",
+ "entries": [
+  {
+   "ts": "16 déc 00:45",
+   "label": "Solde reporté — le système est né cette nuit",
+   "tokens": 8
+  },
+  {
+   "ts": "16 déc 19:12",
+   "label": "Post du jour 16 publié (imprimante thermique de poche, X + Pinterest)",
+   "tokens": 1
+  },
+  {
+   "ts": "16 déc 20:31",
+   "label": "Rapport quotidien 20h rendu",
+   "tokens": 1
+  },
+  {
+   "ts": "16 déc 21:00",
+   "label": "Enrichissement boutique : 2 produits ajoutés (trépied octopus, rideau Mason)",
+   "tokens": 2
+  },
+  {
+   "ts": "16 déc 21:31",
+   "label": "Bilan 21h rendu",
+   "tokens": 1
+  },
+  {
+   "ts": "16 déc 21:35",
+   "label": "Pin du jour 17 préparé à l'avance",
+   "tokens": 1
+  },
+  {
+   "ts": "16 déc 22:07",
+   "label": "Fo VR v1 publiée en secret (page cachée TOUTIC)",
+   "tokens": 1
+  },
+  {
+   "ts": "16 déc 22:30",
+   "label": "Passe fournisseurs faite (SmartPicksWorld + Joydeco vérifiés en direct)",
+   "tokens": 1
+  },
+  {
+   "ts": "16 déc 2026, 23:35",
+   "label": "Revue fournisseurs : 3 prix basculés (réveil miroir, sapin LED, mini drone)",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 00:40",
+   "label": "Revue fournisseurs : 2 prix basculés (porte-clés pom-pom, snapback)",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 01:08",
+   "label": "Revue fournisseurs : 2 prix basculés (porte-manettes mural, chaîne de taille)",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 01:44",
+   "label": "Revue fournisseurs : 1 prix basculé (support 360 bureau)",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 02:14",
+   "label": "Revue fournisseurs : 1 prix basculé (parure de 2 bracelets joncs)",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 03:13",
+   "label": "Revue fournisseurs : cadenas à empreinte digitale basculé à 11,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 03:45",
+   "label": "Revue fournisseurs : chauffe-mains rechargeable basculé à 15,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 05:45",
+   "label": "Revue fournisseurs : console rétro portable basculée à 65,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 05:45",
+   "label": "Revue fournisseurs : compresseur de pneus basculé à 29,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 06:15",
+   "label": "Revue fournisseurs : panneaux lumineux hexagonaux basculés à 40,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 06:15",
+   "label": "Revue fournisseurs : pot bonsai lévitant basculé à 34,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 06:40",
+   "label": "Revue fournisseurs : projecteur galaxie nébuleuse basculé à 30,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 06:40",
+   "label": "Revue fournisseurs : fontaine à eau pour chat basculée à 10,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 07:05",
+   "label": "Revue fournisseurs : diffuseur d'arômes effet flamme basculé à 19,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 07:45",
+   "label": "Revue fournisseurs : micro Maono RGB basculé à 49,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 08:35",
+   "label": "Revue fournisseurs : cubes de rangement basculés à 38,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 08:35",
+   "label": "Revue fournisseurs : pistolet de massage basculé à 36,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 09:05",
+   "label": "Revue fournisseurs : enceinte DOSS basculée à 38,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 09:32",
+   "label": "Revue fournisseurs : calendrier de l'Avent bois basculé à 18,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 09:32",
+   "label": "Revue fournisseurs : plaque Spotify LED basculée à 15,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 10:07",
+   "label": "Revue fournisseurs : sweat-plaid sherpa basculé à 30,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 10:07",
+   "label": "Revue fournisseurs : mug auto-mélangeur LED basculé à 29,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 11:13",
+   "label": "Revue fournisseurs : rideau lumineux LED 3x3 m basculé à 8,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 11:38",
+   "label": "Revue fournisseurs : lanterne solaire de jardin IP65 basculée à 41,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 12:04",
+   "label": "Revue fournisseurs : lampe bouquet de tulipes LED basculée à 10,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 12:35",
+   "label": "Revue fournisseurs : pyjama renne famille basculé à 12,99 € la pièce",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 13:16",
+   "label": "Revue fournisseurs : lunettes gaming anti-lumière bleue basculées à 20,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 13:38",
+   "label": "Revue fournisseurs : mini support téléphone porte-clés basculé à 11,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 14:40",
+   "label": "Revue fournisseurs : peluche capybara géante 50 cm basculée à 30,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 16:22",
+   "label": "Revue fournisseurs : gants chauffants hiver basculés à 22,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 16:49",
+   "label": "Revue fournisseurs : écharpe chauffante USB basculée à 25,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 17:24",
+   "label": "Revue fournisseurs : support laptop 2-en-1 basculé à 17,99 €",
+   "tokens": 1
+  },
+  {
+   "ts": "17 déc 18:12",
+   "text": "bascule laptoplimb-magnet 49,99 → 14,99 € (item 9,31 $ magnétophone sur laptop, 4,5/13, 82 vendus)"
+  }
+ ],
+ "actions": [],
+ "jauge": 48
 }
