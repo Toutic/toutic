@@ -326,3 +326,129 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  new MutationObserver(function(){fadeImgs(box)}).observe(box,{childList:true,subtree:true});
 });
 })();
+
+/* === Vague 3 (17 dec) — inspiree de 4 reels IG : boutons qui repondent, coeur optimiste, article qui file au panier, polaroïd, goutte, avion papier === */
+(function(){
+'use strict';
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+
+/* ripple au clic */
+document.addEventListener('pointerdown',function(e){
+ var b=e.target.closest('.btn,#cartLink');if(!b)return;
+ var r=b.getBoundingClientRect();
+ var s=document.createElement('span');s.className='tt-ripple';
+ s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
+ b.appendChild(s);setTimeout(function(){s.remove()},600);
+},{passive:true});
+
+/* coeur "coup de coeur" optimiste (toggle instantane, localStorage) */
+var FAV='toutic-fav';
+function favs(){try{return JSON.parse(localStorage.getItem(FAV)||'[]')}catch(e){return[]}}
+function isFav(id){return favs().indexOf(id)>-1}
+function heart(id){
+ var b=document.createElement('button');
+ b.type='button';b.className='tt-fav'+(isFav(id)?' on':'');
+ b.setAttribute('aria-label','Coup de coeur');
+ b.textContent=isFav(id)?'♥':'♡';
+ b.addEventListener('click',function(ev){
+  ev.preventDefault();ev.stopPropagation();
+  var f=favs(),i=f.indexOf(id);
+  if(i>-1){f.splice(i,1);b.classList.remove('on');b.textContent='♡';toast('Retiré de tes coups de cœur');}
+  else{f.push(id);b.classList.add('on');b.textContent='♥';toast('Ajouté à tes coups de cœur !');}
+  try{localStorage.setItem(FAV,JSON.stringify(f))}catch(e){}
+  b.classList.remove('tt-burst');void b.offsetWidth;b.classList.add('tt-burst');
+ });
+ return b;
+}
+function idOfCard(c){
+ var a=c.querySelector('a[href*="produit.html?id="]');if(!a)return null;
+ var m=/[?&]id=([^&"]+)/.exec(a.getAttribute('href'));
+ return m?decodeURIComponent(m[1]):null;
+}
+function injectHearts(){
+ $$('.card,.pcard').forEach(function(c){
+  var ph=c.querySelector('.ph');var id=idOfCard(c);
+  if(!ph||!id||ph.querySelector('.tt-fav'))return;
+  if(getComputedStyle(ph).position==='static')ph.style.position='relative';
+  ph.appendChild(heart(id));
+ });
+}
+(function(){
+ var t;
+ var obs=new MutationObserver(function(){clearTimeout(t);t=setTimeout(injectHearts,80)});
+ ['grid','dropGrid','related','featured'].forEach(function(id){
+  var el=document.getElementById(id);if(el)obs.observe(el,{childList:true,subtree:true});
+ });
+ injectHearts();
+})();
+
+/* page produit : coeur sur la photo, polaroïd au chargement */
+(function(){
+ var pdp=document.getElementById('pdp');if(!pdp)return;
+ var obs=new MutationObserver(function(){
+  var img=pdp.querySelector('.ph img');if(!img||img.dataset.ttPola)return;
+  img.dataset.ttPola='1';img.classList.add('tt-pola');setTimeout(function(){img.classList.remove('tt-pola')},950);
+  var ph=img.closest('.ph');
+  var pid=(new URLSearchParams(location.search)).get('id');
+  if(ph&&pid&&!ph.querySelector('.tt-fav')){
+   if(getComputedStyle(ph).position==='static')ph.style.position='relative';
+   ph.appendChild(heart(pid));
+  }
+ });
+ obs.observe(pdp,{childList:true,subtree:true});
+})();
+
+/* clic "Ajouter au panier" : le produit file vers le panier, bouton qui devient "Ajouté !" */
+document.addEventListener('click',function(e){
+ var add=e.target.closest('#addBtn');if(!add)return;
+ var pid=null;
+ try{pid=(new URLSearchParams(location.search)).get('id')}catch(e0){}
+ var dup=false;
+ try{var c=JSON.parse(localStorage.getItem('toutic-cart')||'[]');dup=c.some(function(x){return x.id===pid})}catch(e1){}
+ if(!dup){
+  var old=add.textContent;
+  add.classList.add('tt-ok');add.textContent='✓ Ajouté !';
+  setTimeout(function(){add.classList.remove('tt-ok');add.textContent=old},1400);
+ }
+ var cart=document.getElementById('cartLink');
+ var pimg=document.querySelector('#pdp .ph img');
+ if(!cart||!pimg)return;
+ var r=pimg.getBoundingClientRect(),cr=cart.getBoundingClientRect();
+ var cl=document.createElement('img');cl.className='tt-fly';cl.alt='';
+ cl.src=pimg.currentSrc||pimg.src;
+ cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.style.height=r.height+'px';
+ document.body.appendChild(cl);
+ var dx=cr.left+cr.width/2-(r.left+r.width/2),dy=cr.top+cr.height/2-(r.top+r.height/2);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  cl.style.transition='transform .65s cubic-bezier(.5,-.1,.75,.5),opacity .65s ease';
+  cl.style.transform='translate('+dx+'px,'+dy+'px) scale(.12) rotate(8deg)';
+  cl.style.opacity='.35';
+ })});
+ setTimeout(function(){
+  cl.remove();cart.classList.add('tt-pop');
+  setTimeout(function(){cart.classList.remove('tt-pop')},520);
+ },660);
+},true);
+
+/* goutte orange qui tombe au chargement de la page */
+(function(){
+ var d=document.createElement('i');d.className='tt-drop';d.setAttribute('aria-hidden','true');
+ document.body.appendChild(d);setTimeout(function(){d.remove()},1500);
+})();
+
+/* avion papier quand un formulaire part vraiment (tickets, idées club) */
+document.addEventListener('submit',function(e){
+ var f=e.target;if(!f||!f.name)return;
+ if(f.name!=='tickets'&&f.name!=='idees-club')return;
+ var ok=true;
+ $$('input,textarea',f).forEach(function(el){
+  if(el.required||el.name){var v=(el.value||'').trim();if(!v)ok=false;}
+ });
+ if(!ok)return;
+ var r=f.getBoundingClientRect();
+ var p=document.createElement('span');p.className='tt-plane';p.textContent='✈';
+ p.style.left=(r.left+r.width*0.6)+'px';p.style.top=(r.top+20)+'px';
+ document.body.appendChild(p);setTimeout(function(){p.remove()},1150);
+},true);
+})();
