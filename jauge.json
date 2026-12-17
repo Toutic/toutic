@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 12:35",
+  "updated": "17 déc 2026, 13:16",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -169,6 +169,11 @@
     {
       "ts": "17 déc 12:35",
       "label": "Revue fournisseurs : pyjama renne famille basculé à 12,99 € la pièce",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 13:16",
+      "label": "Revue fournisseurs : lunettes gaming anti-lumière bleue basculées à 20,99 €",
       "tokens": 1
     }
   ],
