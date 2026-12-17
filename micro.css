@@ -115,3 +115,12 @@
  /* 10. Confettis d'ajout au panier */
  .tt-conf{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:130}
 }
+
+/* === 15. Transitions de pages : View Transitions natives (Chrome/Edge) + sortie animee en secours (autres navigateurs) === */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:tt-vt-out .18s ease both}
+::view-transition-new(root){animation:tt-vt-in .24s ease both}
+@keyframes tt-vt-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes tt-vt-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.tt-exit{animation:tt-page-out .17s ease forwards;pointer-events:none}
+@keyframes tt-page-out{to{opacity:0;transform:translateY(8px)}}
