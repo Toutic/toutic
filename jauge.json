@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 00:40",
+  "updated": "17 déc 2026, 01:08",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -49,6 +49,11 @@
     {
       "ts": "17 déc 00:40",
       "label": "Revue fournisseurs : 2 prix basculés (porte-clés pom-pom, snapback)",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 01:08",
+      "label": "Revue fournisseurs : 2 prix basculés (porte-manettes mural, chaîne de taille)",
       "tokens": 1
     }
   ],
