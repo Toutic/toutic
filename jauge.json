@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 03:13",
+  "updated": "17 déc 2026, 03:45",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -69,6 +69,11 @@
     {
       "ts": "17 déc 03:13",
       "label": "Revue fournisseurs : cadenas à empreinte digitale basculé à 11,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 03:45",
+      "label": "Revue fournisseurs : chauffe-mains rechargeable basculé à 15,99 €",
       "tokens": 1
     }
   ],
