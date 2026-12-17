@@ -1012,7 +1012,7 @@
     "name": "Enceinte Bluetooth DOSS SoundBox : son puissant, portable",
     "type": "physical",
     "cat": "Tech",
-    "price": "58,99 €",
+    "price": "38,99 €",
     "status": "Expédié par le fournisseur",
     "desc": "Enceinte portable avec un son plein et des basses étonnantes pour sa taille, boutons tactiles, autonomie de journée entière. Marque DOSS, 13 556 avis vérifiés, 4,6/5.",
     "img": "https://cdn.shopify.com/s/files/1/0079/8117/0740/files/1_c2cb6206-8a61-4b20-8a22-6d99c331bc7a.png"
@@ -1754,6 +1754,32 @@
     "price": "17,99 €",
     "cat": "Déco",
     "img": "https://cdn.shopify.com/s/files/1/0678/5089/5675/files/1-21_9f8c0fc5-17fc-474e-8524-27cb78848b32.jpg",
+    "status": "Expédié par le fournisseur",
+    "type": "physical"
+  },
+  {
+    "id": "plaque-spotify-personnalisee-led",
+    "name": "Plaque Spotify personnalisée avec LED",
+    "desc": "La plaque vitrine de TA chanson : ton titre, ton artiste, ta photo, gravés en acrylique avec veilleuse LED intégrée. Le cadeau personnalisé le plus demandé. 146 avis vérifiés, 4,6/5.",
+    "price": "53,99 €",
+    "priceUsd": "36,95 $",
+    "cat": "Déco",
+    "img": "https://cdn.shopify.com/s/files/1/0669/1858/0511/files/customizable-spotify-photo-music-plaque-night-light-best-seller-143692.jpg",
+    "lien": "https://customizablelove.co/products/customspotifyplaque",
+    "fourn": "Customizable Love",
+    "status": "Expédié par le fournisseur",
+    "type": "physical"
+  },
+  {
+    "id": "clips-cables-magnetiques-x12",
+    "name": "Clips câbles magnétiques x12",
+    "desc": "Les 12 clips qui rangent tous les câbles du bureau : aimants puissants, les fils restent en place sans coller ni percer. 310 avis vérifiés, 4,6/5.",
+    "price": "27,99 €",
+    "priceUsd": "19,00 $",
+    "cat": "Tech",
+    "img": "https://cdn.shopify.com/s/files/1/1030/1780/8249/files/S8e2050c5152848e9944b2ada9a5b1bdbH.webp",
+    "lien": "https://smartpicksdesk.com/products/magnetic-cable-clips-4",
+    "fourn": "SmartPicksDesk",
     "status": "Expédié par le fournisseur",
     "type": "physical"
   }
