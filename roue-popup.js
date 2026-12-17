@@ -22,7 +22,7 @@
     '.rpop{position:relative;width:min(400px,94vw);max-height:92vh;overflow:auto;border-radius:18px;padding:22px 20px 18px;',
     'background:radial-gradient(circle at 30% 15%,#1db954,#128a3e 55%,#0c6a2f);color:#fff;text-align:center;',
     'box-shadow:0 24px 70px rgba(0,0,0,.55);border:1px solid #2fbf71}',
-    '.rpop-x{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.15);border:0;color:#fff;',
+    '.rpop-x{position:absolute;top:8px;right:10px;z-index:2;background:rgba(255,255,255,.15);border:0;color:#fff;',
     'font-size:20px;line-height:1;width:32px;height:32px;border-radius:50%;cursor:pointer}',
     '.rpop-kick{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin:0 0 4px}',
     '.rpop-t{font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px;margin:0 0 14px;color:#fff}',
