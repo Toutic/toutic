@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 06:40",
+  "updated": "17 déc 2026, 07:05",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -104,6 +104,11 @@
     {
       "ts": "17 déc 06:40",
       "label": "Revue fournisseurs : fontaine à eau pour chat basculée à 10,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 07:05",
+      "label": "Revue fournisseurs : diffuseur d'arômes effet flamme basculé à 19,99 €",
       "tokens": 1
     }
   ],
