@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 14:40",
+  "updated": "17 déc 2026, 16:22",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -184,6 +184,11 @@
     {
       "ts": "17 déc 14:40",
       "label": "Revue fournisseurs : peluche capybara géante 50 cm basculée à 30,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 16:22",
+      "label": "Revue fournisseurs : gants chauffants hiver basculés à 22,99 €",
       "tokens": 1
     }
   ],
