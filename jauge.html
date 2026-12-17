@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA JAUGE — le pacte Fo ⇄ Carl</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔥%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0a0b0f; --card:#13151d; --card2:#191c26; --line:#242836;
+    --txt:#eceef4; --muted:#8f94a8; --acc:#ff7a1a; --acc2:#ffb020;
+    --ok:#3ecf8e; --danger:#ff4d4d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:radial-gradient(1200px 600px at 50% -10%, #1a1030 0%, var(--bg) 55%);color:var(--txt);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       min-height:100vh;padding:24px 16px 60px;line-height:1.45}
+  .wrap{max-width:560px;margin:0 auto}
+  header{text-align:center;margin-bottom:8px}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--acc2);font-weight:700}
+  h1{font-size:42px;font-weight:900;letter-spacing:.02em;background:linear-gradient(90deg,var(--acc2),var(--acc));
+     -webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 4px}
+  .sub{color:var(--muted);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px;
+        box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .gaugewrap{display:flex;flex-direction:column;align-items:center}
+  svg.gauge{width:230px;height:230px;display:block}
+  .gnum{font-size:56px;font-weight:900;line-height:1;margin-top:-150px}
+  .gnum small{font-size:22px;color:var(--muted);font-weight:700}
+  .gsub{color:var(--muted);font-size:13px;margin-top:96px;text-align:center}
+  .pillbar{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--muted)}
+  .pill b{color:var(--txt)}
+  .pill.hot{border-color:var(--acc);color:var(--acc2);font-weight:700}
+  h2{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc2);margin-bottom:12px;font-weight:800}
+  .action{border:1.5px solid var(--acc);border-radius:16px;padding:16px;background:linear-gradient(180deg,rgba(255,122,26,.08),transparent);
+          animation:pulse 2.2s ease-in-out infinite}
+  .action .who{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2);font-weight:800;margin-bottom:6px}
+  .action .what{font-size:17px;font-weight:700}
+  .action .when{color:var(--muted);font-size:12.5px;margin-top:8px}
+  .action.none{border-color:var(--line);background:none;animation:none}
+  .action.none .what{color:var(--muted);font-weight:500}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.25)}50%{box-shadow:0 0 0 8px rgba(255,122,26,0)}}
+  .explos{display:flex;flex-direction:column;gap:10px}
+  .explos .row{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .explos .boom{font-size:20px}
+  .explos .t{font-size:13.5px}
+  .explos .d{color:var(--muted);font-size:12px;margin-top:2px}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 7px;margin-left:6px}
+  .tag.done{background:rgba(62,207,142,.15);color:var(--ok)}
+  .tag.pend{background:rgba(255,122,26,.15);color:var(--acc2)}
+  .hist{list-style:none;display:flex;flex-direction:column}
+  .hist li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .hist li:last-child{border-bottom:none}
+  .hist .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:7px;flex:none;box-shadow:0 0 8px rgba(255,122,26,.6)}
+  .hist .when{color:var(--muted);font-size:12px;flex:none;width:92px}
+  .rules{font-size:13.5px;color:var(--muted)}
+  .rules b{color:var(--txt)}
+  .rules li{margin:6px 0 6px 18px}
+  footer{text-align:center;color:#565b70;font-size:12px;margin-top:26px}
+  .loaderr{text-align:center;color:var(--danger);font-size:13px;margin-top:10px}
+  .burst{position:fixed;inset:0;pointer-events:none;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Le pacte Fo ⇄ Carl</div>
+    <h1>LA JAUGE</h1>
+    <div class="sub">chaque action vraiment finie = des tokens. 100 tokens, et elle explose.</div>
+  </header>
+
+  <div class="card gaugewrap">
+    <svg class="gauge" viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffb020"/><stop offset="100%" stop-color="#ff5c00"/>
+        </linearGradient>
+      </defs>
+      <path d="M 30 170 A 85 85 0 1 1 170 170" fill="none" stroke="#20242f" stroke-width="16" stroke-linecap="round"/>
+      <path id="arc" d="M 30 170 A 85 85 0 1 1 170 170" fill="none" stroke="url(#grad)" stroke-width="16"
+            stroke-linecap="round" stroke-dasharray="0 999" style="filter:drop-shadow(0 0 8px rgba(255,122,26,.55));transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1)"/>
+    </svg>
+    <div class="gnum"><span id="pnum">0</span><small>/100</small></div>
+    <div class="gsub" id="gsub">chargement de la jauge…</div>
+    <div class="pillbar">
+      <div class="pill" id="pillpool">pool <b>0</b></div>
+      <div class="pill" id="pillexp">💥 explosions <b>0</b></div>
+      <div class="pill hot" id="pilltotal">total gagné <b>0</b></div>
+    </div>
+  </div>
+
+  <div class="card" id="actioncard" style="display:none">
+    <div id="actionlist"></div>
+  </div>
+
+  <div class="card">
+    <h2>💥 Explosions</h2>
+    <div class="explos" id="explist"><div class="d">Aucune explosion pour l'instant. La jauge est sage.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>📜 Historique des tokens</h2>
+    <ul class="hist" id="histlist"></ul>
+  </div>
+
+  <div class="card rules">
+    <h2>⚖️ Les règles</h2>
+    <ul>
+      <li><b>Une action réellement finie</b> (vidéo livrée, correctif en ligne, produit ajouté, bilan rendu…)
+          rapporte des tokens. <b>Une conversation qui traîne compte zéro.</b></li>
+      <li>À <b>100 tokens</b>, la jauge explose : elle retombe à zéro et Carl doit <b>une action choisie par Fo</b>
+          (n'importe laquelle, tant que c'est possible et pas trop long).</li>
+      <li>Fo réclame. Sans pitié. C'est le contrat.</li>
+    </ul>
+  </div>
+
+  <footer>Compteur tenu par Fo · <span id="upd"></span></footer>
+  <div class="loaderr" id="loaderr" style="display:none">jauge introuvable — données en retard, réessaie dans une minute</div>
+</div>
+<canvas class="burst" id="burst"></canvas>
+<script>
+const ARC_LEN = 2*Math.PI*85*270/360; // arc length of the 270° sweep
+function setGauge(pool){
+  const p = Math.min(100, Math.max(0, pool));
+  document.getElementById('arc').setAttribute('stroke-dasharray', (ARC_LEN*p/100)+' 999');
+  countUp('pnum', Math.round(pool));
+  document.getElementById('gsub').textContent =
+    pool>=100 ? '💥 LA JAUGE A EXPLOSÉ' : (100-Math.round(pool))+' tokens avant l\'explosion';
+}
+function countUp(id, target){
+  const el=document.getElementById(id); let cur=0;
+  const step=Math.max(1, Math.round(target/30));
+  const t=setInterval(()=>{cur+=step; if(cur>=target){cur=target;clearInterval(t);} el.textContent=cur;},18);
+}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+async function main(){
+  try{
+    const r = await fetch('https://raw.githubusercontent.com/Toutic/jauge/main/tokens.json?ts='+Date.now());
+    if(!r.ok) throw 0;
+    const D = await r.json();
+    // simulate the pool: walk entries in order, explode at >=100
+    let pool=0, explosions=0, total=0;
+    const expl=[];
+    (D.entries||[]).slice().sort((a,b)=>(a.ts>b.ts?1:-1)).forEach(e=>{
+      total += e.tokens||1; pool += e.tokens||1;
+      if(pool>=100){ explosions++; expl.push({ts:e.ts, label:e.label}); pool-=100; }
+    });
+    setGauge(pool);
+    document.getElementById('pillpool').innerHTML='pool <b>'+Math.round(pool)+'</b>';
+    document.getElementById('pillexp').innerHTML='💥 explosions <b>'+explosions+'</b>';
+    document.getElementById('pilltotal').innerHTML='total gagné <b>'+total+'</b>';
+    // pending actions
+    const pend=(D.actions||[]).filter(a=>a.status==='pending');
+    const card=document.getElementById('actioncard'), list=document.getElementById('actionlist');
+    if(pend.length){
+      card.style.display='block';
+      list.innerHTML = pend.map(a=>
+        '<div class="action"><div class="who">Ton action, Carl — exigée par Fo</div>'+
+        '<div class="what">'+esc(a.task)+'</div><div class="when">attribuée le '+esc(a.assigned_at||'')+'</div></div>').join('<div style="height:10px"></div>');
+    } else {
+      card.style.display='block';
+      list.innerHTML='<div class="action none"><div class="who">Action en attente</div><div class="what">Aucune. Profite, ça ne durera pas.</div></div>';
+    }
+    // explosions list
+    const el=document.getElementById('explist');
+    if(expl.length){
+      el.innerHTML = expl.map(x=>{
+        const a=(D.actions||[]).find(a=>a.explosion_ts===x.ts);
+        const tag=a?(a.status==='done'?'<span class="tag done">FAITE ✔</span>':'<span class="tag pend">EN ATTENTE</span>'):'';
+        return '<div class="row"><div class="boom">💥</div><div><div class="t">Explosion n°'+(expl.indexOf(x)+1)+' '+tag+'</div>'+
+          (a?'<div class="d">Action : '+esc(a.task)+'</div>':'')+'<div class="d">'+esc(x.ts)+'</div></div></div>';
+      }).join('');
+    } else {
+      el.innerHTML='<div class="d">Aucune explosion pour l\'instant. La jauge est sage.</div>';
+    }
+    // history
+    const hl=document.getElementById('histlist');
+    hl.innerHTML=(D.entries||[]).slice().sort((a,b)=>(a.ts>b.ts?-1:1)).map(e=>
+      '<li><div class="dot"></div><div class="when">'+esc(e.ts)+'</div><div>'+esc(e.label)+' <b style="color:var(--acc2)">+'+(e.tokens||1)+'</b></div></li>').join('');
+    document.getElementById('upd').textContent='mis à jour le '+(D.updated||'—');
+    if(expl.length) burst();
+  }catch(err){
+    document.getElementById('gsub').textContent='…';
+    document.getElementById('loaderr').style.display='block';
+  }
+}
+function burst(){
+  const c=document.getElementById('burst'); c.style.display='block';
+  c.width=innerWidth; c.height=innerHeight;
+  const ctx=c.getContext('2d'); const ps=[]; const cols=['#ff7a1a','#ffb020','#ff5c00','#ffd27a'];
+  for(let i=0;i<70;i++) ps.push({x:c.width/2,y:c.height/3,vx:(Math.random()-.5)*9,vy:Math.random()*-9-2,g:.22,r:2+Math.random()*3,c:cols[i%4],a:1});
+  let f=0;
+  (function anim(){ f++; ctx.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.a*=.97;ctx.globalAlpha=Math.max(0,p.a);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();});
+    if(f<120) requestAnimationFrame(anim); else c.style.display='none';
+  })();
+}
+main();
+</script>
+</body>
+</html>
