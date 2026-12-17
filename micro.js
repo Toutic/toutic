@@ -451,4 +451,34 @@ document.addEventListener('submit',function(e){
  p.style.left=(r.left+r.width*0.6)+'px';p.style.top=(r.top+20)+'px';
  document.body.appendChild(p);setTimeout(function(){p.remove()},1150);
 },true);
+
+/* === 14. Transitions de pages : sortie animee avant navigation (secours JS), retour cache rebalance === */
+try{
+ var EXIT_MS=170;
+ document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+  if(a.target&&a.target!=='_self')return;
+  if(a.hasAttribute('download'))return;
+  var href=a.getAttribute('href')||'';
+  if(!href||href.charAt(0)==='#'||/^(mailto|tel|javascript):/i.test(href))return;
+  var u;try{u=new URL(a.href,location.href)}catch(err){return}
+  if(u.origin!==location.origin)return;
+  if(!/\.html($|\?|#)/i.test(u.pathname))return;
+  if(a.dataset&&a.dataset.ttNoExit!==undefined)return;
+  e.preventDefault();
+  document.body.classList.add('tt-exit');
+  setTimeout(function(){location.href=a.href},EXIT_MS);
+ });
+ window.addEventListener('pageshow',function(ev){if(ev.persisted)document.body.classList.remove('tt-exit')});
+}catch(err){}
+
+/* === 15. Se reperer : le lien du menu de la page courante est surligne (secours si le HTML oublie class="on") === */
+try{
+ var here=location.pathname.split('/').pop()||'index.html';
+ $$('#navlinks a').forEach(function(a){
+  var f=(a.getAttribute('href')||'').split('#')[0];
+  if(f===here)a.classList.add('on');
+ });
+}catch(err){}
 })();
