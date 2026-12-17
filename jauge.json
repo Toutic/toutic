@@ -1,5 +1,5 @@
 {
-  "updated": "17 déc 2026, 07:45",
+  "updated": "17 déc 2026, 08:35",
   "entries": [
     {
       "ts": "16 déc 00:45",
@@ -114,6 +114,16 @@
     {
       "ts": "17 déc 07:45",
       "label": "Revue fournisseurs : micro Maono RGB basculé à 49,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 08:35",
+      "label": "Revue fournisseurs : cubes de rangement basculés à 38,99 €",
+      "tokens": 1
+    },
+    {
+      "ts": "17 déc 08:35",
+      "label": "Revue fournisseurs : pistolet de massage basculé à 36,99 €",
       "tokens": 1
     }
   ],
