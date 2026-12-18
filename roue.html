@@ -17,15 +17,26 @@
  .wrapw{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:22px}
  @media(min-width:820px){.wrapw{grid-template-columns:minmax(0,420px) 1fr;align-items:start}}
  .wheelbox{display:flex;flex-direction:column;align-items:center;gap:16px}
- .wheelzone{position:relative;width:min(340px,84vw)}
- .wheel{width:100%;aspect-ratio:1;border-radius:50%;position:relative;border:5px solid #23262d;
-  background:conic-gradient(#191c22 0 36deg,#1f2229 36deg 72deg,#191c22 72deg 108deg,#1f2229 108deg 144deg,#191c22 144deg 180deg,#2a1a10 180deg 216deg,#1f2229 216deg 252deg,#191c22 252deg 288deg,#1f2229 288deg 324deg,#191c22 324deg 360deg);
-  transition:transform 3.6s cubic-bezier(.15,.85,.15,1);box-shadow:0 0 0 1px #23262d,0 18px 50px rgba(0,0,0,.45)}
+ .wheelzone{position:relative;width:min(340px,84vw);perspective:700px}
+ .tilt{position:relative;transform-style:preserve-3d;animation:slam .95s cubic-bezier(.16,1.25,.2,1) both .15s}
+ @keyframes slam{0%{opacity:0;transform:rotateX(48deg) translateY(-110px) scale(.25) rotate(-620deg)}55%{opacity:1}78%{transform:rotateX(48deg) rotate(16deg) scale(1.05)}100%{transform:rotateX(48deg) rotate(0deg) scale(1)}}
+ .wheel{width:100%;aspect-ratio:1;border-radius:50%;position:relative;border:5px solid #0d0f13;transform-style:preserve-3d;
+  background:conic-gradient(#191c22 0 36deg,#1f2229 36deg 72deg,#191c22 72deg 108deg,#191c22 108deg 144deg,#191c22 144deg 180deg,#d9a537 180deg 216deg,#1f2229 216deg 252deg,#191c22 252deg 288deg,#1f2229 288deg 324deg,#191c22 324deg 360deg);
+  transition:transform 3.6s cubic-bezier(.15,.85,.15,1);box-shadow:0 0 0 2px #2c313a,0 0 44px rgba(255,210,63,.22),0 22px 52px rgba(0,0,0,.5)}
+ .wheel::before{content:"";position:absolute;inset:-5px;border-radius:50%;transform:translateZ(-16px);background:#0b0d11;box-shadow:0 0 0 1px #171a20}
+ .wheel::after{content:"";position:absolute;inset:12%;border-radius:50%;transform:translateZ(2px);border:2px solid rgba(255,255,255,.08);pointer-events:none}
+ .peg{position:absolute;inset:0;transform:rotate(var(--r))}
+ .peg i{position:absolute;top:4.5%;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#eef2f6;box-shadow:0 0 6px rgba(255,255,255,.5);transform:translateZ(5px)}
+ .conf{position:absolute;left:50%;top:46%;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:5;background:var(--c);animation:conf .95s ease-out forwards var(--dl);opacity:0}
+ @keyframes conf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0deg)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rz)) translate(var(--dx),var(--dy))}}
  .wheel .seg{position:absolute;inset:0;transform:rotate(var(--r))}
  .wheel .seg span{position:absolute;top:7%;left:50%;transform:translateX(-50%);font-weight:800;font-size:14px;color:var(--mut)}
- .wheel .seg.gold span{color:var(--acc)}
- .pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;
-  border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--acc);z-index:3}
+ .wheel .seg.gold span{color:#33240a}
+ .pointer{position:absolute;top:10.8%;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--acc);z-index:3;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));transform-origin:50% 0}
+ .wheelzone.spinning .pointer{animation:flick .22s linear infinite alternate}
+ @keyframes flick{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(10deg)}}
  .hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;
   background:var(--acc);color:#111;border:0;font-family:Anton,Inter,sans-serif;font-size:15px;letter-spacing:1px;cursor:pointer;z-index:2}
  .hub:disabled{cursor:default;opacity:.85}
@@ -38,6 +49,7 @@
  .pillok{background:var(--ok);color:#0c0d10;font-weight:800;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px;display:inline-block}
  .muted{color:var(--mut);font-size:14px}
  .hidden{display:none}
+ @media (prefers-reduced-motion:reduce){.tilt,.pointer,.conf{animation:none !important}.tilt{transform:none}.pointer{top:-14px}}
 </style>
 </head>
 <body>
@@ -65,10 +77,12 @@
 <main class="wrap">
  <div class="wrapw">
   <div class="wheelbox">
-   <div class="wheelzone">
+   <div class="wheelzone" id="wheelzone">
     <div class="pointer"></div>
+    <div class="tilt">
     <div class="wheel" id="wheel"></div>
     <button class="hub" id="spinBtn">TOURNER</button>
+    </div>
    </div>
    <p class="resline" id="resline">Prêt à tourner.</p>
    <p class="muted" id="nextline"></p>
@@ -117,7 +131,22 @@ function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function state(){const s=load();if(!s.pend)s.pend=[];return s;}
 (async()=>{
  const wheel=document.getElementById('wheel');
- wheel.innerHTML=SEGS.map((t,i)=>'<div class="seg'+(t==='+50'?' gold':'')+'" style="--r:'+(i*36+18)+'deg"><span>'+t+'</span></div>').join('');
+ const zone=document.getElementById('wheelzone');
+ wheel.innerHTML=SEGS.map((t,i)=>'<div class="seg'+(t==='+50'?' gold':'')+'" style="--r:'+(i*36+18)+'deg"><span>'+t+'</span></div>').join('')+
+  SEGS.map((t,i)=>'<div class="peg" style="--r:'+(i*36)+'deg"><i></i></div>').join('');
+ function confetti(){
+  const cols=['#ffd23f','#e02339','#ffffff','#2fbf71'];
+  for(let i=0;i<20;i++){
+   const el=document.createElement('i');el.className='conf';
+   el.style.setProperty('--dx',((Math.random()*2-1)*190)+'px');
+   el.style.setProperty('--dy',(150+Math.random()*130)+'px');
+   el.style.setProperty('--rz',(Math.random()*540-270)+'deg');
+   el.style.setProperty('--dl',(Math.random()*.15)+'s');
+   el.style.setProperty('--c',cols[i%cols.length]);
+   zone.appendChild(el);
+   setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el);},1300);
+  }
+ }
  const s=state();const today=parisDate(Date.now());
  const memberLine=document.getElementById('coinLine'),pendLine=document.getElementById('pendLine'),joinBtn=document.getElementById('joinBtn');
  let member=false;
@@ -161,7 +190,7 @@ function state(){const s=load();if(!s.pend)s.pend=[];return s;}
  let rot=0,spinning=false;
  document.getElementById('spinBtn').addEventListener('click',()=>{
   if(spinning||document.getElementById('spinBtn').disabled)return;
-  spinning=true;const btn=document.getElementById('spinBtn');btn.disabled=true;
+  spinning=true;const btn=document.getElementById('spinBtn');btn.disabled=true;zone.classList.add('spinning');
   const v=pick();
   const idxs=SEGS.map((t,i)=>({t,i})).filter(x=>(x.t==='Rien'?'0':x.t.replace('+',''))==String(v));
   const idx=idxs[Math.floor(Math.random()*idxs.length)].i;
@@ -186,7 +215,7 @@ function state(){const s=load();if(!s.pend)s.pend=[];return s;}
    if(s.streak>0&&s.streak%7===0&&member){
     try{await sb.rpc('award_wheel_coins',{p_ref:'roue-bonus-'+t,p_amount:100});}catch(e){}
    }
-   s.today={d:t,v:v};save(s);ui();spinning=false;
+   s.today={d:t,v:v};save(s);ui();spinning=false;zone.classList.remove('spinning');if(v>0)confetti();
    document.getElementById('resline').innerHTML=s.streak%7===0?'Série de 7 ! <span class="big">+100 coins bonus</span>':'Gagné : <span class="big">'+shown+'</span>';
    tickNext();
   },3700);
