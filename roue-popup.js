@@ -19,7 +19,7 @@
   st.textContent=[
     '.rpop-ov{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;',
     'background:rgba(5,30,16,.88);backdrop-filter:blur(4px);padding:16px}',
-    '.rpop{position:relative;width:min(400px,94vw);max-height:92vh;overflow:auto;border-radius:18px;padding:22px 20px 18px;',
+    '.rpop{position:relative;width:min(400px,94vw);max-height:92vh;overflow-x:hidden;overflow-y:auto;border-radius:18px;padding:22px 20px 18px;',
     'background:radial-gradient(circle at 30% 15%,#1db954,#128a3e 55%,#0c6a2f);color:#fff;text-align:center;',
     'box-shadow:0 24px 70px rgba(0,0,0,.55);border:1px solid #2fbf71;animation:rpop-pop .5s cubic-bezier(.2,1.5,.3,1)}',
     '@keyframes rpop-pop{0%{opacity:0;transform:translateY(30px) scale(.8)}100%{opacity:1;transform:none}}',
@@ -30,7 +30,7 @@
     '.rpop-zone{position:relative;width:min(242px,64vw);margin:8px auto 0;perspective:640px;animation:rpop-bob 2.8s ease-in-out 1.3s infinite}',
     '.rpop-spinning .rpop-zone{animation:none}',
     '@keyframes rpop-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}',
-    '.rpop-pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:6;width:0;height:0;',
+    '.rpop-pointer{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:6;width:0;height:0;',
     'border-left:9px solid transparent;border-right:9px solid transparent;border-top:20px solid #ffd23f;',
     'filter:drop-shadow(0 2px 3px rgba(0,0,0,.65));transform-origin:50% 0}',
     '.rpop-spinning .rpop-pointer{animation:rpop-flick .22s linear infinite alternate}',
@@ -73,7 +73,8 @@
     'background:var(--c);animation:rpop-conf .95s ease-out forwards var(--dl);opacity:0}',
     '@keyframes rpop-conf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0deg)}',
     '100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rz)) translate(var(--dx),var(--dy))}}',
-    '@media (prefers-reduced-motion:reduce){.rpop,.rpop-tilt,.rpop-zone,.rpop-pointer,.rpop-conf,.rpop-res.pop{animation:none !important}}'
+    '@media (prefers-reduced-motion:reduce){.rpop,.rpop-tilt,.rpop-zone,.rpop-pointer,.rpop-conf,.rpop-res.pop{animation:none !important}}',
+    '@media (prefers-reduced-motion:reduce){.rpop-pointer{top:-10px}}'
   ].join('');
   document.head.appendChild(st);
 
