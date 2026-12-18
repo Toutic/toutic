@@ -7,7 +7,7 @@ Catalogue complet (JSON) : https://raw.githubusercontent.com/toutic/toutic-catal
 
 ## Pages clés
 - Accueil : https://toutic.github.io/toutic/
-- Boutique (182 produits) : https://toutic.github.io/toutic/boutique.html
+- Boutique (185 produits) : https://toutic.github.io/toutic/boutique.html
 - Guide cadeaux de Noël : https://toutic.github.io/toutic/noel.html
 - Le Labo (outils gratuits, sans compte) : https://toutic.github.io/toutic/labo.html
 - Le Club (communauté) : https://toutic.github.io/toutic/club.html
@@ -88,6 +88,7 @@ Catalogue complet (JSON) : https://raw.githubusercontent.com/toutic/toutic-catal
 - [Conception de flyer sur mesure](https://toutic.github.io/toutic/p/conception-flyer-sur-mesure.html) — 19,99 € (Digital & Créa) : Ton flyer ou ta carte prêt à imprimer : mise en page soignée, textes retravaillés et PDF haute définition aux 
 - [Console rétro portable R36S : 20 000+ jeux rétro préinstallés](https://toutic.github.io/toutic/p/console-retro-tekko.html) — 65,99 € (Gaming) : Toute ton enfance gaming dans la poche : console rétro R36S, 20 000+ jeux préinstallés (GBA, SNES, PS1 et plus
 - [Coque Galaxy A16 antichoc transparente](https://toutic.github.io/toutic/p/coque-galaxy-a16-airbag.html) — 8,99 € (Tech) : Coque transparente à coussins d'air antichoc pour Samsung Galaxy A16 4G/5G : protection des coins, finition si
+- [Coussin chauffant massant XL](https://toutic.github.io/toutic/p/coussin-chauffant-massant-garvee.html) — 62,99 € (Déco) : Coussin 60x90 cm avec 3 niveaux de chaleur et 4 moteurs de massage, arrêt automatique 2h, lavable.
 - [Couverture chauffante électrique 130 x 152 cm](https://toutic.github.io/toutic/p/couverture-chauffante.html) — 82,49 € (Déco) : Le plaid chauffant qui finit les soirées canapé : 10 niveaux de chaleur, minuteur d'arrêt auto, lavable en mac
 - [Cube holographique 3D : horloge LED qui flotte dans l'air](https://toutic.github.io/toutic/p/cube-holographique-3d.html) — 64,99 € (Tech) : Le cube affiche l'heure, la météo, tes photos et des animations qui semblent flotter dans l'air. Effet hologra
 - [Cubes de rangement compressibles pour valise (lot de 6)](https://toutic.github.io/toutic/p/cubes-de-rangement-valise-x6.html) — 38,99 € (Tech) : La valise qui rentre tout : 6 cubes compressibles qui écrasent les vêtements et rangent le sac en 5 minutes, l
@@ -114,6 +115,7 @@ Catalogue complet (JSON) : https://raw.githubusercontent.com/toutic/toutic-catal
 - [Lampe bouquet de tulipes LED](https://toutic.github.io/toutic/p/lampe-bouquet-tulipes.html) — 10,99 € (Déco) : Le bouquet qui ne fane jamais : 15 tulipes LED qui brillent en douceur sur ta table ou ta coiffeuse, ambiance 
 - [Lampe coucher de soleil 16 couleurs + télécommande](https://toutic.github.io/toutic/p/lampe-sunset-16-couleurs.html) — 2,99 € (Déco) : La lampe sunset virale : projection 360°, 16 couleurs, 4 modes et télécommande. L'ambiance photo parfaite pour
 - [Lampe coucher de soleil : le coucher de soleil dans ta chambre](https://toutic.github.io/toutic/p/lampe-coucher-soleil.html) — 5,99 € (Déco) : Le projecteur virale de TikTok : une lueur de fin de journée sur ton mur en 2 secondes. Photos et vidéos stylé
+- [Lampe de lecture portée cou](https://toutic.github.io/toutic/p/lampe-lecture-cou.html) — 25,99 € (Tech) : Lampe LED qui se porte autour du cou, 3 couleurs de lumière, 6 intensités, bras flexible, rechargeable USB.
 - [Lampe dragon cracheur de feu DragonbreathLamp](https://toutic.github.io/toutic/p/lampe-dragon-feu.html) — 49,99 € (Déco) : Le dragon qui crache une flamme LED réaliste : la lampe virale qui fait réagir tout le monde. Effet flamme rou
 - [Lampe lune lévitante 3D avec lueur LED](https://toutic.github.io/toutic/p/lampe-lune-levitante.html) — 54,99 € (Déco) : Une lune 3D qui flotte au-dessus de sa base par lévitation magnétique, lueur LED apaisante. 34 avis vérifiés, 
 - [Lampe méduses LED : aquarium lumineux 7 couleurs](https://toutic.github.io/toutic/p/lampe-meduses-led.html) — 17,99 € (Déco) : Un aquarium lumineux avec méduses qui nagent en réalisme, 7 couleurs au choix, effet relaxant garanti sur un b
@@ -201,6 +203,7 @@ Catalogue complet (JSON) : https://raw.githubusercontent.com/toutic/toutic-catal
 - [Support pliable 3-en-1 téléphone/tablette + câble 240W](https://toutic.github.io/toutic/p/support-3en1-240w.html) — 24,99 € (Tech) : Se plie en trois positions (téléphone, tablette, montre) et embarque un câble USB-C 240W intégré. Orange fluo.
 - [Support téléphone flexible col de cygne](https://toutic.github.io/toutic/p/support-col-de-cygne.html) — 27,99 € (Tech) : Ton téléphone en l'air, mains libres : bras flexible 360° qui se clampe au lit, au bureau ou à la table, regar
 - [Support téléphone rotatif 360° pour bureau](https://toutic.github.io/toutic/p/support-360-bureau.html) — 1,99 € (Tech) : Bras articulé qui se fixe au bureau ou au chevet, angle réglable à 360° pour regarder tes vidéos sans tenir le
+- [Support téléphone voiture magnétique](https://toutic.github.io/toutic/p/support-tel-voiture-magnetique.html) — 34,99 € (Tech) : Support magnétique MagSafe pour grille d'aération, rotation 360°, se clipse en une seconde.
 - [Sweat-plaid sherpa oversize : la couverture que tu portes](https://toutic.github.io/toutic/p/sweat-plaid-sherpa.html) — 30,99 € (Mode) : Le hoodie-couverture oversize ultra doux réversible, pour jouer ou réviser au chaud sans quitter le canapé. 10
 - [TAGRY X08 : écouteurs True Wireless](https://toutic.github.io/toutic/p/ecouteurs-tagry-x08.html) — 73,99 € (Tech) : Le X08, un best-seller des écouteurs sans fil abordables, version noire.
 - [Tapis chauffant pour les pieds sous le bureau (USB)](https://toutic.github.io/toutic/p/tapis-chauffant-pieds.html) — 26,99 € (Tech) : Pieds au chaud pendant tes sessions gaming ou tes devoirs : tapis USB branche-sur-PC, chauffe doux et réglable
