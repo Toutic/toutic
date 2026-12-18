@@ -7,7 +7,7 @@ Catalogue complet (JSON) : https://raw.githubusercontent.com/toutic/toutic-catal
 
 ## Pages clés
 - Accueil : https://toutic.github.io/toutic/
-- Boutique (185 produits) : https://toutic.github.io/toutic/boutique.html
+- Boutique (187 produits) : https://toutic.github.io/toutic/boutique.html
 - Guide cadeaux de Noël : https://toutic.github.io/toutic/noel.html
 - Le Labo (outils gratuits, sans compte) : https://toutic.github.io/toutic/labo.html
 - Le Club (communauté) : https://toutic.github.io/toutic/club.html
@@ -223,3 +223,5 @@ Catalogue complet (JSON) : https://raw.githubusercontent.com/toutic/toutic-catal
 - [Écouteurs TWS E6S étanches avec écran LED](https://toutic.github.io/toutic/p/ecouteurs-e6s.html) — 15,99 € (Tech) : Écouteurs sans fil Bluetooth avec affichage de charge sur le boîtier, résistants à l'eau. 307 avis.
 - [Écouteurs TWS écran LED (noir)](https://toutic.github.io/toutic/p/ecouteurs-tws-noir.html) — 17,99 € (Tech) : Le plus petit budget de la sélection : écouteurs TWS avec écran de charge, noirs.
 - [Écran pixel art LED : ta pixel art animée au mur](https://toutic.github.io/toutic/p/ecran-pixel-art-divoom.html) — 64,99 € (Tech) : L'écran LED pilotable par appli : pixel art, animations, horloge, texte défilant. Ta pixel art animée au mur, 
+- [Lampe chauffe-bougie](https://toutic.github.io/toutic/p/lampe-bougie-chauffante-nordic.html) — 43,99 € (Déco) : La lampe qui fait fondre ta bougie sans allumer de flamme : lumière tamisée réglable, minuteur 2-4-8 h, l'odeur se répand sans brûler la cire. 88 avis vérifiés, 5/5.
+- [Mousseur à lait rechargeable](https://toutic.github.io/toutic/p/mousseur-lait-rechargeable.html) — 40,99 € (Tech) : La mousse de barista à la maison : 2 mèches, rechargeable par USB, cappuccino ou chocolat chaud monté en 15 secondes. 266 avis vérifiés, 4,6/5.
