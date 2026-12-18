@@ -73,6 +73,8 @@ async function loadProduct(){
  const box=document.getElementById('pdp');
  if(!p){box.innerHTML='<p class="lead">Produit introuvable. <a href="boutique.html">Retour à la boutique</a></p>';return;}
  document.title=p.name+' — TOUTIC';
+ try{var canon=document.querySelector('link[rel="canonical"]')||document.createElement('link');canon.rel='canonical';canon.href='p/'+p.id+'.html';if(!canon.parentNode)document.head.appendChild(canon);}catch(e){}
+
  const mdesc=document.querySelector('meta[name="description"]');if(mdesc)mdesc.setAttribute('content',p.desc);
  const mogt=document.querySelector('meta[property="og:title"]');if(mogt)mogt.setAttribute('content',p.name+' — TOUTIC');
  const mogd=document.querySelector('meta[property="og:description"]');if(mogd)mogd.setAttribute('content',p.desc);
