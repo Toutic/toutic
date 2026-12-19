@@ -1,5 +1,5 @@
-/* Intro 3D TOUTIC : joue une fois par session sur l'accueil, puis cède la main à la roue.
-   ?intro=1 rejoue, ?nointro=1 coupe, prefers-reduced-motion coupe. Clic = passer. */
+/* Intro 3D TOUTIC : joue à CHAQUE arrivée sur l'accueil (choix Carl), puis cède la main à la roue.
+   ?nointro=1 coupe, prefers-reduced-motion coupe. Clic ou touche = passer. */
 (function(){
   var FLAG='toutic-intro-v1',ov=null,timers=[];
   function remember(){try{sessionStorage.setItem(FLAG,'1')}catch(e){}}
@@ -32,11 +32,9 @@
     timers.push(setTimeout(end,2500));
   }
   window.__intro3dGate=function(openNow){
-    var played=false;try{played=!!sessionStorage.getItem(FLAG)}catch(e){}
-    var forced=/[?&]intro=1/.test(location.search);
     var off=/[?&]nointro=1/.test(location.search);
     var rm=false;try{rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-    if((played&&!forced)||off||rm){remember();openNow();return;}
+    if(off||rm){openNow();return;}
     window.__intro3dNext=openNow;play();
   };
 })();
