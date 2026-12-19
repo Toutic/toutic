@@ -245,3 +245,113 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .tt-rev{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .tt-rev.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.pcard:hover{transform:none}.pcard:hover .ph img{transform:none}.tt-rev{opacity:1;transform:none;transition:none}}
+
+/* ============================================================
+   Pack animations v5 (20 dec) — la cinquantaine, repartie partout
+   ============================================================ */
+
+/* -- 1/2. Entree de page : le contenu et la barre de nav -- */
+main{animation:tt-pagein .5s ease both}
+nav{animation:tt-navin .45s ease both}
+@keyframes tt-pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes tt-navin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+body{transition:opacity .18s ease}
+body.tt-out{opacity:0}
+
+/* -- 3. Barre de progression de lecture (orange, tout en haut) -- */
+#tt-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:80;border-radius:0 3px 3px 0;box-shadow:0 0 10px rgba(255,92,0,.55);transition:width .1s linear}
+
+/* -- 4. Nav qui s'enfonce (ombre des qu'on scrolle) -- */
+nav{transition:box-shadow .3s}
+nav.tt-sunk{box-shadow:0 8px 26px rgba(0,0,0,.5)}
+
+/* -- 5/6/7. Heros : blocs qui montent en cascade + titre orange qui brille -- */
+.hero .wrap>*{animation:tt-heroup .7s cubic-bezier(.2,.8,.3,1) both}
+.hero .wrap>*:nth-child(2){animation-delay:.08s}
+.hero .wrap>*:nth-child(3){animation-delay:.16s}
+@keyframes tt-heroup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1 em,h2 em{background:linear-gradient(120deg,var(--acc) 0%,#ffb27a 45%,var(--acc) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:tt-shimmer 5s ease-in-out infinite}
+@keyframes tt-shimmer{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+
+/* -- 8. Grilles : les cartes arrivent en vague apres leur section -- */
+.tt-rev .grid>*{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.tt-rev.in .grid>*{opacity:1;transform:none}
+.tt-rev.in .grid>*:nth-child(2){transition-delay:.05s}
+.tt-rev.in .grid>*:nth-child(3){transition-delay:.1s}
+.tt-rev.in .grid>*:nth-child(4){transition-delay:.15s}
+.tt-rev.in .grid>*:nth-child(n+5){transition-delay:.2s}
+
+/* -- 9/10/11/12. Carte produit au survol : badge, prix, initiales -- */
+.pcard .badge{transition:transform .3s}
+.pcard:hover .badge{transform:translateX(4px)}
+.pcard .price{transition:color .25s,text-shadow .25s}
+.pcard:hover .price{color:var(--acc2);text-shadow:0 0 16px rgba(255,138,61,.35)}
+.pcard .ph .digi{transition:transform .35s}
+.pcard:hover .ph .digi{transform:scale(1.07)}
+
+/* -- 13. Images produit qui apparaissent en fondu des qu'elles chargent -- */
+.pcard .ph img,.pdp .ph img{transition:transform .45s ease,opacity .5s ease;opacity:0}
+.pcard .ph img.tt-imgok,.pdp .ph img.tt-imgok{opacity:1}
+
+/* -- 14/15. Boutons : balayage de lumiere au survol -- */
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .5s ease;pointer-events:none}
+.btn:hover::after{left:120%}
+
+/* -- 16/17. Chips et pills qui repondent -- */
+.chip{transition:color .2s,border-color .2s,background .2s,transform .15s}
+.chip:active{transform:scale(.92)}
+.pill{transition:color .2s,border-color .2s}
+.pill:hover{color:var(--txt);border-color:var(--line2)}
+
+/* -- 18/19. Formulaires : label qui s'allume, bouton en chargement -- */
+label{transition:color .25s}
+label.tt-lit{color:var(--acc2)}
+.tt-load::after{content:"";display:inline-block;width:13px;height:13px;border:2px solid rgba(0,0,0,.3);border-top-color:#111;border-radius:50%;margin-left:9px;vertical-align:-2px;animation:tt-spin .7s linear infinite}
+@keyframes tt-spin{to{transform:rotate(360deg)}}
+
+/* -- 20/21. Modale qui pop avec son fond -- */
+#modal.open{animation:tt-fadein .25s ease both}
+#modal.open .box{animation:tt-modalin .35s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes tt-fadein{from{opacity:0}to{opacity:1}}
+@keyframes tt-modalin{from{opacity:0;transform:scale(.9) translateY(12px)}to{opacity:1;transform:none}}
+
+/* -- 22/23. Pied de page : souligne qui glisse sous les liens -- */
+footer .links a{position:relative}
+footer .links a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+footer .links a:hover::after{transform:scaleX(1)}
+footer .links a:hover{color:var(--txt)}
+
+/* -- 24/25/26/27/28. Labo, club, confiance, stats, panier -- */
+.tool{transition:transform .25s,border-color .3s,box-shadow .3s}
+.tool:hover{transform:translateY(-3px);border-color:rgba(255,92,0,.35);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.tcard .ic{transition:transform .3s}
+.tcard:hover .ic{transform:scale(1.22) rotate(-6deg)}
+.ev{transition:border-color .25s,transform .25s}
+.ev:hover{border-left-width:6px;transform:translateX(3px)}
+.stat{transition:transform .25s,border-color .3s}
+.stat:hover{transform:translateY(-3px);border-color:var(--line2)}
+.cartitem{animation:tt-cartin .4s ease both}
+@keyframes tt-cartin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cartitem button{transition:color .2s,border-color .2s,transform .15s}
+.cartitem button:active{transform:scale(.9)}
+
+/* -- 29/30/31. Retour en haut, bandeau noel, total panier -- */
+.backbtn{animation:tt-backin .5s .35s ease both}
+@keyframes tt-backin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.xmas-band a{animation:tt-xmas 3s ease-in-out infinite alternate}
+@keyframes tt-xmas{from{text-shadow:0 0 0 rgba(255,138,61,0)}to{text-shadow:0 0 14px rgba(255,138,61,.55)}}
+.total{transition:text-shadow .3s}
+.total:hover{text-shadow:0 0 18px rgba(255,92,0,.4)}
+
+/* -- 32. tcard entier se leve legerement -- */
+.tcard{transition:border-color .3s,transform .25s}
+.tcard:hover{transform:translateY(-2px)}
+
+/* -- Garde-fou accesibilite : tout se coupe si l'utilisateur refuse le mouvement -- */
+@media(prefers-reduced-motion:reduce){
+ main,nav,.hero .wrap>*,.backbtn,.cartitem,.xmas-band a,.tt-rev .grid>*{animation:none!important;opacity:1!important;transform:none!important}
+ h1 em,h2 em{animation:none!important;-webkit-text-fill-color:currentColor;background:none}
+ #tt-progress{display:none}
+ body.tt-out{opacity:1}
+ .tt-rev,.tt-rev .grid>*,.pcard .ph img,.pdp .ph img{opacity:1!important;transform:none!important;transition:none!important}
+}
