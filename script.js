@@ -307,3 +307,47 @@ setInterval(()=>{const g=document.getElementById('dropGrid');
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
  for(var j=0;j<els.length;j++){els[j].classList.add('tt-rev');io.observe(els[j]);}
 })();
+
+/* Pack animations v5 (20 dec) : progression, nav, sortie de page, images, labels */
+(function(){
+ if(document.getElementById('tt-progress'))return;
+ var rm=false;try{rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ var bar=document.createElement('div');bar.id='tt-progress';document.body.appendChild(bar);
+ var nav=document.querySelector('nav');
+ var tick=function(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?Math.min(100,Math.round(h.scrollTop/max*100)):0)+'%';
+  if(nav)nav.classList.toggle('tt-sunk',h.scrollTop>8);
+ };
+ window.addEventListener('scroll',tick,{passive:true});tick();
+
+ if(!rm){
+  document.addEventListener('click',function(e){
+   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   var a=e.target.closest&&e.target.closest('a');
+   if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
+   var href=a.getAttribute('href')||'';
+   if(!href||href.charAt(0)==='#'||/^(mailto:|tel:|javascript:)/.test(href))return;
+   var u;try{u=new URL(a.href,location.href);}catch(err){return;}
+   if(u.origin!==location.origin)return;
+   e.preventDefault();document.body.classList.add('tt-out');
+   setTimeout(function(){location.href=u.href;},170);
+  },true);
+ }
+
+ var imgok=function(img){if(img.complete&&img.naturalWidth)img.classList.add('tt-imgok');else img.addEventListener('load',function(){img.classList.add('tt-imgok');},{once:true});};
+ var imgs=document.querySelectorAll('.pcard .ph img,.pdp .ph img');
+ for(var i=0;i<imgs.length;i++)imgok(imgs[i]);
+ document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.ph'))imgok(t);},true);
+
+ document.addEventListener('focusin',function(e){
+  var el=e.target;if(!el||!el.matches||!el.matches('input,select,textarea'))return;
+  var box=el.closest('.tool')||el.parentElement;var lab=box&&box.querySelector?box.querySelector('label'):null;
+  if(lab)lab.classList.add('tt-lit');
+ });
+ document.addEventListener('focusout',function(e){
+  var els=document.querySelectorAll('label.tt-lit');
+  for(var j=0;j<els.length;j++)els[j].classList.remove('tt-lit');
+ });
+})();
