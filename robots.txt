@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://toutic.github.io/toutic/sitemap.xml
+Sitemap: https://toutic.github.io/toutic/sitemap-images.xml
