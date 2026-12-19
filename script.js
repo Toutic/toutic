@@ -298,3 +298,12 @@ setInterval(()=>{const g=document.getElementById('dropGrid');
   document.body.appendChild(box);
  }catch(e){}
 })();
+
+/* Micro-animations v4 (20 dec) : revelation douce au scroll, une seule fois par section */
+(function(){
+ var els=document.querySelectorAll('section > .wrap');
+ if(!els.length)return;
+ if(!('IntersectionObserver' in window)){for(var i=0;i<els.length;i++)els[i].classList.add('in');return;}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+ for(var j=0;j<els.length;j++){els[j].classList.add('tt-rev');io.observe(els[j]);}
+})();
