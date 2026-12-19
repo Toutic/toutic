@@ -15,6 +15,7 @@
     sessionStorage.setItem(POP,'1');
   }catch(e){return;}
 
+  function openNow(){
   var st=document.createElement('style');
   st.textContent=[
     '.rpop-ov{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;',
@@ -179,4 +180,6 @@
       }
     },3700);
   });
+  }
+  if(window.__intro3dGate){window.__intro3dGate(openNow);}else{openNow();}
 })();
