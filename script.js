@@ -272,7 +272,7 @@ setInterval(()=>{const g=document.getElementById('dropGrid');
     }catch(e){}
     /* Visite réelle : comptée seulement si le visiteur reste 10 s ou plus. */
     setTimeout(function(){
-      try{fetch(SB+'/pageviews',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v})});}catch(e){}
+      try{fetch(SB+'/pageviews',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v,referer:((typeof document!=='undefined'&&document.referrer)||'').slice(0,500)})});}catch(e){}
     },10000);
   }catch(e){}
 })();
