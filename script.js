@@ -247,7 +247,7 @@ setInterval(()=>{const g=document.getElementById('dropGrid');
     var SB='https://zjzfvouillxlamgqhrnw.supabase.co/rest/v1',KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
     var OWNER='e2218b79-561d-4e53-b700-fc7aa09f6e77';
     function exclu(src){
-      try{fetch(SB+'/visites_exclues',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates'},body:JSON.stringify({vid:v,source:src})});}catch(e){}
+      try{fetch(SB+'/visites_exclues?on_conflict=vid',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({vid:v,source:src})}).catch(function(){});}catch(e){}
     }
     function activer(src){
       try{localStorage.setItem('toutic_priv','1');}catch(e){}
