@@ -72,15 +72,15 @@ var PRODUCTS = [
     const t = now - start;
     ctx.clearRect(0, 0, width, height);
     const glow = ctx.createRadialGradient(width * .7, height * .43, 0, width * .7, height * .43, Math.max(width, height) * .65);
-    glow.addColorStop(0, 'rgba(255,92,0,.13)'); glow.addColorStop(.45, 'rgba(80,40,12,.07)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    glow.addColorStop(0, 'rgba(124,92,255,.13)'); glow.addColorStop(.45, 'rgba(44,31,91,.07)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height);
     stars.forEach(s => { const a = .18 + .18 * Math.sin(t * .001 + s.p); ctx.beginPath(); ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); });
     const projected = particles.map(p => project(p, t));
     projected.forEach((p, i) => {
       const alpha = Math.max(.08, Math.min(.8, 1.25 - p.z * .16));
-      ctx.beginPath(); ctx.fillStyle = p.c > .82 ? `rgba(255,92,0,${alpha})` : p.c > .48 ? `rgba(255,138,61,${alpha})` : `rgba(255,255,255,${alpha * .65})`;
+      ctx.beginPath(); ctx.fillStyle = p.c > .82 ? `rgba(217,255,99,${alpha})` : p.c > .48 ? `rgba(165,140,255,${alpha})` : `rgba(255,255,255,${alpha * .65})`;
       ctx.arc(p.x, p.y, Math.max(.25, p.r * (5.2 / p.z)), 0, Math.PI * 2); ctx.fill();
-      if (i % 13 === 0 && projected[i + 1]) { const q = projected[i + 1]; ctx.beginPath(); ctx.strokeStyle = `rgba(255,138,61,${alpha * .18})`; ctx.lineWidth = .6; ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+      if (i % 13 === 0 && projected[i + 1]) { const q = projected[i + 1]; ctx.beginPath(); ctx.strokeStyle = `rgba(165,140,255,${alpha * .18})`; ctx.lineWidth = .6; ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
     });
     // A projected 3D wireframe ring gives the scene depth even without a library.
     for (let ring = 0; ring < 3; ring++) {
@@ -91,7 +91,7 @@ var PRODUCTS = [
         const q = project(p, t + ring * 1700);
         if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
       }
-      ctx.strokeStyle = ring === 1 ? 'rgba(255,92,0,.18)' : 'rgba(255,138,61,.2)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = ring === 1 ? 'rgba(217,255,99,.18)' : 'rgba(165,140,255,.2)'; ctx.lineWidth = 1; ctx.stroke();
     }
     raf = requestAnimationFrame(draw);
   }
