@@ -108,7 +108,7 @@ async function loadProducts(){
      +'<div class="body"><h4>'+p.name+'</h4><p class="desc">'+p.desc+'</p>'
      +'<span class="pill">'+statusLabel(p.status)+'</span>'
      +'<div class="row"><span class="price">'+p.price+'</span></div>'
-     +'<a class="btn wide" href="produit.html?id='+encodeURIComponent(p.id)+'">Voir le produit</a></div>';
+     +'<a class="btn wide" href="p/'+encodeURIComponent(p.id)+'.html">Voir le produit</a></div>';
    }
    grid.appendChild(el);
   });
@@ -135,7 +135,7 @@ async function loadRelated(cur){
  if(pool.length<4)pool=pool.concat(ttPickWeighted(all.filter(x=>!pool.some(y=>y.id===x.id)),ttSeed(cur.id+'b'),4-pool.length));
  if(!pool.length)return;
  box.innerHTML='<h3 style="margin-bottom:12px">Dans le même esprit</h3><div class="grid tight">'
-  +pool.map(p=>'<a class="pcard" href="produit.html?id='+encodeURIComponent(p.id)+'">'
+  +pool.map(p=>'<a class="pcard" href="p/'+encodeURIComponent(p.id)+'.html">'
    +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
    +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('')
   +'</div>';
@@ -144,9 +144,11 @@ async function loadHome(){
  const items=await loadCatalog();
  const count=document.getElementById('prodCount');
  if(count)count.textContent=items.length+' produits en ligne, de nouveaux arrivent chaque jour.';
+ const total=document.getElementById('homeProductTotal');
+ if(total)total.textContent=items.length;
  const box=document.getElementById('featured');if(!box)return;
  const top=sortProducts(items.filter(p=>{const d=dropState(p);return !d||d.s==='open';})).slice(0,4);
- box.innerHTML=top.map(p=>'<a class="pcard" href="produit.html?id='+encodeURIComponent(p.id)+'">'
+ box.innerHTML=top.map(p=>'<a class="pcard" href="p/'+encodeURIComponent(p.id)+'.html">'
   +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
   +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('');
 }

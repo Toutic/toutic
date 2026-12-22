@@ -93,7 +93,7 @@ function result(){
  const keys = Object.keys(score);
  keys.sort((a,b)=>score[b]-score[a]);
  const k = keys[0], r = DATA.res[k];
- const link = 'produit.html?id='+k;
+ const link = 'p/'+encodeURIComponent(k)+'.html';
  zone.innerHTML = '<div class="result">'
   + '<div class="emoji">'+r.emoji+'</div>'
   + '<h2>'+esc(r.title)+'</h2>'
