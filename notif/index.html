@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>À faire — Fo</title>
+<meta name="theme-color" content="#0b0b12">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{--bg:#0b0b12;--card:#14141f;--line:#26263a;--txt:#f2f1f7;--dim:#9a97ad;--acc:#d9ff63;--acc2:#a58cff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(120% 90% at 80% -10%,#221a3f 0%,var(--bg) 55%);color:var(--txt);font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  main{width:100%;max-width:420px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1a1a2a,#0e0e18);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--acc)}
+  h1{font-size:22px;letter-spacing:-.02em}
+  p.sub{color:var(--dim);font-size:14px;margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+  .step{display:flex;gap:12px;align-items:flex-start}
+  .num{flex:0 0 28px;height:28px;border-radius:50%;background:#1d1d2c;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--acc2)}
+  h2{font-size:16px;margin-bottom:4px}
+  .step p{color:var(--dim);font-size:13.5px}
+  button{width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:12px;font:600 15px/1 system-ui,sans-serif;cursor:pointer}
+  .go{background:var(--acc);color:#101010}
+  .ghost{background:#1d1d2c;color:var(--txt);border:1px solid var(--line)}
+  button[disabled]{opacity:.45;cursor:default}
+  .state{font-size:12.5px;margin-top:10px;color:var(--dim)}
+  .ok{color:var(--acc)} .bad{color:#ff7d7d}
+  details{margin-top:12px;color:var(--dim);font-size:13px}
+  details summary{cursor:pointer;color:var(--txt);font-size:13.5px;font-weight:600}
+  details p{margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">F.</div>
+    <div>
+      <h1>À faire</h1>
+      <p class="sub">Les demandes de Fo, en notif directe</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="step">
+      <div class="num">1</div>
+      <div style="flex:1">
+        <h2>Activer les notifications</h2>
+        <p>Une seule fois. Après, Fo te notifie dès que tu as une action à faire, avec le fichier ou le lien dedans.</p>
+        <button class="go" id="activer">Activer</button>
+        <div class="state" id="etatPerm">Permission : à vérifier…</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="num">2</div>
+      <div style="flex:1">
+        <h2>Mettre l'app sur le téléphone</h2>
+        <p>Ajoute-la à l'écran d'accueil pour recevoir les notifs même écran éteint.</p>
+        <button class="ghost" id="installer" disabled>Installer</button>
+        <div class="state" id="etatInst">Chrome ouvre le bouton quand la page est prête…</div>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>Comment ça marche</summary>
+    <p>Quand Fo a quelque chose pour toi, tu reçois une notif avec le titre de l'action. Si un fichier ou un lien va avec (site, coffre Wajo), il est dans la notif : tu tapes dessus et c'est ouvert.</p>
+  </details>
+</main>
+<script>
+const SUPA_URL='https://zjzfvouillxlamgqhrnw.supabase.co';
+const SUPA_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
+const VAPID='BBi3sJtEMD4_1RzH8akhYD41opEkUu8b324htY6Ru64qAfSeEmqyGMFw5W-rUTPgEzdVMCcZE8Y3ywRBzanI1_k';
+const etatPerm=document.getElementById('etatPerm'), etatInst=document.getElementById('etatInst');
+const bAct=document.getElementById('activer'), bInst=document.getElementById('installer');
+let deferredPrompt=null;
+function setEtat(t,cls){etatPerm.textContent=t;if(cls)etatPerm.className='state '+cls;}
+async function swReady(){const r=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;return r;}
+async function souscrire(){
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted'){setEtat('Permission refusée. Réactive-la dans les réglages du navigateur pour ce site.','bad');return;}
+  setEtat('Permission accordée, enregistrement…');
+  try{
+    const r=await swReady();
+    let sub=await r.pushManager.getSubscription();
+    if(!sub) sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:VAPID});
+    const j=sub.toJSON();
+    const ua=navigator.userAgent.slice(0,180);
+    const res=await fetch(SUPA_URL+'/rest/v1/push_subscriptions',{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates'},body:JSON.stringify({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:ua})});
+    if(res.ok||res.status===409){setEtat('C\'est activé : Fo peut te notifier. Passe à l\'étape 2.','ok');}
+    else{setEtat('Enregistrement impossible ('+res.status+'). Redisse demain ou dis-le à Fo.','bad');}
+  }catch(e){setEtat('Erreur : '+e.message,'bad');}
+}
+bAct.onclick=souscrire;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;bInst.disabled=false;etatInst.textContent='Prêt : tape Installer.';});
+bInst.onclick=async()=>{if(!deferredPrompt){etatInst.textContent='Menu ⋮ de Chrome → « Ajouter à l\'écran d\'accueil ».';return;}deferredPrompt.prompt();const c=await deferredPrompt.userChoice;if(c&&c.outcome==='accepted'){etatInst.textContent='Installé sur l\'écran d\'accueil.';bInst.disabled=true;}else{etatInst.textContent='Pas installé. Tu pourras le faire plus tard.';}deferredPrompt=null;};
+(async()=>{
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)){setEtat('Ce navigateur ne supporte pas les notifications push. Utilise Chrome.','bad');bAct.disabled=true;return;}
+  const r=await swReady();
+  const perm=Notification.permission;
+  const sub=await r.pushManager.getSubscription();
+  if(perm==='granted'&&sub){setEtat('Déjà activé sur cet appareil. Tu es connecté à Fo.','ok');bAct.textContent='Revérifier';}
+  else if(perm==='denied'){setEtat('Notifications bloquées pour ce site. Débloque-les dans les réglages du site (cadenas à gauche de l\'adresse).','bad');}
+  else{setEtat('Permission : pas encore accordée.');}
+})();
+</script>
+</body>
+</html>
