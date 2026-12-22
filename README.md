@@ -1,12 +1,21 @@
-# TOUTIC — Tout est là.
+# TOUTIC : boutique en ligne française
 
-Plateforme à trois branches, hors de tout univers de jeu :
+**Site officiel : https://toutic.github.io/toutic/**  
+**Présentation de la marque : https://toutic.github.io/toutic/a-propos.html**
 
-1. **La Boutique** — produits viraux (tech, déco, gaming, mode, digital), nouveautés tous les 2 jours, catégories créées par la communauté, ouverte aux vendeurs. Vitrine en attendant PayPal.
-2. **Le Labo** — outils et mini-apps gratuits (convertisseurs, trackers, générateurs), réunis au même endroit.
-3. **Le Club** — la communauté : drops limités, défis, galeries des membres, mur des idées, events.
+TOUTIC est une boutique en ligne française indépendante de produits viraux : tech, déco, gaming, mode et digital. La plateforme réunit trois branches :
 
-Pages : `index.html`, `boutique.html`, `labo.html`, `club.html` (+ `convoi.html`/`depot.html` qui redirigent).
-Design : fond #14161a, accent ambre #f0b429, Anton + Inter. Produits dans `products.json`, rendus par `script.js`.
+1. **La Boutique** — catalogue de produits viraux, nouveautés régulières et catégories créées par la communauté.
+2. **Le Labo** — outils et mini-apps gratuits, utilisables sans compte.
+3. **Le Club** — communauté, drops limités, défis et mur d'idées.
 
-Déploiement : Netlify (upload du zip), hébergement officiel.
+Les membres gratuits voient les drops une heure avant tout le monde. Le paiement est traité par HALO'pays ; aucune donnée bancaire ne transite par ce dépôt.
+
+## Technique
+
+- Site statique déployé sur **GitHub Pages**, branche `gh-pages`.
+- Design : fond sombre, accent orange, Anton + Inter.
+- Catalogue : `products.json`, rendu par `script.js`.
+- Données structurées Schema.org : Organization, WebSite, OnlineStore, AboutPage et ItemList.
+
+Les sites et comptes homonymes ne sont pas affiliés à TOUTIC.

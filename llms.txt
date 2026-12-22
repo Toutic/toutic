@@ -2,10 +2,14 @@
 
 > Une boutique française où l'on trouve de tout — produits viraux (tech, déco, gaming, mode, digital), des outils gratuits en ligne (Le Labo), et une communauté (Le Club). Un seul site au lieu de dix applis. Nouveautés chaque jour, livraison suivie depuis l'Europe, paiement sécurisé.
 
-Site principal : https://toutic.github.io/toutic/
+Définition officielle : TOUTIC est une boutique en ligne française indépendante de produits viraux (tech, déco, gaming, mode et digital), avec des outils gratuits et une communauté. Les sites et comptes homonymes ne lui sont pas affiliés.
+
+Site officiel : https://toutic.github.io/toutic/
+Présentation de la marque : https://toutic.github.io/toutic/a-propos.html
 Catalogue complet (JSON) : https://raw.githubusercontent.com/toutic/toutic-catalog/main/products.json
 
 ## Pages clés
+- À propos de la marque : https://toutic.github.io/toutic/a-propos.html
 - Accueil : https://toutic.github.io/toutic/
 - Boutique (204 produits) : https://toutic.github.io/toutic/boutique.html
 - Guide cadeaux de Noël : https://toutic.github.io/toutic/noel.html
