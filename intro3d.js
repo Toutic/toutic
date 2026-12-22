@@ -142,16 +142,9 @@ var PRODUCTS = [
     if (mode === 'first') {
       modeLabel.textContent = 'Première visite'; progress.style.width = '0%';
       current = -1;
-      if (reduced) { setChapter(chapters.length - 1); draw(start); return; }
       playChapter(0); raf = requestAnimationFrame(draw);
     } else {
       modeLabel.textContent = 'Retour'; progress.style.width = '100%';
-      if (reduced) {
-        const copyR = overlay.querySelector('.intro-short-copy');
-        if (copyR) copyR.style.opacity = '1';
-        timer = setTimeout(finish, 2200);
-        return;
-      }
       // The CSS 3D scene is enough for the short return; skip the canvas work.
       const copy = overlay.querySelector('.intro-short-copy');
       if (copy && typeof copy.animate === 'function') {
