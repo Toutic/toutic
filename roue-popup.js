@@ -8,12 +8,15 @@
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
   function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
   function state(){var s=load();if(!s.pend)s.pend=[];return s;}
+  var pop=true;
   try{
-    if(sessionStorage.getItem(POP))return;
-    var s0=load();
-    if(s0.today&&s0.today.d===parisDate(Date.now()))return; // déjà tourné aujourd'hui
-    sessionStorage.setItem(POP,'1');
-  }catch(e){return;}
+    if(sessionStorage.getItem(POP))pop=false;
+    else{
+      var s0=load();
+      if(s0.today&&s0.today.d===parisDate(Date.now()))pop=false; // déjà tourné aujourd'hui
+      else sessionStorage.setItem(POP,'1');
+    }
+  }catch(e){pop=false;}
 
   function openNow(){
   var st=document.createElement('style');
@@ -181,5 +184,8 @@
     },3700);
   });
   }
-  if(window.__intro3dGate){window.__intro3dGate(openNow);}else{openNow();}
+  // L'intro joue à CHAQUE arrivée (spec Carl 22h19 : 1re visite longue, retours courtes),
+  // même quand la roue ne s'ouvre pas (déjà pop cette session ou déjà tourné aujourd'hui).
+  if(window.__intro3dGate){window.__intro3dGate(pop?openNow:null);}
+  else if(pop){openNow();}
 })();
