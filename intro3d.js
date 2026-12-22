@@ -29,8 +29,6 @@ var PRODUCTS = [
   };
   function init(){
     const overlay = document.getElementById('touticIntro');
-    const startIntro = () => { overlay.classList.remove('intro-booting'); begin(false); };
-    startIntro();
   const canvas = document.getElementById('introCanvas');
   const ctx = canvas.getContext('2d');
   const chapters = [...document.querySelectorAll('.intro-chapter')];
@@ -177,5 +175,7 @@ var PRODUCTS = [
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hidden) finish(); });
   window.addEventListener('resize', resize, {passive:true});
   overlay.addEventListener('pointermove', e => { pointerX = (e.clientX / width - .5) * 2; pointerY = (e.clientY / height - .5) * 2; }, {passive:true});
+    const startIntro = () => { overlay.classList.remove('intro-booting'); begin(false); };
+    startIntro();
   }
 })();
