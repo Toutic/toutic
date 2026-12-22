@@ -20,7 +20,7 @@ var PRODUCTS = [
     var off = /[?&]nointro=1/.test(location.search);
     var rm = false;
     try { rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
-    if (off || rm) { if (openNow) openNow(); return; }
+    if (off) { if (openNow) openNow(); return; }
     window.__intro3dNext = openNow || null;
     if (started) return;
     started = true;
@@ -146,7 +146,12 @@ var PRODUCTS = [
       playChapter(0); raf = requestAnimationFrame(draw);
     } else {
       modeLabel.textContent = 'Retour'; progress.style.width = '100%';
-      if (reduced) { finish(); return; }
+      if (reduced) {
+        const copyR = overlay.querySelector('.intro-short-copy');
+        if (copyR) copyR.style.opacity = '1';
+        timer = setTimeout(finish, 2200);
+        return;
+      }
       // The CSS 3D scene is enough for the short return; skip the canvas work.
       const copy = overlay.querySelector('.intro-short-copy');
       if (copy && typeof copy.animate === 'function') {
