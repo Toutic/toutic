@@ -158,8 +158,8 @@ var PRODUCTS = [
           {opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .55},
           {opacity: 1, transform: 'translate(-50%,-50%) scale(1.008)', offset: .8},
           {opacity: 0, transform: 'translate(-50%,-57%) scale(1.07)'}
-        ], {duration: 7000, easing: 'ease-in-out', fill: 'both'});
-        timer = setTimeout(finish, 8600);
+        ], {duration: 2400, easing: 'ease-in-out', fill: 'both'});
+        timer = setTimeout(finish, 3000);
         shortAnimation.finished.then(() => {
           if (animationRun === runId && !finishing && mode !== 'first') finish();
         }).catch(() => {});
