@@ -71,5 +71,5 @@ body.intro-lock{overflow:hidden!important}
 @keyframes introFinalePop{from{opacity:0;transform:translate(-50%,-44%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 
 /* Le style du site peint un degrade orange sur tous les h1 em : on le neutralise dans l'intro */
-.toutic-intro .intro-chapter h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--tacc)}
-.toutic-intro .intro-chapter:nth-child(even) h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#a58cff}
+.toutic-intro .intro-chapter h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--tacc)}
+.toutic-intro .intro-chapter:nth-child(even) h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:#a58cff}
