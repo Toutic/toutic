@@ -45,8 +45,8 @@ body.intro-lock{overflow:hidden!important}
 .toutic-intro[data-ch="2"] .intro-eyebrow{justify-content:flex-end}
 .toutic-intro[data-ch="3"] .intro-props-club{display:block;opacity:1}
 .toutic-intro[data-ch="4"] .intro-props-drop{display:block;opacity:1}
-.toutic-intro[data-ch="5"] .intro-props-finale{display:block;opacity:1}
-.toutic-intro[data-ch="5"] .intro-copy{opacity:0}
+.toutic-intro[data-ch="5"] .intro-props-finale{display:none}
+
 .toutic-intro[data-ch="5"] .intro-props-finale strong{animation:introFinalePop .8s cubic-bezier(.22,1,.36,1) both}
 }
 .p-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid rgba(190,174,255,.4);border-radius:999px;background:rgba(23,23,23,.45);backdrop-filter:blur(12px);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;animation:introCard 6s ease-in-out infinite alternate}
