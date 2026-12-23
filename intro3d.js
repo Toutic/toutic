@@ -43,6 +43,11 @@ var PRODUCTS = [
   let mode = 'first';
   try { mode = localStorage.getItem(storageKey) ? 'return' : 'first'; } catch (e) {}
   let current = -1, timer = null, hideTimer = null, raf = null, shortAnimation = null, finishing = false, start = performance.now(), width = 0, height = 0, dpr = 1, runId = 0;
+  const sceneEl = document.querySelector('.intro-scene');
+  if (sceneEl && !sceneEl.querySelector('.intro-props')) {
+    sceneEl.insertAdjacentHTML('beforeend', '<div class="intro-props intro-props-chips"><span class="p-chip">Convertisseur</span><span class="p-chip">Minuteur focus</span><span class="p-chip">Mot de passe</span><span class="p-chip">To-do</span><span class="p-chip">Moyenne</span></div><div class="intro-props intro-props-club"><span class="p-avatar">H</span><span class="p-avatar">M</span><span class="p-avatar">L</span><span class="p-idea">ton idee ici</span></div><div class="intro-props intro-props-drop"><span class="p-drop"><i></i>DROP DANS 1 H</span><span class="p-new">NOUVEAU</span></div><div class="intro-props intro-props-finale"><strong>TOUTIC<span>.</span></strong></div>');
+  }
+
   let pointerX = 0, pointerY = 0, particles = [], stars = [];
   const durations = [4300, 5200, 5200, 5200, 5200, 6500];
   const total = durations.reduce((a, b) => a + b, 0);
@@ -102,6 +107,7 @@ var PRODUCTS = [
     counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(chapters.length).padStart(2, '0');
     progress.style.width = ((index + 1) / chapters.length * 100) + '%';
     overlay.dataset.chapter = String(index);
+    overlay.dataset.ch = String(index);
     if (index === chapters.length - 1) { enter.classList.add('show'); saveSeen(); }
   }
   function playChapter(index) {
@@ -137,6 +143,7 @@ var PRODUCTS = [
     finishing = false; current = -1; start = performance.now(); pointerX = 0; pointerY = 0;
     if (forceFirst) mode = 'first';
     overlay.hidden = false; overlay.classList.remove('leaving', 'intro-booting'); overlay.classList.toggle('short', mode !== 'first');
+    overlay.dataset.ch = mode === 'first' ? '0' : '';
     document.body.classList.add('intro-lock'); replay.hidden = true; enter.classList.remove('show');
     resize(); if (mode === 'first') buildCards();
     if (mode === 'first') {
