@@ -11,6 +11,13 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zw4nfw53ic");
+</script>
 </head>
 <body>
 <nav><div class="wrap">
@@ -20,8 +27,8 @@
   <a href="index.html">Accueil</a>
   <a href="boutique.html">Boutique</a><a href="services.html">Services</a>
   <a href="noel.html">Guide cadeaux</a>
-  <a href="labo.html">Le Labo</a>
-  <a href="club.html">Le Club</a>
+  <a href="bons-plans.html">Bons plans</a>
+  <a href="drops.html">Les Drops</a>
   <a href="panier.html" id="cartLink">Panier (0)</a>
  </div>
 </div></nav>
@@ -47,7 +54,7 @@
   <div class="stats">
    <div class="stat"><b id="stProd">—</b><span>Produits</span></div>
    <div class="stat"><b id="stCat">—</b><span>Catégories</span></div>
-   <div class="stat"><b>8</b><span>Outils au Labo</span></div>
+   <div class="stat"><b>8</b><span>Outils gratuits</span></div>
    <div class="stat"><b>3</b><span>Défis ouverts</span></div>
   </div>
 
@@ -89,7 +96,17 @@
    </div>
   </div>
 
-  <h3 style="margin-top:26px">Utilisateurs</h3>
+    <h3 style="margin-top:26px">Commandes</h3>
+  <div class="tool" style="margin-top:10px">
+   <p class="hint">Les commandes enregistrées par le site. HALO'pays ne renvoie pas encore la confirmation de paiement, donc marque « Payé » seulement quand l'argent est bien arrivé sur le compte.</p>
+   <div class="mini" style="display:flex;gap:8px;align-items:center;margin-top:8px">
+    <button class="btn small" id="cmdReload">Recharger</button>
+    <span class="note" id="cmdState"></span>
+   </div>
+   <table class="pt" style="margin-top:10px"><thead><tr><th>Réf</th><th>Client</th><th>Produit</th><th>Total</th><th>Statut</th><th>Date</th><th></th></tr></thead><tbody id="cmdRows"><tr><td colspan="7" class="hint">Chargement…</td></tr></tbody></table>
+  </div>
+
+<h3 style="margin-top:26px">Utilisateurs</h3>
   <div class="tool" style="margin-top:10px">
    <p class="hint">Les comptes du site sont sur invitation uniquement : la liste complète (invités, inscrits, confirmés) se gère dans l'espace utilisateurs. Invite quelqu'un et il reçoit un email pour créer son mot de passe.</p>
   </div>
@@ -99,7 +116,7 @@
 <div id="toast"></div>
 <footer><div class="wrap">
  <div class="links">
-  <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="noel.html">Guide cadeaux 🎄</a><a href="quiz.html">Quiz 🎁</a><a href="jeu.html">Jeu 🎮</a><a href="roue.html">La roue 🎡</a><a href="promo-78.html">Chez nous 🏘️</a><a href="labo.html">Le Labo</a><a href="club.html">Le Club</a><a href="membres.html">Membres</a><a href="plus.html">TOUTIC+</a><a href="telechargements.html">Téléchargements</a><a href="support.html">Support</a><a href="admin.html">Espace admin</a>
+  <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="noel.html">Guide cadeaux 🎄</a><a href="quiz.html">Quiz 🎁</a><a href="jeu.html">Jeu 🎮</a><a href="roue.html">La roue 🎡</a><a href="promo-78.html">Chez nous 🏘️</a><a href="bons-plans.html">Bons plans</a><a href="drops.html">Les Drops</a><a href="membres.html">Membres</a><a href="plus.html">TOUTIC+</a><a href="telechargements.html">Téléchargements</a><a href="support.html">Support</a><a href="faq.html">FAQ</a><a href="admin.html">Espace admin</a>
  </div>
  <div class="links">
   <a href="legal.html">Mentions légales</a><a href="legal.html#cgv">CGV</a><a href="legal.html#conf">Confidentialité</a>
@@ -122,6 +139,7 @@ async function loadFourn(){
 function showDash(u){
  $('loginArea').classList.add('hidden');$('dash').classList.remove('hidden');
  refreshGh();
+ loadCommandes();
  loadFourn().then(f=>{window.FOURN=f;refreshStats();});
 }
 function refreshStats(){
@@ -192,6 +210,32 @@ document.querySelector('form[name="nouveau-produit"]').addEventListener('submit'
  }catch(err){toast('Erreur : '+(err&&err.message?err.message:'réessaie'));}
  finally{$('np-send').disabled=false;$('np-send').textContent=f.mode==='modif'?'Enregistrer les modifications':'Enregistrer sur le site';}
 });
+async function loadCommandes(){
+ const el=$('cmdRows');
+ if(!el)return;
+ el.innerHTML='<tr><td colspan="7" class="hint">Chargement…</td></tr>';
+ const {data,error}=await sbAdmin.from('commandes').select('id,ref,prenom,email,produit_name,montant,statut,created_at').order('created_at',{ascending:false}).limit(50);
+ if(error){el.innerHTML='<tr><td colspan="7" class="hint">Erreur : '+error.message+'</td></tr>';return;}
+ if(!data||!data.length){el.innerHTML='<tr><td colspan="7" class="hint">Aucune commande pour l\'instant.</td></tr>';$('cmdState').textContent='';return;}
+ $('cmdState').textContent=data.filter(c=>c.statut==='nouveau').length+' à marquer payé';
+ el.innerHTML=data.map(c=>{
+  let d='—';try{d=new Date(c.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch(e){}
+  const st=(c.statut==='payé'||c.statut==='paye')?'<b>payé ✓</b>':(c.statut||'—');
+  const btn=(c.statut==='nouveau')?'<button class="btn small" data-ref="'+(c.ref||'')+'">✓ Payé</button>':'';
+  return '<tr><td>'+(c.ref||'—')+'</td><td>'+((c.prenom||'')+' '+(c.email||''))+'</td><td>'+(c.produit_name||'—')+'</td><td>'+(c.montant!=null?c.montant+' €':'—')+'</td><td>'+st+'</td><td>'+d+'</td><td>'+btn+'</td></tr>';
+ }).join('');
+ el.querySelectorAll('button[data-ref]').forEach(b=>b.addEventListener('click',()=>markPaid(b.dataset.ref,b)));
+}
+async function markPaid(ref,btn){
+ if(!ref)return;
+ if(!confirm('Confirmer que le paiement de '+ref+' est bien arrivé ?'))return;
+ if(btn){btn.disabled=true;btn.textContent='…';}
+ const {error}=await sbAdmin.from('commandes').update({statut:'payé'}).eq('ref',ref);
+ if(error){toast('Échec : '+error.message);if(btn){btn.disabled=false;btn.textContent='✓ Payé';}return;}
+ toast('Commande '+ref+' marquée payée');
+ loadCommandes();
+}
+$('cmdReload').addEventListener('click',loadCommandes);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}
 const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co';
 const SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';

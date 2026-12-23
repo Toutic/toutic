@@ -42,6 +42,13 @@
  .resrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
  .ctanote{color:var(--mut);font-size:13.5px;margin-top:16px}
 </style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zw4nfw53ic");
+</script>
 </head>
 <body>
 <nav><div class="wrap">
@@ -51,8 +58,8 @@
   <a href="index.html">Accueil</a>
   <a href="boutique.html">Boutique</a><a href="services.html">Services</a>
   <a href="noel.html">Guide cadeaux</a>
-  <a href="labo.html">Le Labo</a>
-  <a href="club.html">Le Club</a>
+  <a href="bons-plans.html">Bons plans</a>
+  <a href="drops.html">Les Drops</a>
   <a href="panier.html" id="cartLink">Panier (0)</a>
  </div>
 </div></nav>
@@ -86,7 +93,7 @@ function result(){
  const keys = Object.keys(score);
  keys.sort((a,b)=>score[b]-score[a]);
  const k = keys[0], r = DATA.res[k];
- const link = 'produit.html?id='+k;
+ const link = 'p/'+encodeURIComponent(k)+'.html';
  zone.innerHTML = '<div class="result">'
   + '<div class="emoji">'+r.emoji+'</div>'
   + '<h2>'+esc(r.title)+'</h2>'
