@@ -100,7 +100,7 @@
 <script src="script.js"></script>
 <script>
 (function(){
- function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');} function cut(t,n){t=String(t);return t.length>n ? t.slice(0,n).slice(0,Math.max(t.lastIndexOf(' '),0))+'…' : t;}
  function priceNum(p){var m=String(p.price||'').replace(/\u202f|\s/g,'').match(/[\d]+[.,]?\d*/);return m?parseFloat(m[0].replace(',','.')):null;}
  function card(p){return '<a class="bp-card" href="produit.html?id='+encodeURIComponent(p.id)+'">'+
   '<img src="'+esc(p.img)+'" alt="" loading="lazy">'+
@@ -115,7 +115,7 @@
   var db=document.getElementById('dealBox');
   if(deal){db.innerHTML='<a class="deal-day" href="produit.html?id='+encodeURIComponent(deal.id)+'">'+
    '<img src="'+esc(deal.img)+'" alt="">'+
-   '<div class="dd-b"><span class="pill">Deal du jour</span><b>'+esc(deal.name)+'</b><p>'+esc((deal.desc||'').slice(0,110))+'</p><span class="price">'+esc(deal.price)+'</span></div></a>';}
+   '<div class="dd-b"><span class="pill">Deal du jour</span><b>'+esc(deal.name)+'</b><p>'+esc(cut(deal.desc||'',110))+'</p><span class="price">'+esc(deal.price)+'</span></div></a>';}
   function fill(id,noteId,list,shown){
    var box=document.getElementById(id); if(!box)return;
    box.innerHTML=list.slice(0,shown).map(card).join('');
