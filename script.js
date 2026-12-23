@@ -273,8 +273,30 @@ setInterval(()=>{const g=document.getElementById('dropGrid');
       }).catch(function(){});}}
     }catch(e){}
     /* Visite réelle : comptée seulement si le visiteur reste 10 s ou plus. */
+    /* Attribution de la source (tt1) : origine du referrer + utm_source/medium/campaign,
+       premier contact conservé pour toute la session (sessionStorage). Aucun champ personnel. */
     setTimeout(function(){
-      try{fetch(SB+'/pageviews',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v,referer:((typeof document!=='undefined'&&document.referrer)||'').slice(0,500)})});}catch(e){}
+      try{
+        var t={};
+        try{var rr=(document.referrer||'');if(rr){t.r=new URL(rr).origin;}}catch(e){}
+        try{var uu=new URL(location.href);
+          var us=(uu.searchParams.get('utm_source')||'').trim().slice(0,40);
+          var um=(uu.searchParams.get('utm_medium')||'').trim().slice(0,40);
+          var uc=(uu.searchParams.get('utm_campaign')||'').trim().slice(0,60);
+          if(us)t.us=us;if(um)t.um=um;if(uc)t.uc=uc;
+        }catch(e){}
+        var ref=((typeof document!=='undefined'&&document.referrer)||'').slice(0,500);
+        try{
+          if(Object.keys(t).length){
+            ref=('tt1:'+JSON.stringify(t)).slice(0,500);
+            sessionStorage.setItem('tt1',ref);
+          }else{
+            var st=sessionStorage.getItem('tt1');
+            if(st)ref=String(st).slice(0,500);
+          }
+        }catch(e){}
+        fetch(SB+'/pageviews',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v,referer:ref})});
+      }catch(e){}
     },10000);
   }catch(e){}
 })();
