@@ -69,3 +69,7 @@ body.intro-lock{overflow:hidden!important}
 @keyframes pDropBlink{0%,100%{opacity:1}50%{opacity:.2}}
 @keyframes pNewPulse{from{transform:rotate(7deg) scale(.94)}to{transform:rotate(7deg) scale(1.06)}}
 @keyframes introFinalePop{from{opacity:0;transform:translate(-50%,-44%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+/* Le style du site peint un degrade orange sur tous les h1 em : on le neutralise dans l'intro */
+.toutic-intro .intro-chapter h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--tacc)}
+.toutic-intro .intro-chapter:nth-child(even) h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#a58cff}
