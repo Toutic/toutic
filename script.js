@@ -65,7 +65,7 @@ function backInit(){
  if(same)history.back();else location.href='index.html';});
  document.body.appendChild(b);}
 
-const CACHE_KEY='toutic-catalog-v1',CACHE_TTL=600000;
+const CACHE_KEY='toutic-catalog-v2',CACHE_TTL=600000;
 function readCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(c&&Date.now()-c.t<CACHE_TTL&&Array.isArray(c.d)&&c.d.length)return c.d;}catch(e){}return null;}
 function writeCache(d){try{localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date.now(),d:d}));}catch(e){}}
 async function loadCatalog(){
