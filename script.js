@@ -8,6 +8,7 @@ function updateCartLink(){const l=document.getElementById('cartLink');if(l)l.tex
 function initials(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
 function statusLabel(s){if(!s)return '';const m={'Expédié par le fournisseur':'Expédition depuis l\'Europe'};return m[s]||s;}
 function priceNum(p){const n=parseFloat(String(p.price||'0').replace(',','.'));return isNaN(n)?0:n;}
+function priceLabel(p){const s=String(p&&p.price!=null?p.price:'');return /[€$£]|EUR|USD|GBP/i.test(s)?s:(s?s+' €':s);}
 
 // ---- Membres & drops (phase 2 : accès membre 1h avant) ----
 const TT_SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co',TT_SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
@@ -46,7 +47,7 @@ function dropCard(p,acc){
  return '<a class="pcard" href="produit.html?id='+encodeURIComponent(p.id)+'">'
   +'<div class="ph">'+productMedia(p)+'<span class="badge">'+badge+'</span></div>'
   +'<div class="body"><h4>'+p.name+'</h4><p class="desc">'+info+(locked?'<br><span class="dropcd" data-at="'+target+'">'+fmtCountdown(target-Date.now())+'</span>':'')+'</p>'
-  +'<div class="row"><span class="price">'+p.price+'</span></div></div></a>';
+  +'<div class="row"><span class="price">'+priceLabel(p)+'</span></div></div></a>';
 }
 function sortProducts(items){
  const pop=items.filter(p=>(p.pop||0)>0).sort((a,b)=>(b.pop||0)-(a.pop||0));
@@ -112,7 +113,7 @@ async function loadProducts(){
     el.innerHTML='<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
      +'<div class="body"><h4>'+p.name+'</h4><p class="desc">'+p.desc+'</p>'
      +'<span class="pill">'+statusLabel(p.status)+'</span>'
-     +'<div class="row"><span class="price">'+p.price+'</span></div>'
+     +'<div class="row"><span class="price">'+priceLabel(p)+'</span></div>'
      +'<a class="btn wide" href="'+productUrl(p)+'">Voir le produit</a></div>';
    }
    grid.appendChild(el);
@@ -142,7 +143,7 @@ async function loadRelated(cur){
  box.innerHTML='<h3 style="margin-bottom:12px">Dans le même esprit</h3><div class="grid tight">'
   +pool.map(p=>'<a class="pcard" href="'+productUrl(p)+'">'
    +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
-   +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('')
+   +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+priceLabel(p)+'</span></div></div></a>').join('')
   +'</div>';
 }
 async function loadHome(){
@@ -155,7 +156,7 @@ async function loadHome(){
  const top=sortProducts(items.filter(p=>{const d=dropState(p);return !d||d.s==='open';})).slice(0,4);
  box.innerHTML=top.map(p=>'<a class="pcard" href="'+productUrl(p)+'">'
   +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
-  +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('');
+  +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+priceLabel(p)+'</span></div></div></a>').join('');
 }
 async function renderCart(){
  const list=document.getElementById('cartList');if(!list)return;
@@ -168,7 +169,7 @@ async function renderCart(){
  list.innerHTML=rows.map(p=>{let pr=parseFloat(p.price.replace(',','.'));if(isNaN(pr))pr=0;total+=pr;
   return '<div class="cartitem">'+(p.img?'<img src="'+p.img+'" alt="">':'<div class="digi digism">'+initials(p.name)+'</div>')
    +'<div class="nm"><b>'+p.name+'</b><br><span class="tag">'+p.cat+' · '+statusLabel(p.status)+'</span></div>'
-   +'<span class="pr">'+p.price+'</span><button data-remove="'+p.id+'">Retirer</button></div>';}).join('');
+   +'<span class="pr">'+priceLabel(p)+'</span><button data-remove="'+p.id+'">Retirer</button></div>';}).join('');
  const digitalOnly=rows.length&&rows.every(p=>/digital/i.test(p.cat||''));
  const plus=await isPlus();
  const port=(!digitalOnly&&!plus)?4.99:0;
