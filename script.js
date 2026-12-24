@@ -1,4 +1,5 @@
 const CATS=['Tech','Déco','Gaming','Mode','Digital & Créa'];
+const TT_SITE_BASE=document.currentScript?new URL('.',document.currentScript.src):new URL('.',location.href);
 function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 function cartItems(){return JSON.parse(localStorage.getItem('toutic-cart')||'[]');}
 function saveCart(c){localStorage.setItem('toutic-cart',JSON.stringify(c));updateCartLink();}
@@ -52,7 +53,11 @@ function sortProducts(items){
  const rest=items.filter(p=>!(p.pop>0)).map(p=>({p:p,k:Math.random()*(1+priceNum(p))})).sort((a,b)=>a.k-b.k).map(x=>x.p);
  return pop.concat(rest);
 }
-function productMedia(p){return p.img?'<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">':'<div class="digi">'+initials(p.name)+'</div>';}
+function productMedia(p){
+ const src=p.img?(/^https?:\/\//i.test(p.img)?p.img:'https://raw.githubusercontent.com/toutic/toutic-catalog/main/'+String(p.img).replace(/^\/+/,'')):'';
+ return src?'<img src="'+src+'" alt="'+p.name+'" loading="lazy">':'<div class="digi">'+initials(p.name)+'</div>';
+}
+function productUrl(p){return new URL('produit.html?id='+encodeURIComponent(p.id),TT_SITE_BASE).href;}
 function backInit(){
  if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html'))return;
  const b=document.createElement('button');b.id='backBtn';b.className='backbtn';b.textContent='← Retour';
@@ -108,7 +113,7 @@ async function loadProducts(){
      +'<div class="body"><h4>'+p.name+'</h4><p class="desc">'+p.desc+'</p>'
      +'<span class="pill">'+statusLabel(p.status)+'</span>'
      +'<div class="row"><span class="price">'+p.price+'</span></div>'
-     +'<a class="btn wide" href="p/'+encodeURIComponent(p.id)+'.html">Voir le produit</a></div>';
+     +'<a class="btn wide" href="'+productUrl(p)+'">Voir le produit</a></div>';
    }
    grid.appendChild(el);
   });
@@ -135,7 +140,7 @@ async function loadRelated(cur){
  if(pool.length<4)pool=pool.concat(ttPickWeighted(all.filter(x=>!pool.some(y=>y.id===x.id)),ttSeed(cur.id+'b'),4-pool.length));
  if(!pool.length)return;
  box.innerHTML='<h3 style="margin-bottom:12px">Dans le même esprit</h3><div class="grid tight">'
-  +pool.map(p=>'<a class="pcard" href="p/'+encodeURIComponent(p.id)+'.html">'
+  +pool.map(p=>'<a class="pcard" href="'+productUrl(p)+'">'
    +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
    +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('')
   +'</div>';
@@ -148,7 +153,7 @@ async function loadHome(){
  if(total)total.textContent=items.length;
  const box=document.getElementById('featured');if(!box)return;
  const top=sortProducts(items.filter(p=>{const d=dropState(p);return !d||d.s==='open';})).slice(0,4);
- box.innerHTML=top.map(p=>'<a class="pcard" href="p/'+encodeURIComponent(p.id)+'.html">'
+ box.innerHTML=top.map(p=>'<a class="pcard" href="'+productUrl(p)+'">'
   +'<div class="ph">'+productMedia(p)+'<span class="badge">'+p.cat+'</span></div>'
   +'<div class="body"><h4>'+p.name+'</h4><div class="row"><span class="price">'+p.price+'</span></div></div></a>').join('');
 }
