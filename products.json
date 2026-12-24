@@ -1826,5 +1826,18 @@
     "desc": "Trois visuels assortis et les textes prêts à publier, dans les couleurs de ta marque. De quoi tenir une semaine sans y penser. 2 retouches incluses.",
     "img": "https://raw.githubusercontent.com/toutic/toutic-catalog/main/img/svc-pack.png",
     "pop": 53
+  },
+  {
+    "id": "ecran-portable-arzopa-a1",
+    "name": "Écran portable Arzopa A1 15,6 pouces",
+    "desc": "Ton second écran tient dans ton sac. Un second écran Full HD de 15,6 pouces pour étendre ton PC ou ta console partout. USB-C, HDMI et pied multi-angle intégré, dans un format léger à glisser dans un sac.",
+    "price": "116,99",
+    "priceUsd": 79.99,
+    "cat": "Gaming",
+    "img": "img/ecran-portable-arzopa-a1.png",
+    "lien": "https://www.arzopa.com/products/a1-15-6-fhd-1080p-portable-monitor?variant=47987853295779",
+    "fourn": "Arzopa (Shopify)",
+    "status": "disponible",
+    "type": "product"
   }
 ]
