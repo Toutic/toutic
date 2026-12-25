@@ -58,10 +58,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function animCount(el){
  if(el.dataset.ttBusy)return;el.dataset.ttBusy='1';
  var txt=el.textContent,m=txt.match(/-?\d[\d\u202f\s.,]*/);if(!m){delete el.dataset.ttBusy;return}
- var raw=m[0].replace(/[\u202f\s]/g,'').replace(',','.');
+ /* N'anime que le nombre : les espaces et le libellé autour restent strictement inchangés. */
+ var lead=m[0].match(/^\s*/)[0],trail=m[0].match(/\s*$/)[0];
+ var core=m[0].slice(lead.length,m[0].length-trail.length);
+ if(!/\d/.test(core)){delete el.dataset.ttBusy;return}
+ var raw=core.replace(/[\u202f\s]/g,'').replace(',','.');
  var to=parseFloat(raw);if(isNaN(to)){delete el.dataset.ttBusy;return}
  var dec=(raw.split('.')[1]||'').length;
  var from=el.dataset.ttVal!=null?parseFloat(el.dataset.ttVal):Math.max(0,to-Math.max(1,to*0.35));
+ /* Ignore les mutations produites par le compteur lui-même une fois la valeur atteinte. */
+ if(from===to){delete el.dataset.ttBusy;return}
  el.dataset.ttVal=String(to);
  var t0=null,D=650;
  function step(ts){
@@ -70,15 +76,18 @@ function animCount(el){
   var s=v.toFixed(dec).replace('.',',');
   if(dec===0&&to>=1000)s=Math.round(v).toLocaleString('fr-FR');
   el.classList.add('tt-counting');
-  el.textContent=txt.replace(m[0],s);
+  el.textContent=txt.slice(0,m.index)+lead+s+trail+txt.slice(m.index+m[0].length);
   if(k<1)requestAnimationFrame(step);else{el.textContent=txt;delete el.dataset.ttBusy}
  }
  requestAnimationFrame(step);
 }
 var COUNT_SEL='#prodCount,#cartTotal,.stat b,#coinsVal,#statCoins';
+/* Les dates, statuts et libellés ne sont pas des compteurs : ne jamais les réécrire. */
+var NO_COUNT_SEL='#statSince,#statMember';
 var countObs=new MutationObserver(function(ms){ms.forEach(function(mu){var t=mu.target.nodeType===3?mu.target.parentElement:mu.target;if(t)animCount(t)})});
 function initCounts(){
  $$(COUNT_SEL).forEach(function(el){
+  if(el.matches(NO_COUNT_SEL))return;
   countObs.observe(el,{childList:true,characterData:true,subtree:true});
  });
 }
