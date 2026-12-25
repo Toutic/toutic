@@ -139,8 +139,6 @@ $('actBtn').onclick=async()=>{
 };
 
 function toast(t){const el=$('toast');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,2200)}
-const btn=document.getElementById('menuBtn'),links=document.getElementById('navlinks');
-if(btn&&links)btn.addEventListener('click',()=>links.classList.toggle('open'));
 (async()=>{await new Promise(r=>setTimeout(r,300));refresh();})();
 </script>
 <script src="script.js?v=20261224c"></script>

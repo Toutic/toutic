@@ -184,8 +184,23 @@ document.addEventListener('click',e=>{
  const r=e.target.closest('[data-remove]');
  if(r){saveCart(cartItems().filter(x=>x.id!==r.dataset.remove));renderCart();}
 });
-function menuInit(){const btn=document.getElementById('menuBtn');const links=document.getElementById('navlinks');
- if(btn&&links)btn.addEventListener('click',()=>links.classList.toggle('open'));}
+function menuInit(){
+ const links=document.querySelector('.navlinks');
+ if(!links)return;
+ if(!links.id)links.id='navlinks';
+ let btn=document.getElementById('menuBtn');
+ if(!btn){
+  btn=document.createElement('button');
+  btn.id='menuBtn';btn.type='button';btn.setAttribute('aria-label','Menu');btn.textContent='☰';
+  links.parentNode.insertBefore(btn,links);
+ }
+ btn.setAttribute('aria-controls',links.id);btn.setAttribute('aria-expanded','false');
+ const setOpen=open=>{links.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));};
+ btn.addEventListener('click',e=>{e.stopPropagation();setOpen(!links.classList.contains('open'));});
+ links.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});
+ document.addEventListener('click',e=>{if(!links.contains(e.target)&&!btn.contains(e.target))setOpen(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+}
 menuInit();updateCartLink();backInit();
 async function orderSubmit(e){
  e.preventDefault();
