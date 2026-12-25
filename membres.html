@@ -144,7 +144,7 @@
 
 <script>
 (function(){
- const categories={utile:'Objets utiles du quotidien',spectaculaire:'Objets spectaculaires high-tech'};
+ const categories={utile:'Objets utiles du quotidien',spectaculaire:'Objets spectaculaires high-tech',magnetique:'Supports magnétiques pour téléphone',articule:'Supports articulés pour téléphone'};
  const key=new URLSearchParams(location.search).get('duel');
  if(categories[key]){
   document.getElementById('newCat').value=categories[key];
@@ -159,7 +159,7 @@
 const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co';
 const SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
 const DUEL_KEY=new URLSearchParams(location.search).get('duel');
-const REDIR='https://toutic.github.io/toutic/membres.html'+(['utile','spectaculaire'].includes(DUEL_KEY)?'?duel='+encodeURIComponent(DUEL_KEY):'')+(location.hash.includes('#catBox')?'#catBox':'');
+const REDIR='https://toutic.github.io/toutic/membres.html'+(['utile','spectaculaire','magnetique','articule'].includes(DUEL_KEY)?'?duel='+encodeURIComponent(DUEL_KEY):'')+(location.hash.includes('#catBox')?'#catBox':'');
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=id=>document.getElementById(id);
 const loginBox=$('loginBox'),memberBox=$('memberBox');
