@@ -25,6 +25,7 @@
  .catrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
  .catrow:last-child{border-bottom:none}
  .votedtag{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ok);margin-left:6px}
+ #catBox{scroll-margin-top:84px}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -141,11 +142,24 @@
  <p style="margin-top:8px">© 2026 TOUTIC. Tout est là.</p>
 </div></footer>
 
+<script>
+(function(){
+ const categories={utile:'Objets utiles du quotidien',spectaculaire:'Objets spectaculaires high-tech'};
+ const key=new URLSearchParams(location.search).get('duel');
+ if(categories[key]){
+  document.getElementById('newCat').value=categories[key];
+  const msg=document.getElementById('catMsg');msg.className='msg';
+  msg.textContent='Proposition préparée depuis le duel. Connecte-toi, vérifie le nom, puis clique toi-même sur Proposer.';
+ }
+ if(location.hash.includes('#catBox'))setTimeout(function(){document.getElementById('catBox').scrollIntoView({block:'start'})},600);
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const SB_URL='https://zjzfvouillxlamgqhrnw.supabase.co';
 const SB_KEY='sb_publishable_80rYlEVTHqI7pZ-GBXqTEg_KlLL1V4y';
-const REDIR='https://toutic.github.io/toutic/membres.html';
+const DUEL_KEY=new URLSearchParams(location.search).get('duel');
+const REDIR='https://toutic.github.io/toutic/membres.html'+(['utile','spectaculaire'].includes(DUEL_KEY)?'?duel='+encodeURIComponent(DUEL_KEY):'')+(location.hash.includes('#catBox')?'#catBox':'');
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=id=>document.getElementById(id);
 const loginBox=$('loginBox'),memberBox=$('memberBox');
