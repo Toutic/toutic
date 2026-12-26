@@ -308,12 +308,14 @@ setInterval(()=>{const g=document.getElementById('dropGrid');
         }catch(e){}
         var ref=((typeof document!=='undefined'&&document.referrer)||'').slice(0,500);
         try{
-          if(Object.keys(t).length){
+          var st=sessionStorage.getItem('tt1');
+          if(st){
+            /* Premier contact conservé : un lien interne avec ses propres UTM
+               ne doit pas effacer la source qui a fait venir le visiteur. */
+            ref=String(st).slice(0,500);
+          }else if(Object.keys(t).length){
             ref=('tt1:'+JSON.stringify(t)).slice(0,500);
             sessionStorage.setItem('tt1',ref);
-          }else{
-            var st=sessionStorage.getItem('tt1');
-            if(st)ref=String(st).slice(0,500);
           }
         }catch(e){}
         fetch(SB+'/pageviews',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,vid:v,referer:ref})});

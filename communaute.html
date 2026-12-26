@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La communauté TOUTIC choisit la suite</title>
+  <meta name="description" content="Trois duels à découvrir et à partager : participe à la communauté TOUTIC et donne ton avis dans l’espace membre.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#111318">
+  <link rel="canonical" href="https://toutic.github.io/toutic/communaute.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="La communauté TOUTIC choisit la suite">
+  <meta property="og:description" content="Utile ou spectaculaire, aimanté ou articulé, stream ou rétro ? Choisis, propose, puis partage ton duel.">
+  <meta property="og:url" content="https://toutic.github.io/toutic/communaute.html">
+  <meta property="og:image" content="https://toutic.github.io/toutic/duel-assets/console-retro-tekko.jpg">
+  <meta property="og:image:alt" content="Console rétro portable R36S">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="duel.css">
+  <style>
+    .community-intro{max-width:780px}
+    .duel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+    .duel-card{display:flex;flex-direction:column;background:var(--cream);color:var(--ink);border:3px solid var(--cream);box-shadow:8px 8px 0 var(--orange);text-decoration:none}
+    .duel-card img{display:block;width:100%;height:auto;aspect-ratio:1.35;object-fit:cover;background:#e7e1d7;border-bottom:3px solid var(--ink)}
+    .duel-card .copy{display:flex;flex:1;flex-direction:column;padding:22px}
+    .duel-card .num{color:var(--orange);font:400 15px Anton,Impact,sans-serif;letter-spacing:.1em}
+    .duel-card h2{margin:9px 0 12px;font-size:32px}
+    .duel-card p{flex:1;margin:0 0 20px;color:#4f5158;font-size:14px;line-height:1.55}
+    .duel-card .go{display:block;padding:13px 10px;background:var(--ink);color:var(--cream);font-weight:700;text-align:center}
+    .duel-card:hover .go{background:var(--orange);color:var(--ink)}
+    .board{margin-top:36px;padding:26px;background:var(--panel);border:2px solid var(--line);border-top:7px solid var(--orange)}
+    .board-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+    .board h2{margin:0;font-size:36px}
+    .board p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+    .board-status{flex:none;color:var(--muted);font-size:12px;text-align:right}
+    .cat-public{display:grid;gap:10px}
+    .cat-public-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:15px 16px;background:var(--cream);color:var(--ink);border-left:5px solid var(--orange)}
+    .cat-public-row b{display:block;font-size:15px;overflow-wrap:anywhere}
+    .cat-public-row small{display:block;margin-top:4px;color:#5b5d64}
+    .vote-count{min-width:74px;padding:8px 10px;background:var(--ink);color:var(--cream);font-weight:700;text-align:center}
+    .board-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .board-actions a{display:inline-block;padding:13px 16px;background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none}
+    .board-actions a.secondary{background:transparent;color:var(--cream);border:2px solid var(--cream)}
+    .share{margin-top:30px;padding:26px;background:var(--cream);color:var(--ink);border:3px solid var(--cream);box-shadow:8px 8px 0 var(--orange)}
+    .share h2{margin:0 0 10px;font-size:36px}
+    .share>p{max-width:760px;margin:0 0 20px;color:#4f5158;line-height:1.55}
+    .share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .share-box{padding:16px;border:2px solid var(--ink)}
+    .share-box h3{margin:0 0 8px;font-size:18px}
+    .share-box p{min-height:66px;margin:0 0 12px;color:#4f5158;font-size:13px;line-height:1.45}
+    .share-links{display:flex;flex-wrap:wrap;gap:8px}
+    .share-links a,.copy-link{padding:9px 10px;background:var(--ink);color:var(--cream);border:0;font:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+    .share-links a:hover,.copy-link:hover{background:var(--orange);color:var(--ink)}
+    .copy-status{min-height:20px;margin:12px 0 0;color:#4f5158;font-size:12px}
+    .rules{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6}
+    .rules a{color:var(--cream)}
+    @media(max-width:900px){.duel-grid,.share-grid{grid-template-columns:1fr}.duel-card img{aspect-ratio:1.5}.board-head{align-items:flex-start;flex-direction:column}.board-status{text-align:left}}
+    @media(max-width:800px){.duel-grid{gap:22px}.board,.share{padding:20px}.board h2,.share h2{font-size:30px}.cat-public-row{gap:10px;padding:13px}.vote-count{min-width:62px}.share-box p{min-height:0}}
+    @media(prefers-reduced-motion:reduce){.duel-card,.duel-card .go{transition:none}}
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="Navigation principale">
+    <a class="brand" href="index.html">TOUTIC<span>.</span></a>
+    <div><a href="boutique.html">Boutique</a><a href="membres.html">Espace membre</a></div>
+  </nav>
+  <main class="page">
+    <header class="hero">
+      <div class="kicker"><span class="issue">LA COMMUNAUTÉ</span><span>TU CHOISIS LA SUITE</span></div>
+      <h1><span class="title-line">Ton avis</span><span class="title-or">compte</span><span class="title-line accent">vraiment.</span></h1>
+      <p class="intro community-intro">Trois duels, un avis à donner et un lien à partager. Choisis le débat qui te fait réagir, puis retrouve les propositions et les votes dans l’espace membre.</p>
+    </header>
+
+    <section aria-labelledby="duels-title">
+      <h2 id="duels-title">Choisis ton duel</h2>
+      <div class="duel-grid">
+        <a class="duel-card" href="duel.html?utm_source=communaute&amp;utm_medium=community&amp;utm_campaign=apres-noel-2026">
+          <img src="duel-assets/lampe-astronaute-3en1.jpg" alt="Lampe astronaute LED" width="800" height="800">
+          <div class="copy"><span class="num">DUEL 01</span><h2>Utile ou spectaculaire ?</h2><p>Une lampe qui rend plusieurs services ou un cube avec effet hologramme.</p><span class="go">Ouvrir le duel</span></div>
+        </a>
+        <a class="duel-card" href="duel-02.html?utm_source=communaute&amp;utm_medium=community&amp;utm_campaign=apres-noel-2026">
+          <img src="duel-assets/laptoplimb-magnet.jpg" alt="Support magnétique pour téléphone" width="1200" height="1200">
+          <div class="copy"><span class="num">DUEL 02</span><h2>Aimanté ou articulé ?</h2><p>Deux façons de garder son téléphone visible sans encombrer le bureau.</p><span class="go">Ouvrir le duel</span></div>
+        </a>
+        <a class="duel-card" href="duel-03.html?utm_source=communaute&amp;utm_medium=community&amp;utm_campaign=apres-noel-2026">
+          <img src="duel-assets/console-retro-tekko.jpg" alt="Console rétro portable R36S" width="1200" height="1000">
+          <div class="copy"><span class="num">DUEL 03</span><h2>Stream ou rétro ?</h2><p>Contrôler sa création ou retrouver ses consoles classiques en portable.</p><span class="go">Ouvrir le duel</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <div><h2 id="board-title">La suite se joue dans l’espace membre</h2><p>Les propositions et les votes restent dans l’espace membre. Ici, tu choisis un duel, tu donnes ton avis et tu le partages.</p></div>
+      </div>
+      <div class="board-actions">
+        <a href="membres.html?utm_source=communaute&amp;utm_medium=community&amp;utm_campaign=apres-noel-2026#catBox">Proposer et voter</a>
+        <a class="secondary" href="membres.html?utm_source=communaute&amp;utm_medium=community&amp;utm_campaign=apres-noel-2026">Créer son compte gratuit</a>
+      </div>
+    </section>
+
+    <section class="share" aria-labelledby="share-title">
+      <h2 id="share-title">Fais entrer quelqu’un dans le débat</h2>
+      <p>Partage le duel de ton choix. Le lien garde la source du partage pour savoir quel canal fait venir les visiteurs, sans nom ni information personnelle ajoutée.</p>
+      <div class="share-grid">
+        <div class="share-box"><h3>Utile ou spectaculaire</h3><p>« Une lampe 3-en-1 ou un cube holographique ? Tranche le duel TOUTIC. »</p><div class="share-links"><a data-share="duel" data-channel="x" href="#" rel="noopener">Partager sur X</a><button class="copy-link" type="button" data-copy="duel">Copier le lien</button></div></div>
+        <div class="share-box"><h3>Aimanté ou articulé</h3><p>« Ton téléphone, plutôt aimanté ou sur bras articulé ? À toi de choisir. »</p><div class="share-links"><a data-share="duel-02" data-channel="x" href="#" rel="noopener">Partager sur X</a><button class="copy-link" type="button" data-copy="duel-02">Copier le lien</button></div></div>
+        <div class="share-box"><h3>Stream ou rétro</h3><p>« Stream Deck ou console rétro portable ? Le duel gaming est ouvert. »</p><div class="share-links"><a data-share="duel-03" data-channel="x" href="#" rel="noopener">Partager sur X</a><button class="copy-link" type="button" data-copy="duel-03">Copier le lien</button></div></div>
+      </div>
+      <p class="copy-status" id="copyStatus" role="status"></p>
+    </section>
+
+    <p class="rules">Le clic sur un duel prépare une proposition, il ne vote pas à ta place. La connexion se fait par e-mail dans l’espace membre. Les liens de partage utilisent les paramètres de campagne déjà présents sur TOUTIC ; consulte les <a href="legal.html#conf">règles de confidentialité</a>.</p>
+    <footer><strong>TOUTIC</strong><span>Des duels à partager · aucun vote automatique</span></footer>
+  </main>
+
+  <script>
+  (function(){
+    'use strict';
+    var base='https://toutic.github.io/toutic/';
+    var pages={duel:'duel.html','duel-02':'duel-02.html','duel-03':'duel-03.html'};
+    function tracked(page,channel){
+      return base+pages[page]+'?utm_source='+encodeURIComponent(channel)+'&utm_medium=social&utm_campaign=apres-noel-2026';
+    }
+    document.querySelectorAll('[data-share]').forEach(function(a){
+      var page=a.getAttribute('data-share'),channel=a.getAttribute('data-channel');
+      var url=tracked(page,channel);
+      var text={duel:'Une lampe 3-en-1 ou un cube holographique ? Tranche le duel TOUTIC.', 'duel-02':'Ton téléphone, plutôt aimanté ou sur bras articulé ? À toi de choisir.', 'duel-03':'Stream Deck ou console rétro portable ? Le duel gaming est ouvert.'}[page];
+      a.href='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);
+      a.target='_blank';
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(b){
+      b.addEventListener('click',async function(){
+        var page=b.getAttribute('data-copy');
+        var url=tracked(page,'copie');
+        var status=document.getElementById('copyStatus');
+        try{
+          if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);}
+          else{
+            var area=document.createElement('textarea');area.value=url;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();
+            var ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('copy');
+          }
+          status.textContent='Lien copié. Colle-le dans ton message ou ta story.';
+        }catch(e){status.textContent='Copie impossible ici. Ouvre le duel puis copie son adresse.';}
+      });
+    });
+
+  })();
+  </script>
+  <script src="suivi.js?v=20261226"></script>
+</body>
+</html>
